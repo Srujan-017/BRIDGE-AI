@@ -4,7 +4,7 @@ import json
 
 from app.schemas import Lang, ReadingLevel, Segment
 
-VERSION = "analyze-2"
+VERSION = "analyze-3"
 
 LANGUAGE_NAMES: dict[Lang, str] = {"en": "English", "kn": "Kannada", "hi": "Hindi"}
 
@@ -21,7 +21,9 @@ Rules:
 2. Cite everything with segment IDs. For every key detail also copy the exact words (quote),
    in the document's own language, from the cited segment.
 3. Do not guess. If something is missing, unclear, ambiguous or contradictory, say so in
-   "uncertainties". A deadline that is mentioned without a date is one of these.
+   "uncertainties". A deadline that is mentioned without a date is one of these. So is a
+   rule that depends on another document, order or circular that is not included here
+   (for example "as per G.O. No. 12"): say what the reader needs to ask for.
 4. Short sentences, everyday words, one idea per sentence. Explain unavoidable hard terms in
    "glossary".
 5. Copy dates, amounts and reference numbers exactly. Put the ISO date or "INR <number>" in
