@@ -442,6 +442,22 @@
             },
             "type": "array",
             "title": "Files"
+          },
+          "docLanguage": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "en",
+                  "kn",
+                  "hi"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Doclanguage"
           }
         },
         "type": "object",
@@ -619,6 +635,24 @@
         ],
         "title": "ErrorCode"
       },
+      "ErrorEvent": {
+        "properties": {
+          "type": {
+            "const": "error",
+            "title": "Type",
+            "type": "string"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ErrorBody"
+          }
+        },
+        "required": [
+          "type",
+          "error"
+        ],
+        "title": "ErrorEvent",
+        "type": "object"
+      },
       "ErrorResponse": {
         "properties": {
           "error": {
@@ -767,10 +801,11 @@
             "type": "string",
             "title": "Code",
             "examples": [
-              "TEXT_NOT_READ",
               "BLURRY",
               "LOW_RES",
-              "TOO_DARK"
+              "TOO_DARK",
+              "LOW_CONFIDENCE",
+              "NO_TEXT"
             ]
           },
           "message": {
@@ -1006,6 +1041,57 @@
         ],
         "title": "PastedText",
         "description": "Body of POST /api/extract/text."
+      },
+      "ProgressEvent": {
+        "properties": {
+          "type": {
+            "const": "progress",
+            "title": "Type",
+            "type": "string"
+          },
+          "stage": {
+            "enum": [
+              "reading",
+              "ocr"
+            ],
+            "title": "Stage",
+            "type": "string"
+          },
+          "page": {
+            "title": "Page",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "type",
+          "stage",
+          "page",
+          "total"
+        ],
+        "title": "ProgressEvent",
+        "type": "object"
+      },
+      "ResultEvent": {
+        "properties": {
+          "type": {
+            "const": "result",
+            "title": "Type",
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/ExtractionResult"
+          }
+        },
+        "required": [
+          "type",
+          "result"
+        ],
+        "title": "ResultEvent",
+        "type": "object"
       },
       "Section": {
         "properties": {

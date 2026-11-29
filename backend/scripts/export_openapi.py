@@ -10,6 +10,7 @@ from pathlib import Path
 
 from pydantic.json_schema import models_json_schema
 
+from app.api.events import EVENT_MODELS
 from app.config import Settings
 from app.main import create_app
 from app.schemas import CONTRACT_MODELS
@@ -21,7 +22,7 @@ def build_schema() -> dict:
     # Ignore any local .env so the output is the same on every machine
     schema = create_app(Settings(_env_file=None)).openapi()
     _, contracts = models_json_schema(
-        [(model, "serialization") for model in CONTRACT_MODELS],
+        [(model, "serialization") for model in (*CONTRACT_MODELS, *EVENT_MODELS)],
         ref_template="#/components/schemas/{model}",
     )
     components = schema.setdefault("components", {}).setdefault("schemas", {})

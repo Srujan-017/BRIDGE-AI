@@ -80,5 +80,12 @@ jobs:
           health = json.load(sys.stdin)
           assert health["status"] == "ok", health
           assert {"eng", "hin", "kan"} <= set(health["ocrLanguages"]), health'
+      - name: Read real pages in English, Kannada and Hindi inside the image
+        run: |
+          docker compose run --rm --user root -e REQUIRE_OCR=1             -v "$PWD/backend:/work" -w /work backend sh -c '
+              apt-get update -qq &&
+              apt-get install -y -qq --no-install-recommends fonts-noto-core libfribidi0 >/dev/null &&
+              pip install -q -e ".[dev]" &&
+              python -m pytest -m ocr -q -s -p no:cacheprovider'
       - if: failure()
         run: docker compose logs

@@ -147,6 +147,8 @@ export interface components {
         Body_extract_files_api_extract_post: {
             /** Files */
             files: string[];
+            /** Doclanguage */
+            docLanguage?: ("en" | "kn" | "hi") | null;
         };
         /** ChecklistItem */
         ChecklistItem: {
@@ -213,6 +215,15 @@ export interface components {
          * @enum {string}
          */
         ErrorCode: "UNSUPPORTED_TYPE" | "FILE_TOO_LARGE" | "TOO_MANY_FILES" | "TOO_MANY_PAGES" | "ENCRYPTED_PDF" | "CORRUPT_FILE" | "EMPTY_TEXT" | "TEXT_TOO_LONG" | "OCR_FAILED" | "AI_UNAVAILABLE" | "AI_BAD_OUTPUT" | "RATE_LIMITED" | "INVALID_REQUEST" | "NOT_FOUND" | "INTERNAL_ERROR";
+        /** ErrorEvent */
+        ErrorEvent: {
+            /**
+             * Type
+             * @constant
+             */
+            type: "error";
+            error: components["schemas"]["ErrorBody"];
+        };
         /** ErrorResponse */
         ErrorResponse: {
             error: components["schemas"]["ErrorBody"];
@@ -267,10 +278,11 @@ export interface components {
         ExtractionWarning: {
             /**
              * Code
-             * @example TEXT_NOT_READ
              * @example BLURRY
              * @example LOW_RES
              * @example TOO_DARK
+             * @example LOW_CONFIDENCE
+             * @example NO_TEXT
              */
             code: string;
             /** Message */
@@ -379,6 +391,32 @@ export interface components {
         PastedText: {
             /** Text */
             text: string;
+        };
+        /** ProgressEvent */
+        ProgressEvent: {
+            /**
+             * Type
+             * @constant
+             */
+            type: "progress";
+            /**
+             * Stage
+             * @enum {string}
+             */
+            stage: "reading" | "ocr";
+            /** Page */
+            page: number;
+            /** Total */
+            total: number;
+        };
+        /** ResultEvent */
+        ResultEvent: {
+            /**
+             * Type
+             * @constant
+             */
+            type: "result";
+            result: components["schemas"]["ExtractionResult"];
         };
         /** Section */
         Section: {

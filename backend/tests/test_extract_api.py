@@ -42,13 +42,10 @@ def test_pages_are_numbered_across_files(client):
     response = upload(client, ("a.pdf", files.pdf(pages=2)), ("b.jpg", files.image()))
 
     body = response.json()
-    assert [(p["number"], p["method"]) for p in body["pages"]] == [
-        (1, "text_layer"),
-        (2, "text_layer"),
-        (3, "ocr"),
-    ]
+    # Blank PDF pages have no text of their own, so they go to OCR like the picture
+    assert [p["number"] for p in body["pages"]] == [1, 2, 3]
+    assert {p["method"] for p in body["pages"]} == {"ocr"}
     assert body["sourceType"] == "mixed"
-    assert [w["code"] for w in body["warnings"]] == ["TEXT_NOT_READ"]
 
 
 def test_a_text_file_is_read_straight_away(client):

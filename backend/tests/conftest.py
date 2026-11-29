@@ -1,3 +1,5 @@
+import os
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -24,3 +26,11 @@ def app():
 @pytest.fixture
 def client(app):
     return TestClient(app)
+
+
+def pytest_runtest_logreport(report):
+    """In CI, show why a real-OCR test failed on the GitHub run page."""
+    if os.environ.get("REQUIRE_OCR") and report.failed:
+        message = str(report.longrepr).strip().splitlines()
+        detail = " / ".join(line for line in message if line.startswith("E "))[:900]
+        print(f"\n::error title={report.nodeid}::{detail or message[-1][:900]}")

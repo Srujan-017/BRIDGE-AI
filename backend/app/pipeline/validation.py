@@ -23,7 +23,8 @@ class FileKind(StrEnum):
 class CheckedFile:
     kind: FileKind
     pages: int = 1
-    text: str | None = None  # only for text files, until Phase 2 reads the others
+    text: str | None = None  # text files are decoded while being checked
+    data: bytes = b""  # what to read later; pictures are already cleaned
 
 
 _HEIF_BRANDS = {b"heic", b"heix", b"hevc", b"hevx", b"heim", b"heis", b"mif1", b"msf1"}
@@ -50,13 +51,12 @@ def check_file(data: bytes, filename: str | None, settings: Settings) -> Checked
 
     kind = _sniff(data, filename or "")
     if kind is FileKind.PDF:
-        return CheckedFile(kind, pages=count_pdf_pages(data))
+        return CheckedFile(kind, pages=count_pdf_pages(data), data=data)
     if kind is FileKind.IMAGE:
-        sanitize_image(data)
-        return CheckedFile(kind)
+        return CheckedFile(kind, data=sanitize_image(data).data)
     if kind is FileKind.DOCX:
         _check_docx(data)
-        return CheckedFile(kind)
+        return CheckedFile(kind, data=data)
     return CheckedFile(kind, text=check_text(_decode(data), settings.max_chars))
 
 

@@ -15,7 +15,7 @@ class PastedText(ApiModel):
 
 
 class ExtractionWarning(ApiModel):
-    code: str = Field(examples=["TEXT_NOT_READ", "BLURRY", "LOW_RES", "TOO_DARK"])
+    code: str = Field(examples=["BLURRY", "LOW_RES", "TOO_DARK", "LOW_CONFIDENCE", "NO_TEXT"])
     message: str
 
 

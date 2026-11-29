@@ -1,27 +1,29 @@
-"""Phase 1: check what was sent and return the text we can already read.
+"""Check what was sent and return its text. Nothing is stored.
 
-Reading text out of PDFs, pictures and Word files arrives in Phase 2. Nothing is stored.
+Send `Accept: application/x-ndjson` to get progress lines while pages are read.
 """
 
-from typing import Annotated, Literal
+import logging
+from collections.abc import Iterator
+from dataclasses import asdict
+from typing import Annotated
 
-from fastapi import APIRouter, File, Request, UploadFile
+from fastapi import APIRouter, File, Form, Request, UploadFile
+from fastapi.responses import StreamingResponse
 
+from app.api.events import ErrorEvent, ProgressEvent, ResultEvent
 from app.config import Settings
-from app.errors import AppError, ErrorCode
+from app.errors import AppError, ErrorBody, ErrorCode
+from app.pipeline.reader import Progress, read_files
 from app.pipeline.script_detect import detect_language
 from app.pipeline.text import check_text
-from app.pipeline.validation import CheckedFile, FileKind, check_file
-from app.schemas import ExtractedPage, ExtractionResult, ExtractionWarning, PastedText
+from app.pipeline.validation import CheckedFile, check_file
+from app.schemas import ExtractedPage, ExtractionResult, Lang, PastedText
 
 router = APIRouter(prefix="/api/extract", tags=["extract"])
+logger = logging.getLogger("bridgeai.extract")
 
-_SOURCE_TYPES: dict[FileKind, Literal["pdf_text", "image", "docx", "text"]] = {
-    FileKind.PDF: "pdf_text",
-    FileKind.IMAGE: "image",
-    FileKind.DOCX: "docx",
-    FileKind.TEXT: "text",
-}
+STREAM_TYPE = "application/x-ndjson"
 
 
 @router.post("/text", response_model=ExtractionResult)
@@ -35,9 +37,13 @@ def extract_pasted_text(request: Request, body: PastedText) -> ExtractionResult:
     )
 
 
-# A plain function, so FastAPI runs the CPU-heavy checks on its thread pool
+# A plain function, so FastAPI runs the CPU-heavy work on its thread pool
 @router.post("", response_model=ExtractionResult)
-def extract_files(request: Request, files: Annotated[list[UploadFile], File()]) -> ExtractionResult:
+def extract_files(
+    request: Request,
+    files: Annotated[list[UploadFile], File()],
+    doc_language: Annotated[Lang | None, Form(alias="docLanguage")] = None,
+):
     settings: Settings = request.app.state.settings
     if len(files) > settings.max_files:
         raise AppError(
@@ -46,38 +52,36 @@ def extract_files(request: Request, files: Annotated[list[UploadFile], File()]) 
             status_code=413,
             hint="Remove some files and try again.",
         )
+    # Every file is checked before any is read, so a bad one fails with a normal error
+    events = read_files(_check_all(files, settings), doc_language, settings)
 
-    checked = _check_all(files, settings)
-    pages: list[ExtractedPage] = []
-    for file in checked:
-        method = "ocr" if file.kind is FileKind.IMAGE else "text_layer"
-        for _ in range(file.pages):
-            pages.append(ExtractedPage(number=len(pages) + 1, method=method, text=file.text or ""))
-
-    all_text = "\n".join(page.text for page in pages if page.text)
-    if len(all_text) > settings.max_chars:
-        raise AppError(
-            ErrorCode.TEXT_TOO_LONG,
-            f"The text is longer than {settings.max_chars:,} characters.",
-            status_code=413,
-            hint="Send fewer files.",
+    if STREAM_TYPE in request.headers.get("accept", ""):
+        return StreamingResponse(
+            _lines(events),
+            media_type=STREAM_TYPE,
+            headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"},
         )
+    return next(event for event in events if isinstance(event, ExtractionResult))
 
-    warnings = []
-    if any(file.text is None for file in checked):
-        warnings.append(
-            ExtractionWarning(
-                code="TEXT_NOT_READ",
-                message="Reading text from PDFs, pictures and Word files is not available yet.",
-            )
-        )
-    kinds = {file.kind for file in checked}
-    return ExtractionResult(
-        source_type=_SOURCE_TYPES[checked[0].kind] if len(kinds) == 1 else "mixed",
-        detected_language=detect_language(all_text),
-        pages=pages,
-        warnings=warnings,
-    )
+
+def _lines(events: Iterator[Progress | ExtractionResult]) -> Iterator[str]:
+    def line(event: ProgressEvent | ResultEvent | ErrorEvent) -> str:
+        return event.model_dump_json() + "\n"
+
+    try:
+        for event in events:
+            if isinstance(event, Progress):
+                yield line(ProgressEvent(type="progress", **asdict(event)))
+            else:
+                yield line(ResultEvent(type="result", result=event))
+    except AppError as error:
+        body = ErrorBody(code=error.code, message=error.message, hint=error.hint)
+        yield line(ErrorEvent(type="error", error=body))
+    except Exception as error:
+        # The response has started, so report it as a line. Never log the message.
+        logger.error("unhandled while reading type=%s", type(error).__name__)
+        body = ErrorBody(code=ErrorCode.INTERNAL_ERROR, message="Something went wrong on our side.")
+        yield line(ErrorEvent(type="error", error=body))
 
 
 def _check_all(files: list[UploadFile], settings: Settings) -> list[CheckedFile]:
