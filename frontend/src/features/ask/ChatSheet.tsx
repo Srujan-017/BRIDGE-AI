@@ -192,6 +192,8 @@ export function ChatSheet({
           />
           {dictation.supported && (
             <Button
+              // Without this the mic is the form's default button, and Enter starts it
+              type="button"
               variant={dictation.listening ? "default" : "outline"}
               className="min-w-11 px-0"
               aria-label={t("ask.speak")}

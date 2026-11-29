@@ -98,6 +98,33 @@ describe("asking", () => {
   });
 });
 
+describe("speaking a question", () => {
+  it("starts the microphone only from its own button, never from Enter", async () => {
+    const start = vi.fn();
+    vi.stubGlobal(
+      "SpeechRecognition",
+      class {
+        start = start;
+        abort() {}
+      },
+    );
+    const posted = mockApi(() => stream({ type: "answer", answer: found }));
+    const { user } = openResults();
+    await user.click(await screen.findByRole("button", { name: "Ask your document" }));
+    const box = await screen.findByRole("textbox", { name: "Type your question" });
+
+    await user.type(box, "Fee?{enter}");
+    await waitFor(() => expect(posted).toHaveLength(1));
+    expect(start).not.toHaveBeenCalled();
+
+    await user.type(box, "When?");
+    await user.click(screen.getByRole("button", { name: "Speak your question" }));
+    expect(start).toHaveBeenCalledOnce();
+    expect(posted).toHaveLength(1);
+    vi.unstubAllGlobals();
+  });
+});
+
 describe("read aloud", () => {
   const spoken: { text: string; lang: string; onend: () => void }[] = [];
 
