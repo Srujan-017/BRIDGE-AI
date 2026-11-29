@@ -4,6 +4,7 @@ import { Navigate } from "react-router";
 
 import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
+import { ExplainPanel } from "@/features/results/ExplainPanel";
 import { PageEditor } from "@/features/review/PageEditor";
 import { isLang } from "@/store/preferences";
 import { useSession } from "@/store/session";
@@ -40,14 +41,7 @@ export function ReviewPage() {
         />
       ))}
 
-      <div className="flex flex-col gap-1">
-        <Button disabled aria-describedby="explain-later">
-          {t("review.explain")}
-        </Button>
-        <p id="explain-later" className="text-center text-sm">
-          {t("review.explainLater")}
-        </p>
-      </div>
+      <ExplainPanel />
       <Button variant="outline" onClick={reset}>
         {t("review.startAgain")}
       </Button>

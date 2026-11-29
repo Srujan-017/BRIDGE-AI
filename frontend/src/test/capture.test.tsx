@@ -27,7 +27,7 @@ describe("paste", () => {
     expect(page).toHaveAttribute("lang", "en");
     await user.type(page, " Today.");
     expect(useSession.getState().result?.pages[0].text).toBe("Submit the form. Today.");
-    expect(screen.getByRole("button", { name: "Looks good, explain it" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Looks good, explain it" })).toBeEnabled();
 
     await user.click(screen.getByRole("button", { name: "Start again" }));
     expect(screen.getByRole("link", { name: /Paste text/ })).toBeInTheDocument();

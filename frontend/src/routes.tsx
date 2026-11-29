@@ -4,6 +4,7 @@ import { AppShell } from "@/components/AppShell";
 import { HomePage } from "@/pages/HomePage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { PastePage } from "@/pages/PastePage";
+import { ResultsPage } from "@/pages/ResultsPage";
 import { ReviewPage } from "@/pages/ReviewPage";
 import { ScanPage } from "@/pages/ScanPage";
 import { UploadPage } from "@/pages/UploadPage";
@@ -19,6 +20,7 @@ export const routes: RouteObject[] = [
       { path: "scan", element: <ScanPage />, handle: { step: "capture" } },
       { path: "paste", element: <PastePage />, handle: { step: "capture" } },
       { path: "review", element: <ReviewPage />, handle: { step: "review" } },
+      { path: "results", element: <ResultsPage />, handle: { step: "understand" } },
       { path: "*", element: <NotFoundPage /> },
     ],
   },

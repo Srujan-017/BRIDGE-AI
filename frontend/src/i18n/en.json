@@ -121,14 +121,16 @@
     "pageLabel": "Text of page {{number}}",
     "typeHere": "No text yet. You can type it here.",
     "explain": "Looks good, explain it",
-    "explainLater": "Explaining documents is not available yet.",
     "startAgain": "Start again",
     "showPicture": "Show page picture",
     "hidePicture": "Hide page picture",
     "pictureAlt": "Picture of page {{number}}",
     "uncertain": "Underlined words to check: {{count}}",
     "nextWord": "Next word to check",
-    "rescan": "Retake this page"
+    "rescan": "Retake this page",
+    "aiNotice": "To explain it, the text is sent to Google's Gemini AI service.",
+    "explaining": "Writing the explanation. This can take a minute…",
+    "cancel": "Cancel"
   },
   "warnings": {
     "BLURRY": "The picture is blurry. Hold the phone steady and retake it.",
@@ -216,5 +218,51 @@
   "docLanguage": {
     "label": "Language of the document",
     "auto": "Detect automatically"
+  },
+  "level": {
+    "label": "Reading level",
+    "simple": "Simple",
+    "very_simple": "Very simple"
+  },
+  "results": {
+    "title": "Your explanation",
+    "tabs": "Explanation views",
+    "understand": "Understand",
+    "verify": "Verify",
+    "aiNote": "Written by AI. Check important details against your document.",
+    "summary": "In short",
+    "original": "Show original words",
+    "glossary": "Hard words",
+    "attention": "Points that need your attention: {{count}}",
+    "allClear": "Every key detail was found in your document. Still check the important ones.",
+    "noDetails": "No key details were found.",
+    "checked": "Found in your document",
+    "unchecked": "Check this on the original",
+    "source": "Page {{page}}, line {{line}}",
+    "drawer": "Original text",
+    "close": "Close",
+    "others": "Also mentioned in the document, but not listed above",
+    "other_language": "This explanation is in {{language}}.",
+    "again": "Explain again in {{language}}",
+    "back": "Back to the text"
+  },
+  "category": {
+    "date": "Dates",
+    "amount": "Amounts",
+    "requirement": "Requirements",
+    "eligibility": "Who is eligible",
+    "document": "Documents needed",
+    "contact": "Contacts",
+    "reference": "Reference numbers"
+  },
+  "flags": {
+    "QUOTE_NOT_FOUND": "The quoted words could not be found in your document.",
+    "VALUE_NOT_IN_SOURCE": "A number or date here does not match the quoted words.",
+    "AMBIGUOUS_DATE": "This date can be read two ways. It is read here as day, then month.",
+    "DATE_PASSED": "This date may have already passed."
+  },
+  "uncertain": {
+    "DEADLINE_NOT_STATED": "A deadline is mentioned, but no date is given. Ask the office or check the original notice.",
+    "EXPLANATION_VALUE": "The explanation mentions a date or amount that is not in your document. Rely on the original."
   }
 }

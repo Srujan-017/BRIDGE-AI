@@ -6,9 +6,10 @@ BridgeAI turns complex documents into plain-language explanations, source-linked
 a checklist of next steps, in English, Kannada and Hindi. Built by Team Aeternex.
 
 The full feature list and roadmap are in [MASTER_PLAN.md](MASTER_PLAN.md).
-**Current status:** Phases 1 and 2 are done. Upload, photograph or paste a document and get its
-text back to check, with doubtful words underlined. Reading photos and scans needs the Docker
-backend (it includes Tesseract). The AI explanation (Phase 3) is not built yet.
+**Current status:** Phases 1 to 3 are built. Add a document, check its text, and get a plain
+explanation with key details traced back to the original. The explanation needs your Gemini key
+and has not yet been tried against the real model. Translation of an existing explanation,
+the checklist, questions and read-aloud come next.
 
 ## Prerequisites
 
@@ -74,6 +75,19 @@ Copy-Item .env.example backend/.env
 The AI features (from Phase 3) need a Gemini API key from
 [Google AI Studio](https://aistudio.google.com/apikey). `backend/.env` is git-ignored.
 **This repository is public: never commit a key.**
+
+## Using the real AI
+
+Put your key and model ID in `backend/.env`, then restart the backend. When you press
+**Looks good, explain it**, the reviewed text is sent to Google. On Gemini's free tier Google
+may use it to improve its products, so do not send real personal documents until you have read
+[Google's terms](https://ai.google.dev/gemini-api/terms).
+
+To test the model itself (uses your key and quota), inside `backend`:
+
+```powershell
+$env:RUN_LLM_TESTS=1; .\.venv\Scripts\python -m pytest -k live_model; Remove-Item Env:RUN_LLM_TESTS
+```
 
 ## Checks
 

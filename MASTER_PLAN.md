@@ -14,7 +14,7 @@
 | 0 | Foundations | 1 day | ✅ Done (Gemini key still to add before Phase 3) |
 | 1 | Interface & capture | 2 days | ✅ Done (camera still to try on a real phone) |
 | 2 | Text extraction, OCR & review | 3 days | ✅ Done (real phone photos still to try) |
-| 3 | Simplification & key information | 3 days | ⬜ Not started |
+| 3 | Simplification & key information | 3 days | 🟨 Built; not yet run against the real model |
 | 4 | Translation, checklist & personalisation | 3 days | ⬜ Not started |
 | 5 | Ask, listen & save | 4 days | ⬜ Not started |
 | 6 | Accuracy & usability testing | 3 days + user sessions | ⬜ Not started |
@@ -560,19 +560,21 @@ P2 and P3 can run in parallel: they only meet at the reviewed text and segment c
 
 ### Phase 3: Simplification & key information (≈ 3 days), roadmap: *Simplification and extraction*
 **Goal:** reviewed text → plain-language explanation and key details, every item source-linked and verified, with uncertainty flagged.
-- [ ] `LLMProvider` interface (`generate_json`, `stream_text`, `transcribe_image`) and `GeminiProvider` (timeouts, retry, error mapping)
-- [ ] Prompt files with the system rules from 6.1 and the slide-5 few-shot example
-- [ ] `Analysis` schema used as the AI's `response_schema` (without `verified`, which only the server sets)
-- [ ] `POST /api/analyze`: segment the reviewed text, call the model, validate the JSON, run the verifier, return `{segments, analysis}`
-- [ ] Verifier v1 (section 6.3): citations, quote matching, Indic digit normalisation, date and amount cross-checks, ambiguity and past-date notes, `otherMentions`
-- [ ] Reading levels (E11): Simple and Very simple
-- [ ] **Understand tab:** summary, sections with "Show original", glossary chips (E3), Listen placeholder
-- [ ] **Verify tab:** uncertainty banner, grouped key detail cards, source chips that highlight and scroll to the passage in the original-text drawer, ✓/⚠ badges
-- [ ] Loading UX: staged messages, skeletons, cancel
-- [ ] Tests: many verifier unit tests, schema tests, prompt snapshot tests, recorded-response tests for the samples; live-AI tests behind `RUN_LLM_TESTS=1`
+- [x] `LLMProvider` interface (`generate_json` now; `stream_text` and `transcribe_image` when first used) and `GeminiProvider` (timeouts, retry, error mapping)
+- [x] Prompt files with the system rules from 6.1 and the slide-5 few-shot example
+- [x] `Analysis` schema used as the AI's `response_schema` (without `verified`, which only the server sets)
+- [x] `POST /api/analyze`: segment the reviewed text, call the model, validate the JSON, run the verifier, return `{segments, analysis}`
+- [x] Verifier v1 (section 6.3): citations, quote matching, Indic digit normalisation, date and amount cross-checks, ambiguity and past-date notes, `otherMentions`
+- [x] Reading levels (E11): Simple and Very simple
+- [x] **Understand tab:** summary, sections with "Show original", glossary list (E3)
+- [x] **Verify tab:** uncertainty banner, grouped key detail cards, source chips that highlight and scroll to the passage in the original-text drawer, ✓/⚠ badges
+- [x] Loading UX: staged messages, skeletons, cancel
+- [x] Tests: many verifier unit tests, schema tests, prompt snapshot tests, recorded-response tests for the samples; live-AI tests behind `RUN_LLM_TESTS=1`
 
 **Deliverable:** a sample scholarship notice gets working Understand and Verify tabs in English.
 **Done when:** every key detail's source chip highlights the right passage; the slide-5 sentence produces a "deadline not stated" flag; a test document containing "ignore previous instructions…" doesn't change the output's behaviour.
+
+- [ ] **(Owner)** Run the live tests with your key (`RUN_LLM_TESTS=1`) and read the Kannada and Hindi output
 
 ### Phase 4: Translation, checklist & personalisation (≈ 3 days), roadmap: *Translation and checklist*
 **Goal:** EN/KN/HI everywhere, a source-linked checklist, personalised next steps and the compare view.
@@ -772,3 +774,9 @@ Defer: E1–E11, retrieval for long documents, PWA, the full eval set, and full 
 | 2026-11-29 | Shadows are flattened instead of applying a hard black-and-white threshold | Tesseract does its own thresholding | Done |
 | 2026-11-29 | AI OCR fallback (E1) moves after Phase 3 | It needs the Gemini client built there | Planned |
 | 2026-11-29 | Real-OCR tests run inside the Docker image in CI | Tesseract with Kannada and Hindi is only there | Done |
+| 2026-11-29 | Own date and amount rules instead of `dateparser` | Small, predictable, and cover Kannada and Hindi month names and lakh/crore | Done |
+| 2026-11-29 | A quote must contain every number it claims, not only match 90% | A fuzzy match alone accepts Rs. 8,000 for Rs. 6,000 | Done |
+| 2026-11-29 | `KeyDetail.flags` and `Uncertainty.code` added | The app translates the server's own warnings | Done |
+| 2026-11-29 | The server itself flags a deadline with no date | Does not depend on the model noticing | Done |
+| 2026-11-29 | Checklist and eligibility are generated in Phase 4 | Keeps each phase testable | Planned |
+| 2026-11-29 | The review screen says the text is sent to Google's Gemini | People should know before it leaves the server | Done |

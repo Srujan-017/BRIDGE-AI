@@ -98,11 +98,16 @@ export function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> {
   return request<T>(path, { signal });
 }
 
-export function apiPost<T>(path: string, body: FormData | object): Promise<T> {
+export function apiPost<T>(
+  path: string,
+  body: FormData | object,
+  signal?: AbortSignal,
+): Promise<T> {
   // The browser sets the multipart boundary itself, so only JSON needs a header
-  if (body instanceof FormData) return request<T>(path, { method: "POST", body });
+  if (body instanceof FormData) return request<T>(path, { method: "POST", body, signal });
   return request<T>(path, {
     method: "POST",
+    signal,
     body: JSON.stringify(body),
     headers: { "Content-Type": "application/json" },
   });

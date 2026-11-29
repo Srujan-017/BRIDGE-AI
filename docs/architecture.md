@@ -57,3 +57,18 @@ random English letters. This is not detected; the person can retake the page as 
 
 `tests/test_ocr_real.py` is skipped without Tesseract. CI runs it inside the Docker image and
 shows each accuracy figure on the run page.
+
+## Explaining and verifying
+
+`POST /api/analyze` splits the reviewed text into segments, asks the model for JSON (schema in
+`app/ai/draft.py`, prompt in `app/ai/prompts.py`), then `app/trust/verifier.py` checks it:
+
+- cited segments exist, and quoted words are in them with every number intact;
+- every date, amount and number in a key detail appears in the cited words;
+- ambiguous (03/04) and past dates are noted;
+- dates and amounts in the document but not in any detail are listed;
+- dates or amounts in the summary that the document never gives raise a warning;
+- a deadline with no date and no period raises a warning.
+
+"Verified" means the words and numbers match the document. It does not mean the explanation of
+them is right, which is why the app still tells people to check the original.
