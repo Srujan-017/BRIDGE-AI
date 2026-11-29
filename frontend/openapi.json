@@ -82,6 +82,26 @@
                 }
               }
             }
+          },
+          "502": {
+            "description": "Bad Gateway",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -166,6 +186,26 @@
           },
           "500": {
             "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
             "content": {
               "application/json": {
                 "schema": {
@@ -264,6 +304,137 @@
                 }
               }
             }
+          },
+          "502": {
+            "description": "Bad Gateway",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/analyze": {
+      "post": {
+        "tags": [
+          "analyze"
+        ],
+        "summary": "Analyze Document",
+        "operationId": "analyze_document_api_analyze_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyzeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyzeResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -274,76 +445,76 @@
       "Analysis": {
         "properties": {
           "lang": {
+            "type": "string",
             "enum": [
               "en",
               "kn",
               "hi"
             ],
-            "title": "Lang",
-            "type": "string"
+            "title": "Lang"
           },
           "readingLevel": {
+            "type": "string",
             "enum": [
               "simple",
               "very_simple"
             ],
-            "title": "Readinglevel",
-            "type": "string"
+            "title": "Readinglevel"
           },
           "documentType": {
-            "title": "Documenttype",
-            "type": "string"
+            "type": "string",
+            "title": "Documenttype"
           },
           "summary": {
             "$ref": "#/components/schemas/Summary"
           },
           "sections": {
-            "default": [],
             "items": {
               "$ref": "#/components/schemas/Section"
             },
+            "type": "array",
             "title": "Sections",
-            "type": "array"
+            "default": []
           },
           "keyDetails": {
-            "default": [],
             "items": {
               "$ref": "#/components/schemas/KeyDetail"
             },
+            "type": "array",
             "title": "Keydetails",
-            "type": "array"
+            "default": []
           },
           "checklist": {
-            "default": [],
             "items": {
               "$ref": "#/components/schemas/ChecklistItem"
             },
+            "type": "array",
             "title": "Checklist",
-            "type": "array"
+            "default": []
           },
           "eligibility": {
-            "default": [],
             "items": {
               "$ref": "#/components/schemas/EligibilityQuestion"
             },
+            "type": "array",
             "title": "Eligibility",
-            "type": "array"
+            "default": []
           },
           "uncertainties": {
-            "default": [],
             "items": {
               "$ref": "#/components/schemas/Uncertainty"
             },
+            "type": "array",
             "title": "Uncertainties",
-            "type": "array"
+            "default": []
           },
           "glossary": {
-            "default": [],
             "items": {
               "$ref": "#/components/schemas/GlossaryEntry"
             },
+            "type": "array",
             "title": "Glossary",
-            "type": "array"
+            "default": []
           },
           "otherMentions": {
             "$ref": "#/components/schemas/OtherMentions",
@@ -353,6 +524,7 @@
             }
           }
         },
+        "type": "object",
         "required": [
           "lang",
           "readingLevel",
@@ -366,8 +538,45 @@
           "glossary",
           "otherMentions"
         ],
-        "title": "Analysis",
-        "type": "object"
+        "title": "Analysis"
+      },
+      "AnalyzeRequest": {
+        "properties": {
+          "pages": {
+            "items": {
+              "$ref": "#/components/schemas/PageText"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Pages"
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "kn",
+              "hi"
+            ],
+            "title": "Lang"
+          },
+          "readingLevel": {
+            "type": "string",
+            "enum": [
+              "simple",
+              "very_simple"
+            ],
+            "title": "Readinglevel",
+            "default": "simple"
+          }
+        },
+        "type": "object",
+        "required": [
+          "pages",
+          "lang"
+        ],
+        "title": "AnalyzeRequest",
+        "description": "Body of POST /api/analyze: the text after the person has checked it."
       },
       "AnalyzeResponse": {
         "properties": {
@@ -375,19 +584,19 @@
             "items": {
               "$ref": "#/components/schemas/Segment"
             },
-            "title": "Segments",
-            "type": "array"
+            "type": "array",
+            "title": "Segments"
           },
           "analysis": {
             "$ref": "#/components/schemas/Analysis"
           }
         },
+        "type": "object",
         "required": [
           "segments",
           "analysis"
         ],
-        "title": "AnalyzeResponse",
-        "type": "object"
+        "title": "AnalyzeResponse"
       },
       "Answer": {
         "description": "Final event of POST /api/ask.",
@@ -469,17 +678,17 @@
       "ChecklistItem": {
         "properties": {
           "id": {
-            "title": "Id",
-            "type": "string"
+            "type": "string",
+            "title": "Id"
           },
           "order": {
-            "minimum": 1,
-            "title": "Order",
-            "type": "integer"
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Order"
           },
           "action": {
-            "title": "Action",
-            "type": "string"
+            "type": "string",
+            "title": "Action"
           },
           "details": {
             "anyOf": [
@@ -490,7 +699,6 @@
                 "type": "null"
               }
             ],
-            "default": null,
             "title": "Details"
           },
           "dueDate": {
@@ -502,22 +710,21 @@
                 "type": "null"
               }
             ],
-            "default": null,
-            "description": "Only if stated in the document",
-            "title": "Duedate"
+            "title": "Duedate",
+            "description": "Only if stated in the document"
           },
           "sources": {
-            "default": [],
             "items": {
               "$ref": "#/components/schemas/SourceRef"
             },
+            "type": "array",
             "title": "Sources",
-            "type": "array"
+            "default": []
           },
           "verified": {
-            "default": false,
+            "type": "boolean",
             "title": "Verified",
-            "type": "boolean"
+            "default": false
           },
           "confirmNote": {
             "anyOf": [
@@ -528,10 +735,10 @@
                 "type": "null"
               }
             ],
-            "default": null,
             "title": "Confirmnote"
           }
         },
+        "type": "object",
         "required": [
           "id",
           "order",
@@ -542,35 +749,34 @@
           "verified",
           "confirmNote"
         ],
-        "title": "ChecklistItem",
-        "type": "object"
+        "title": "ChecklistItem"
       },
       "EligibilityQuestion": {
         "properties": {
           "id": {
-            "title": "Id",
-            "type": "string"
+            "type": "string",
+            "title": "Id"
           },
           "question": {
-            "title": "Question",
-            "type": "string"
+            "type": "string",
+            "title": "Question"
           },
           "sources": {
-            "default": [],
             "items": {
               "$ref": "#/components/schemas/SourceRef"
             },
+            "type": "array",
             "title": "Sources",
-            "type": "array"
+            "default": []
           }
         },
+        "type": "object",
         "required": [
           "id",
           "question",
           "sources"
         ],
-        "title": "EligibilityQuestion",
-        "type": "object"
+        "title": "EligibilityQuestion"
       },
       "ErrorBody": {
         "properties": {
@@ -823,20 +1029,20 @@
       "GlossaryEntry": {
         "properties": {
           "term": {
-            "title": "Term",
-            "type": "string"
+            "type": "string",
+            "title": "Term"
           },
           "meaning": {
-            "title": "Meaning",
-            "type": "string"
+            "type": "string",
+            "title": "Meaning"
           }
         },
+        "type": "object",
         "required": [
           "term",
           "meaning"
         ],
-        "title": "GlossaryEntry",
-        "type": "object"
+        "title": "GlossaryEntry"
       },
       "HealthResponse": {
         "properties": {
@@ -877,10 +1083,11 @@
       "KeyDetail": {
         "properties": {
           "id": {
-            "title": "Id",
-            "type": "string"
+            "type": "string",
+            "title": "Id"
           },
           "category": {
+            "type": "string",
             "enum": [
               "date",
               "amount",
@@ -890,16 +1097,15 @@
               "contact",
               "reference"
             ],
-            "title": "Category",
-            "type": "string"
+            "title": "Category"
           },
           "label": {
-            "title": "Label",
-            "type": "string"
+            "type": "string",
+            "title": "Label"
           },
           "value": {
-            "title": "Value",
-            "type": "string"
+            "type": "string",
+            "title": "Value"
           },
           "normalized": {
             "anyOf": [
@@ -910,35 +1116,49 @@
                 "type": "null"
               }
             ],
-            "default": null,
+            "title": "Normalized",
             "examples": [
               "2026-03-31",
               "INR 25000"
-            ],
-            "title": "Normalized"
+            ]
           },
           "sources": {
-            "default": [],
             "items": {
               "$ref": "#/components/schemas/SourceRef"
             },
+            "type": "array",
             "title": "Sources",
-            "type": "array"
+            "default": []
           },
           "confidence": {
+            "type": "string",
             "enum": [
               "high",
               "medium",
               "low"
             ],
-            "title": "Confidence",
-            "type": "string"
+            "title": "Confidence"
           },
           "verified": {
-            "default": false,
-            "description": "Set only by the server's verifier",
+            "type": "boolean",
             "title": "Verified",
-            "type": "boolean"
+            "description": "Set only by the server's verifier",
+            "default": false
+          },
+          "flags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Flags",
+            "default": [],
+            "examples": [
+              [
+                "AMBIGUOUS_DATE",
+                "DATE_PASSED",
+                "QUOTE_NOT_FOUND"
+              ]
+            ]
           },
           "note": {
             "anyOf": [
@@ -949,10 +1169,10 @@
                 "type": "null"
               }
             ],
-            "default": null,
             "title": "Note"
           }
         },
+        "type": "object",
         "required": [
           "id",
           "category",
@@ -962,10 +1182,10 @@
           "sources",
           "confidence",
           "verified",
+          "flags",
           "note"
         ],
-        "title": "KeyDetail",
-        "type": "object"
+        "title": "KeyDetail"
       },
       "Limits": {
         "properties": {
@@ -1002,31 +1222,51 @@
         "description": "Upload limits, so the app can check files before sending them."
       },
       "OtherMentions": {
-        "description": "Dates and amounts the verifier found that the AI did not mention.",
         "properties": {
           "dates": {
-            "default": [],
             "items": {
               "type": "string"
             },
+            "type": "array",
             "title": "Dates",
-            "type": "array"
+            "default": []
           },
           "amounts": {
-            "default": [],
             "items": {
               "type": "string"
             },
+            "type": "array",
             "title": "Amounts",
-            "type": "array"
+            "default": []
           }
         },
+        "type": "object",
         "required": [
           "dates",
           "amounts"
         ],
         "title": "OtherMentions",
-        "type": "object"
+        "description": "Dates and amounts the verifier found that the AI did not mention."
+      },
+      "PageText": {
+        "properties": {
+          "number": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Number"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "number",
+          "text"
+        ],
+        "title": "PageText"
       },
       "PastedText": {
         "properties": {
@@ -1096,16 +1336,16 @@
       "Section": {
         "properties": {
           "id": {
-            "title": "Id",
-            "type": "string"
+            "type": "string",
+            "title": "Id"
           },
           "heading": {
-            "title": "Heading",
-            "type": "string"
+            "type": "string",
+            "title": "Heading"
           },
           "simple": {
-            "title": "Simple",
-            "type": "string"
+            "type": "string",
+            "title": "Simple"
           },
           "next": {
             "anyOf": [
@@ -1116,18 +1356,18 @@
                 "type": "null"
               }
             ],
-            "default": null,
             "title": "Next"
           },
           "sources": {
-            "default": [],
             "items": {
               "$ref": "#/components/schemas/SourceRef"
             },
+            "type": "array",
             "title": "Sources",
-            "type": "array"
+            "default": []
           }
         },
+        "type": "object",
         "required": [
           "id",
           "heading",
@@ -1135,44 +1375,43 @@
           "next",
           "sources"
         ],
-        "title": "Section",
-        "type": "object"
+        "title": "Section"
       },
       "Segment": {
-        "description": "A sentence-sized piece of the document that everything else can point back to.",
         "properties": {
           "id": {
-            "examples": [
-              "p2-s7"
-            ],
+            "type": "string",
             "pattern": "^p[1-9]\\d*-s[1-9]\\d*$",
             "title": "Id",
-            "type": "string"
+            "examples": [
+              "p2-s7"
+            ]
           },
           "page": {
-            "minimum": 1,
-            "title": "Page",
-            "type": "integer"
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Page"
           },
           "text": {
-            "title": "Text",
-            "type": "string"
+            "type": "string",
+            "title": "Text"
           }
         },
+        "type": "object",
         "required": [
           "id",
           "page",
           "text"
         ],
         "title": "Segment",
-        "type": "object"
+        "description": "A sentence-sized piece of the document that everything else can point back to."
       },
       "SourceRef": {
         "properties": {
           "segmentId": {
+            "type": "string",
             "pattern": "^p[1-9]\\d*-s[1-9]\\d*$",
-            "title": "Segmentid",
-            "type": "string"
+            "title": "Segmentid"
           },
           "quote": {
             "anyOf": [
@@ -1183,9 +1422,8 @@
                 "type": "null"
               }
             ],
-            "default": null,
-            "description": "Exact words from the document",
-            "title": "Quote"
+            "title": "Quote",
+            "description": "Exact words from the document"
           },
           "ok": {
             "anyOf": [
@@ -1196,40 +1434,39 @@
                 "type": "null"
               }
             ],
-            "default": null,
-            "description": "Set by the verifier",
-            "title": "Ok"
+            "title": "Ok",
+            "description": "Set by the verifier"
           }
         },
+        "type": "object",
         "required": [
           "segmentId",
           "quote",
           "ok"
         ],
-        "title": "SourceRef",
-        "type": "object"
+        "title": "SourceRef"
       },
       "Summary": {
         "properties": {
           "text": {
-            "title": "Text",
-            "type": "string"
+            "type": "string",
+            "title": "Text"
           },
           "sources": {
-            "default": [],
             "items": {
               "$ref": "#/components/schemas/SourceRef"
             },
+            "type": "array",
             "title": "Sources",
-            "type": "array"
+            "default": []
           }
         },
+        "type": "object",
         "required": [
           "text",
           "sources"
         ],
-        "title": "Summary",
-        "type": "object"
+        "title": "Summary"
       },
       "UncertainWord": {
         "properties": {
@@ -1262,38 +1499,51 @@
       "Uncertainty": {
         "properties": {
           "id": {
-            "title": "Id",
-            "type": "string"
+            "type": "string",
+            "title": "Id"
           },
           "severity": {
+            "type": "string",
             "enum": [
               "info",
               "warning"
             ],
-            "title": "Severity",
-            "type": "string"
+            "title": "Severity"
+          },
+          "code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Code",
+            "description": "Set when the server raised it"
           },
           "message": {
-            "title": "Message",
-            "type": "string"
+            "type": "string",
+            "title": "Message"
           },
           "sources": {
-            "default": [],
             "items": {
               "$ref": "#/components/schemas/SourceRef"
             },
+            "type": "array",
             "title": "Sources",
-            "type": "array"
+            "default": []
           }
         },
+        "type": "object",
         "required": [
           "id",
           "severity",
+          "code",
           "message",
           "sources"
         ],
-        "title": "Uncertainty",
-        "type": "object"
+        "title": "Uncertainty"
       }
     }
   }

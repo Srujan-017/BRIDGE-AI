@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import __version__
-from app.api import extract, health
+from app.api import analyze, extract, health
 from app.config import Settings, get_settings
 from app.errors import ErrorResponse, register_error_handlers
 from app.logging_setup import configure_logging
@@ -17,7 +17,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(
         title="BridgeAI API",
         version=__version__,
-        responses={code: {"model": ErrorResponse} for code in (400, 413, 415, 422, 429, 500)},
+        responses={
+            code: {"model": ErrorResponse} for code in (400, 413, 415, 422, 429, 500, 502, 503)
+        },
     )
     app.state.settings = settings
 
@@ -35,6 +37,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     register_error_handlers(app)
     app.include_router(health.router)
     app.include_router(extract.router)
+    app.include_router(analyze.router)
     return app
 
 

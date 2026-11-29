@@ -34,6 +34,9 @@ class KeyDetail(ApiModel):
     sources: list[SourceRef] = []
     confidence: Literal["high", "medium", "low"]
     verified: bool = Field(default=False, description="Set only by the server's verifier")
+    flags: list[str] = Field(
+        default=[], examples=[["AMBIGUOUS_DATE", "DATE_PASSED", "QUOTE_NOT_FOUND"]]
+    )
     note: str | None = None
 
 
@@ -51,6 +54,7 @@ class ChecklistItem(ApiModel):
 class Uncertainty(ApiModel):
     id: str
     severity: Literal["info", "warning"]
+    code: str | None = Field(default=None, description="Set when the server raised it")
     message: str
     sources: list[SourceRef] = []
 
@@ -85,6 +89,19 @@ class Analysis(ApiModel):
     uncertainties: list[Uncertainty] = []
     glossary: list[GlossaryEntry] = []
     other_mentions: OtherMentions = OtherMentions()
+
+
+class PageText(ApiModel):
+    number: int = Field(ge=1, le=100)
+    text: str
+
+
+class AnalyzeRequest(ApiModel):
+    """Body of POST /api/analyze: the text after the person has checked it."""
+
+    pages: list[PageText] = Field(min_length=1, max_length=100)
+    lang: Lang
+    reading_level: ReadingLevel = "simple"
 
 
 class AnalyzeResponse(ApiModel):

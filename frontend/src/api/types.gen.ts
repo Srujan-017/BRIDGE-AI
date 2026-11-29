@@ -55,6 +55,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/analyze": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Analyze Document */
+        post: operations["analyze_document_api_analyze_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -112,6 +129,25 @@ export interface components {
              */
             otherMentions: components["schemas"]["OtherMentions"];
         };
+        /**
+         * AnalyzeRequest
+         * @description Body of POST /api/analyze: the text after the person has checked it.
+         */
+        AnalyzeRequest: {
+            /** Pages */
+            pages: components["schemas"]["PageText"][];
+            /**
+             * Lang
+             * @enum {string}
+             */
+            lang: "en" | "kn" | "hi";
+            /**
+             * Readinglevel
+             * @default simple
+             * @enum {string}
+             */
+            readingLevel: "simple" | "very_simple";
+        };
         /** AnalyzeResponse */
         AnalyzeResponse: {
             /** Segments */
@@ -158,15 +194,11 @@ export interface components {
             order: number;
             /** Action */
             action: string;
-            /**
-             * Details
-             * @default null
-             */
+            /** Details */
             details: string | null;
             /**
              * Duedate
              * @description Only if stated in the document
-             * @default null
              */
             dueDate: string | null;
             /**
@@ -179,10 +211,7 @@ export interface components {
              * @default false
              */
             verified: boolean;
-            /**
-             * Confirmnote
-             * @default null
-             */
+            /** Confirmnote */
             confirmNote: string | null;
         };
         /** EligibilityQuestion */
@@ -325,7 +354,6 @@ export interface components {
             value: string;
             /**
              * Normalized
-             * @default null
              * @example 2026-03-31
              * @example INR 25000
              */
@@ -347,9 +375,16 @@ export interface components {
              */
             verified: boolean;
             /**
-             * Note
-             * @default null
+             * Flags
+             * @default []
+             * @example [
+             *       "AMBIGUOUS_DATE",
+             *       "DATE_PASSED",
+             *       "QUOTE_NOT_FOUND"
+             *     ]
              */
+            flags: string[];
+            /** Note */
             note: string | null;
         };
         /**
@@ -383,6 +418,13 @@ export interface components {
              * @default []
              */
             amounts: string[];
+        };
+        /** PageText */
+        PageText: {
+            /** Number */
+            number: number;
+            /** Text */
+            text: string;
         };
         /**
          * PastedText
@@ -426,10 +468,7 @@ export interface components {
             heading: string;
             /** Simple */
             simple: string;
-            /**
-             * Next
-             * @default null
-             */
+            /** Next */
             next: string | null;
             /**
              * Sources
@@ -459,13 +498,11 @@ export interface components {
             /**
              * Quote
              * @description Exact words from the document
-             * @default null
              */
             quote: string | null;
             /**
              * Ok
              * @description Set by the verifier
-             * @default null
              */
             ok: boolean | null;
         };
@@ -500,6 +537,11 @@ export interface components {
              * @enum {string}
              */
             severity: "info" | "warning";
+            /**
+             * Code
+             * @description Set when the server raised it
+             */
+            code: string | null;
             /** Message */
             message: string;
             /**
@@ -589,6 +631,24 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
+            /** @description Bad Gateway */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
         };
     };
     extract_pasted_text_api_extract_text_post: {
@@ -667,6 +727,24 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
+            /** @description Bad Gateway */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
         };
     };
     extract_files_api_extract_post: {
@@ -738,6 +816,120 @@ export interface operations {
             };
             /** @description Internal Server Error */
             500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Bad Gateway */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    analyze_document_api_analyze_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnalyzeRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnalyzeResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unsupported Media Type */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Bad Gateway */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };
