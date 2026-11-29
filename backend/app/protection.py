@@ -31,9 +31,14 @@ class RateLimitMiddleware:
     """
 
     def __init__(
-        self, app: ASGIApp, limit: str, clock: Callable[[], float] = time.monotonic
+        self,
+        app: ASGIApp,
+        limit: str,
+        clock: Callable[[], float] = time.monotonic,
+        proxy_hops: int = 0,
     ) -> None:
         self.app = app
+        self.proxy_hops = proxy_hops
         self.max_requests, self.window = parse_rate_limit(limit)
         self.clock = clock
         self.hits: dict[str, deque[float]] = {}
@@ -47,8 +52,7 @@ class RateLimitMiddleware:
             await self.app(scope, receive, send)
             return
 
-        # Behind a proxy, run uvicorn with --proxy-headers so this is the real client
-        client = scope["client"][0] if scope.get("client") else "unknown"
+        client = self._client(scope)
         wait = self._wait_time(client)
         if wait > 0:
             response = error_response(
@@ -61,6 +65,15 @@ class RateLimitMiddleware:
             await response(scope, receive, send)
             return
         await self.app(scope, receive, send)
+
+    def _client(self, scope: Scope) -> str:
+        """The caller's address. Behind proxies, only the entries they added are trusted:
+        anything further left in X-Forwarded-For can be made up by the caller."""
+        if self.proxy_hops:
+            forwarded = Headers(scope=scope).get("x-forwarded-for", "").split(",")
+            if len(forwarded) >= self.proxy_hops and forwarded[-self.proxy_hops].strip():
+                return forwarded[-self.proxy_hops].strip()
+        return scope["client"][0] if scope.get("client") else "unknown"
 
     def _wait_time(self, client: str) -> float:
         """Record a request, or return how many seconds until one is allowed."""

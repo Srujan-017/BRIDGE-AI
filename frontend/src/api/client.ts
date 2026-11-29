@@ -6,6 +6,8 @@ import type {
   StreamEvent,
 } from "./types";
 
+import { usePreferences } from "@/store/preferences";
+
 // Empty in development, where Vite forwards /api to the backend
 const BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
 
@@ -93,6 +95,13 @@ async function readStream<T>(
   throw new ApiError("NETWORK", "The connection was lost while reading.");
 }
 
+/** In demo mode the samples are answered from a recording; everything else goes live. */
+async function recorded<T>(path: string, body: object): Promise<T | undefined> {
+  if (!usePreferences.getState().demoMode) return undefined;
+  const demo = await import("@/features/demo/demo");
+  return demo.recordedReply(path, body) as T | undefined;
+}
+
 /** Upload files, reporting each progress line while the server reads the pages. */
 export async function apiUpload<T>(
   path: string,
@@ -119,6 +128,11 @@ export async function apiAsk(
   onToken: (text: string) => void,
   signal?: AbortSignal,
 ): Promise<Answer> {
+  const demo = await recorded<Answer>("/api/ask", body);
+  if (demo) {
+    onToken(demo.text);
+    return demo;
+  }
   const response = await send("/api/ask", {
     method: "POST",
     signal,
@@ -140,13 +154,15 @@ export function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> {
   return request<T>(path, { signal });
 }
 
-export function apiPost<T>(
+export async function apiPost<T>(
   path: string,
   body: FormData | object,
   signal?: AbortSignal,
 ): Promise<T> {
   // The browser sets the multipart boundary itself, so only JSON needs a header
   if (body instanceof FormData) return request<T>(path, { method: "POST", body, signal });
+  const demo = await recorded<T>(path, body);
+  if (demo !== undefined) return demo;
   return request<T>(path, {
     method: "POST",
     signal,

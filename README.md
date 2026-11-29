@@ -6,12 +6,14 @@ BridgeAI turns complex documents into plain-language explanations, source-linked
 a checklist of next steps, in English, Kannada and Hindi. Built by Team Aeternex.
 
 The full feature list and roadmap are in [MASTER_PLAN.md](MASTER_PLAN.md).
-**Current status:** Phases 1 to 7 are built. Accuracy on the small invented test set is in
-[eval/report.md](eval/report.md). Still needed from people: usability sessions, a native-speaker
-review and screen-reader checks. Deployment (Phase 8) is next.
+**Current status:** all features are built (Phases 1 to 8 of the plan). It is **not deployed
+yet**, and usability sessions, a native-speaker review and screen-reader checks are still to do.
 
-To try offline use and installing, run the built app: `npm run build; npm run preview` in
-`frontend`.
+![Verify screen](docs/screenshots/4-verify.png)
+
+- Try it without a key: run the app and add `?demo=1` to the address, then open a sample.
+- [Putting it online](docs/deploy.md) · [Demo script](docs/demo-script.md) ·
+  [Accuracy](eval/report.md) · [Privacy](docs/privacy.md)
 
 ## Prerequisites
 
@@ -52,6 +54,22 @@ npm run dev
 
 Open <http://localhost:5173>. In development, a status card at the bottom of the home screen
 should say **Service is ready**.
+
+## Run it (macOS and Linux)
+
+Same steps, with these commands:
+
+```bash
+docker compose up backend            # terminal 1
+cd frontend && npm install && npm run dev   # terminal 2
+```
+
+Without Docker:
+
+```bash
+cd backend && python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
+.venv/bin/uvicorn app.main:app --reload --no-access-log
+```
 
 ## Try the camera on a phone
 

@@ -1,10 +1,13 @@
 import "fake-indexeddb/auto";
 import "@testing-library/jest-dom/vitest";
 
-import { cleanup } from "@testing-library/react";
+import { cleanup, configure } from "@testing-library/react";
 import { afterEach, beforeEach, vi } from "vitest";
 
 import { useSession } from "@/store/session";
+
+// Screens load on demand, which can take over a second on a busy machine
+configure({ asyncUtilTimeout: 4000 });
 
 beforeEach(() => {
   // Things jsdom does not provide

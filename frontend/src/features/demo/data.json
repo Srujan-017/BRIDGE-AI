@@ -1,0 +1,4586 @@
+{
+ "samples": {
+  "scholarship": {
+   "lang": "en",
+   "text": "Example District Scholarship Office\nIllustrative sample. Not a real document.\n\nNotice No. EX/SCH/2026/014\n\nApplications are invited for the Example Merit Scholarship for students of classes 9 to 12.\nApplicants must submit the completed form and the required supporting documents before the stated deadline.\nThe scholarship amount is Rs. 6,000 per year.\n\nEligibility:\n1. The family's annual income must not exceed Rs. 2,50,000.\n2. The student must have scored at least 60% in the previous examination.\n\nDocuments required:\n1. Income certificate\n2. Marks card of the previous year\n3. Copy of the bank passbook\n4. School bonafide certificate\n\nLast date: 03/01/2027. Late applications will not be accepted.",
+   "analyses": {
+    "en": {
+     "lang": "en",
+     "readingLevel": "simple",
+     "documentType": "Scholarship notice",
+     "summary": {
+      "text": "Students in classes 9 to 12 can apply for a scholarship of Rs. 6,000 per year if they meet the income and marks rules.",
+      "sources": [
+       {
+        "segmentId": "p1-s5",
+        "quote": "Applications are invited for the Example Merit Scholarship for students of classes 9 to 12.",
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s7",
+        "quote": "The scholarship amount is Rs. 6,000 per year.",
+        "ok": true
+       }
+      ]
+     },
+     "sections": [
+      {
+       "id": "s1",
+       "heading": "Scholarship Details",
+       "simple": "You can get Rs. 6,000 per year if you study in class 9, 10, 11, or 12.",
+       "next": "Check if you meet the marks and family income rules.",
+       "sources": [
+        {
+         "segmentId": "p1-s5",
+         "quote": "Applications are invited for the Example Merit Scholarship for students of classes 9 to 12.",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s7",
+         "quote": "The scholarship amount is Rs. 6,000 per year.",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "s2",
+       "heading": "Who Can Apply",
+       "simple": "Your family must earn Rs. 2,50,000 or less each year, and you must have scored at least 60% in your last exam.",
+       "next": "Check your last exam marks and your family income certificate.",
+       "sources": [
+        {
+         "segmentId": "p1-s9",
+         "quote": "The family's annual income must not exceed Rs. 2,50,000.",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s10",
+         "quote": "The student must have scored at least 60% in the previous examination.",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "s3",
+       "heading": "Documents You Need",
+       "simple": "You must attach an income certificate, your marks card, a copy of your bank passbook, and a school bonafide certificate with your form.",
+       "next": "Collect all four required documents.",
+       "sources": [
+        {
+         "segmentId": "p1-s12",
+         "quote": "1. Income certificate",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s13",
+         "quote": "2. Marks card of the previous year",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s14",
+         "quote": "3. Copy of the bank passbook",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s15",
+         "quote": "4. School bonafide certificate",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "s4",
+       "heading": "Deadline",
+       "simple": "You must send your form and documents by January 3, 2027, because late applications are not accepted.",
+       "next": "Submit everything before the last date.",
+       "sources": [
+        {
+         "segmentId": "p1-s16",
+         "quote": "Last date: 03/01/2027.",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s17",
+         "quote": "Late applications will not be accepted.",
+         "ok": true
+        }
+       ]
+      }
+     ],
+     "keyDetails": [
+      {
+       "id": "d1",
+       "category": "reference",
+       "label": "Notice Number",
+       "value": "Notice No. EX/SCH/2026/014",
+       "normalized": null,
+       "sources": [
+        {
+         "segmentId": "p1-s4",
+         "quote": "Notice No. EX/SCH/2026/014",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d2",
+       "category": "amount",
+       "label": "Scholarship Amount",
+       "value": "Rs. 6,000 per year",
+       "normalized": "INR 6000",
+       "sources": [
+        {
+         "segmentId": "p1-s7",
+         "quote": "Rs. 6,000 per year.",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d3",
+       "category": "amount",
+       "label": "Maximum Family Income",
+       "value": "Rs. 2,50,000",
+       "normalized": "INR 250000",
+       "sources": [
+        {
+         "segmentId": "p1-s9",
+         "quote": "Rs. 2,50,000.",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d4",
+       "category": "requirement",
+       "label": "Minimum Marks",
+       "value": "at least 60%",
+       "normalized": null,
+       "sources": [
+        {
+         "segmentId": "p1-s10",
+         "quote": "at least 60%",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s10",
+         "quote": "60%",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d5",
+       "category": "date",
+       "label": "Last Date",
+       "value": "03/01/2027",
+       "normalized": "2027-01-03",
+       "sources": [
+        {
+         "segmentId": "p1-s16",
+         "quote": "03/01/2027.",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [
+        "AMBIGUOUS_DATE"
+       ],
+       "note": null
+      }
+     ],
+     "checklist": [
+      {
+       "id": "c1",
+       "order": 1,
+       "action": "Fill out the application form",
+       "details": null,
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s6",
+         "quote": "Applicants must submit the completed form",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c2",
+       "order": 2,
+       "action": "Gather the income certificate, marks card of the previous year, copy of the bank passbook, and school bonafide certificate",
+       "details": null,
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s12",
+         "quote": "1. Income certificate",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s13",
+         "quote": "2. Marks card of the previous year",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s14",
+         "quote": "3. Copy of the bank passbook",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s15",
+         "quote": "4. School bonafide certificate",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c3",
+       "order": 3,
+       "action": "Submit the completed form and required documents before the last date",
+       "details": null,
+       "dueDate": "2027-01-03",
+       "sources": [
+        {
+         "segmentId": "p1-s6",
+         "quote": "Applicants must submit the completed form and the required supporting documents before the stated deadline.",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s16",
+         "quote": "Last date: 03/01/2027.",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      }
+     ],
+     "eligibility": [
+      {
+       "id": "e1",
+       "question": "Are you a student of classes 9 to 12?",
+       "sources": [
+        {
+         "segmentId": "p1-s5",
+         "quote": "students of classes 9 to 12",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "e2",
+       "question": "Is your family's annual income Rs. 2,50,000 or less?",
+       "sources": [
+        {
+         "segmentId": "p1-s9",
+         "quote": "The family's annual income must not exceed Rs. 2,50,000.",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "e3",
+       "question": "Did you score at least 60% in the previous examination?",
+       "sources": [
+        {
+         "segmentId": "p1-s10",
+         "quote": "The student must have scored at least 60% in the previous examination.",
+         "ok": true
+        }
+       ]
+      }
+     ],
+     "uncertainties": [],
+     "glossary": [
+      {
+       "term": "Annual income",
+       "meaning": "How much money your family makes in one year."
+      },
+      {
+       "term": "Bonafide certificate",
+       "meaning": "A letter from your school that proves you are a student there."
+      }
+     ],
+     "otherMentions": {
+      "dates": [],
+      "amounts": []
+     }
+    },
+    "kn": {
+     "lang": "kn",
+     "readingLevel": "simple",
+     "documentType": "ವಿದ್ಯಾರ್ಥಿವೇತನ ಸೂಚನೆ",
+     "summary": {
+      "text": "9ರಿಂದ 12ನೇ ತರಗತಿಯ ವಿದ್ಯಾರ್ಥಿಗಳು ಆದಾಯ ಮತ್ತು ಅಂಕಗಳ ನಿಯಮಗಳನ್ನು ಪೂರೈಸಿದರೆ ವರ್ಷಕ್ಕೆ ರೂ. 6,000 ವಿದ್ಯಾರ್ಥಿವೇತನಕ್ಕೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಬಹುದು.",
+      "sources": [
+       {
+        "segmentId": "p1-s5",
+        "quote": "Applications are invited for the Example Merit Scholarship for students of classes 9 to 12.",
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s7",
+        "quote": "The scholarship amount is Rs. 6,000 per year.",
+        "ok": true
+       }
+      ]
+     },
+     "sections": [
+      {
+       "id": "s1",
+       "heading": "ವಿದ್ಯಾರ್ಥಿವೇತನದ ವಿವರಗಳು",
+       "simple": "ನೀವು 9, 10, 11 ಅಥವಾ 12ನೇ ತರಗತಿಯಲ್ಲಿ ಓದುತ್ತಿದ್ದರೆ ವರ್ಷಕ್ಕೆ ರೂ. 6,000 ಪಡೆಯಬಹುದು.",
+       "next": "ನೀವು ಅಂಕಗಳು ಮತ್ತು ಕುಟುಂಬದ ಆದಾಯದ ನಿಯಮಗಳನ್ನು ಪೂರೈಸುತ್ತೀರಾ ಎಂದು ಪರಿಶೀಲಿಸಿ.",
+       "sources": [
+        {
+         "segmentId": "p1-s5",
+         "quote": "Applications are invited for the Example Merit Scholarship for students of classes 9 to 12.",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s7",
+         "quote": "The scholarship amount is Rs. 6,000 per year.",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "s2",
+       "heading": "ಯಾರು ಅರ್ಜಿ ಸಲ್ಲಿಸಬಹುದು",
+       "simple": "ನಿಮ್ಮ ಕುಟುಂಬದ ವಾರ್ಷಿಕ ಆದಾಯ ರೂ. 2,50,000 ಅಥವಾ ಅದಕ್ಕಿಂತ ಕಡಿಮೆ ಇರಬೇಕು ಮತ್ತು ನೀವು ಹಿಂದಿನ ಪರೀಕ್ಷೆಯಲ್ಲಿ ಕನಿಷ್ಠ 60% ಅಂಕಗಳನ್ನು ಗಳಿಸಿರಬೇಕು.",
+       "next": "ನಿಮ್ಮ ಹಿಂದಿನ ಪರೀಕ್ಷೆಯ ಅಂಕಗಳು ಮತ್ತು ಕುಟುಂಬದ ಆದಾಯ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಪರಿಶೀಲಿಸಿ.",
+       "sources": [
+        {
+         "segmentId": "p1-s9",
+         "quote": "The family's annual income must not exceed Rs. 2,50,000.",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s10",
+         "quote": "The student must have scored at least 60% in the previous examination.",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "s3",
+       "heading": "ನಿಮಗೆ ಬೇಕಾದ ದಾಖಲೆಗಳು",
+       "simple": "ನಿಮ್ಮ ಅರ್ಜಿಯೊಂದಿಗೆ ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ, ಅಂಕಪಟ್ಟಿ, ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್ ಪ್ರತಿಯನ್ನು ಮತ್ತು ಶಾಲಾ ಬೋನಫೈಡ್ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಲಗತ್ತಿಸಬೇಕು.",
+       "next": "ಅಗತ್ಯವಿರುವ ಎಲ್ಲಾ ನಾಲ್ಕು ದಾಖಲೆಗಳನ್ನು ಸಂಗ್ರಹಿಸಿ.",
+       "sources": [
+        {
+         "segmentId": "p1-s12",
+         "quote": "1. Income certificate",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s13",
+         "quote": "2. Marks card of the previous year",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s14",
+         "quote": "3. Copy of the bank passbook",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s15",
+         "quote": "4. School bonafide certificate",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "s4",
+       "heading": "ಕೊನೆಯ ದಿನಾಂಕ",
+       "simple": "You must send your form and documents by January 3, 2027, because late applications are not accepted.",
+       "next": "ಕೊನೆಯ ದಿನಾಂಕದ ಮೊದಲು ಎಲ್ಲವನ್ನೂ ಸಲ್ಲಿಸಿ.",
+       "sources": [
+        {
+         "segmentId": "p1-s16",
+         "quote": "Last date: 03/01/2027.",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s17",
+         "quote": "Late applications will not be accepted.",
+         "ok": true
+        }
+       ]
+      }
+     ],
+     "keyDetails": [
+      {
+       "id": "d1",
+       "category": "reference",
+       "label": "ಸೂಚನೆ ಸಂಖ್ಯೆ",
+       "value": "ಸೂಚನೆ ಸಂಖ್ಯೆ EX/SCH/2026/014",
+       "normalized": null,
+       "sources": [
+        {
+         "segmentId": "p1-s4",
+         "quote": "Notice No. EX/SCH/2026/014",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d2",
+       "category": "amount",
+       "label": "ವಿದ್ಯಾರ್ಥಿವೇತನ ಮೊತ್ತ",
+       "value": "ವರ್ಷಕ್ಕೆ ರೂ. 6,000",
+       "normalized": "INR 6000",
+       "sources": [
+        {
+         "segmentId": "p1-s7",
+         "quote": "Rs. 6,000 per year.",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d3",
+       "category": "amount",
+       "label": "ಗರಿಷ್ಠ ಕುಟುಂಬ ಆದಾಯ",
+       "value": "ರೂ. 2,50,000",
+       "normalized": "INR 250000",
+       "sources": [
+        {
+         "segmentId": "p1-s9",
+         "quote": "Rs. 2,50,000.",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d4",
+       "category": "requirement",
+       "label": "ಕನಿಷ್ಠ ಅಂಕಗಳು",
+       "value": "ಕನಿಷ್ಠ 60%",
+       "normalized": null,
+       "sources": [
+        {
+         "segmentId": "p1-s10",
+         "quote": "at least 60%",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s10",
+         "quote": "60%",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d5",
+       "category": "date",
+       "label": "ಕೊನೆಯ ದಿನಾಂಕ",
+       "value": "03/01/2027",
+       "normalized": "2027-01-03",
+       "sources": [
+        {
+         "segmentId": "p1-s16",
+         "quote": "03/01/2027.",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [
+        "AMBIGUOUS_DATE"
+       ],
+       "note": null
+      }
+     ],
+     "checklist": [
+      {
+       "id": "c1",
+       "order": 1,
+       "action": "ಅರ್ಜಿ ನಮೂನೆಯನ್ನು ಭರ್ತಿ ಮಾಡಿ",
+       "details": null,
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s6",
+         "quote": "Applicants must submit the completed form",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c2",
+       "order": 2,
+       "action": "ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ, ಹಿಂದಿನ ವರ್ಷದ ಅಂಕಪಟ್ಟಿ, ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್ ಪ್ರತಿ ಮತ್ತು ಶಾಲಾ ಬೋನಫೈಡ್ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಸಂಗ್ರಹಿಸಿ",
+       "details": null,
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s12",
+         "quote": "1. Income certificate",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s13",
+         "quote": "2. Marks card of the previous year",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s14",
+         "quote": "3. Copy of the bank passbook",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s15",
+         "quote": "4. School bonafide certificate",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c3",
+       "order": 3,
+       "action": "ತುಂಬಿದ ಅರ್ಜಿ ಮತ್ತು ಅಗತ್ಯ ದಾಖಲೆಗಳನ್ನು ಕೊನೆಯ ದಿನಾಂಕದ ಮೊದಲು ಸಲ್ಲಿಸಿ",
+       "details": null,
+       "dueDate": "2027-01-03",
+       "sources": [
+        {
+         "segmentId": "p1-s6",
+         "quote": "Applicants must submit the completed form and the required supporting documents before the stated deadline.",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s16",
+         "quote": "Last date: 03/01/2027.",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      }
+     ],
+     "eligibility": [
+      {
+       "id": "e1",
+       "question": "ನೀವು 9ರಿಂದ 12ನೇ ತರಗತಿಯ ವಿದ್ಯಾರ್ಥಿಯೇ?",
+       "sources": [
+        {
+         "segmentId": "p1-s5",
+         "quote": "students of classes 9 to 12",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "e2",
+       "question": "ನಿಮ್ಮ ಕುಟುಂಬದ ವಾರ್ಷಿಕ ಆದಾಯ ರೂ. 2,50,000 ಅಥವಾ ಕಡಿಮೆ ಇದೆಯೇ?",
+       "sources": [
+        {
+         "segmentId": "p1-s9",
+         "quote": "The family's annual income must not exceed Rs. 2,50,000.",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "e3",
+       "question": "ಹಿಂದಿನ ಪರೀಕ್ಷೆಯಲ್ಲಿ ನೀವು ಕನಿಷ್ಠ 60% ಅಂಕಗಳನ್ನು ಗಳಿಸಿದ್ದೀರಾ?",
+       "sources": [
+        {
+         "segmentId": "p1-s10",
+         "quote": "The student must have scored at least 60% in the previous examination.",
+         "ok": true
+        }
+       ]
+      }
+     ],
+     "uncertainties": [],
+     "glossary": [
+      {
+       "term": "ವಾರ್ಷಿಕ ಆದಾಯ",
+       "meaning": "ನಿಮ್ಮ ಕುಟುಂಬವು ಒಂದು ವರ್ಷದಲ್ಲಿ ಗಳಿಸುವ ಹಣ."
+      },
+      {
+       "term": "ಬೋನಫೈಡ್ ಪ್ರಮಾಣಪತ್ರ",
+       "meaning": "ನೀವು ಅಲ್ಲಿನ ವಿದ್ಯಾರ್ಥಿ ಎಂದು ಸಾಬೀತುಪಡಿಸುವ ನಿಮ್ಮ ಶಾಲೆಯ ಪತ್ರ."
+      }
+     ],
+     "otherMentions": {
+      "dates": [],
+      "amounts": []
+     }
+    },
+    "hi": {
+     "lang": "hi",
+     "readingLevel": "simple",
+     "documentType": "स्कॉलरशिप का नोटिस",
+     "summary": {
+      "text": "कक्षा 9 से 12 तक के छात्र साल के 6,000 रुपये की स्कॉलरशिप के लिए आवेदन कर सकते हैं, अगर वे आय और नंबरों के नियमों को पूरा करते हैं।",
+      "sources": [
+       {
+        "segmentId": "p1-s5",
+        "quote": "Applications are invited for the Example Merit Scholarship for students of classes 9 to 12.",
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s7",
+        "quote": "The scholarship amount is Rs. 6,000 per year.",
+        "ok": true
+       }
+      ]
+     },
+     "sections": [
+      {
+       "id": "s1",
+       "heading": "स्कॉलरशिप की जानकारी",
+       "simple": "अगर आप कक्षा 9, 10, 11 या 12 में पढ़ते हैं, तो आपको साल के 6,000 रुपये मिल सकते हैं।",
+       "next": "देख लें कि क्या आप नंबर और परिवार की आय के नियमों पर खरे उतरते हैं।",
+       "sources": [
+        {
+         "segmentId": "p1-s5",
+         "quote": "Applications are invited for the Example Merit Scholarship for students of classes 9 to 12.",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s7",
+         "quote": "The scholarship amount is Rs. 6,000 per year.",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "s2",
+       "heading": "कौन आवेदन कर सकता है",
+       "simple": "आपके परिवार की साल की कमाई 2,50,000 रुपये या उससे कम होनी चाहिए, और आपके पिछले एग्जाम में कम से कम 60% नंबर आने चाहिए।",
+       "next": "अपने पिछले एग्जाम के नंबर और परिवार का आय प्रमाण पत्र चेक करें।",
+       "sources": [
+        {
+         "segmentId": "p1-s9",
+         "quote": "The family's annual income must not exceed Rs. 2,50,000.",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s10",
+         "quote": "The student must have scored at least 60% in the previous examination.",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "s3",
+       "heading": "ज़रूरी दस्तावेज़",
+       "simple": "फॉर्म के साथ आपको आय प्रमाण पत्र, मार्कशीट, बैंक पासबुक की कॉपी और स्कूल का बोनाफाइड सर्टिफिकेट लगाना होगा।",
+       "next": "ये चारों ज़रूरी दस्तावेज़ इकट्ठा कर लें।",
+       "sources": [
+        {
+         "segmentId": "p1-s12",
+         "quote": "1. Income certificate",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s13",
+         "quote": "2. Marks card of the previous year",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s14",
+         "quote": "3. Copy of the bank passbook",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s15",
+         "quote": "4. School bonafide certificate",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "s4",
+       "heading": "आखिरी तारीख",
+       "simple": "You must send your form and documents by January 3, 2027, because late applications are not accepted.",
+       "next": "आखिरी तारीख से पहले सब कुछ जमा कर दें।",
+       "sources": [
+        {
+         "segmentId": "p1-s16",
+         "quote": "Last date: 03/01/2027.",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s17",
+         "quote": "Late applications will not be accepted.",
+         "ok": true
+        }
+       ]
+      }
+     ],
+     "keyDetails": [
+      {
+       "id": "d1",
+       "category": "reference",
+       "label": "नोटिस नंबर",
+       "value": "नोटिस नं. EX/SCH/2026/014",
+       "normalized": null,
+       "sources": [
+        {
+         "segmentId": "p1-s4",
+         "quote": "Notice No. EX/SCH/2026/014",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d2",
+       "category": "amount",
+       "label": "स्कॉलरशिप की रकम",
+       "value": "प्रति वर्ष 6,000 रुपये",
+       "normalized": "INR 6000",
+       "sources": [
+        {
+         "segmentId": "p1-s7",
+         "quote": "Rs. 6,000 per year.",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d3",
+       "category": "amount",
+       "label": "परिवार की अधिकतम आय",
+       "value": "2,50,000 रुपये",
+       "normalized": "INR 250000",
+       "sources": [
+        {
+         "segmentId": "p1-s9",
+         "quote": "Rs. 2,50,000.",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d4",
+       "category": "requirement",
+       "label": "न्यूनतम अंक",
+       "value": "कम से कम 60%",
+       "normalized": null,
+       "sources": [
+        {
+         "segmentId": "p1-s10",
+         "quote": "at least 60%",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s10",
+         "quote": "60%",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d5",
+       "category": "date",
+       "label": "आखिरी तारीख",
+       "value": "03/01/2027",
+       "normalized": "2027-01-03",
+       "sources": [
+        {
+         "segmentId": "p1-s16",
+         "quote": "03/01/2027.",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [
+        "AMBIGUOUS_DATE"
+       ],
+       "note": null
+      }
+     ],
+     "checklist": [
+      {
+       "id": "c1",
+       "order": 1,
+       "action": "आवेदन फॉर्म भरें",
+       "details": null,
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s6",
+         "quote": "Applicants must submit the completed form",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c2",
+       "order": 2,
+       "action": "आय प्रमाण पत्र, पिछले साल की मार्कशीट, बैंक पासबुक की कॉपी और स्कूल का बोनाफाइड सर्टिफिकेट इकट्ठा करें",
+       "details": null,
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s12",
+         "quote": "1. Income certificate",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s13",
+         "quote": "2. Marks card of the previous year",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s14",
+         "quote": "3. Copy of the bank passbook",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s15",
+         "quote": "4. School bonafide certificate",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c3",
+       "order": 3,
+       "action": "भरा हुआ फॉर्म और ज़रूरी दस्तावेज़ आखिरी तारीख से पहले जमा करें",
+       "details": null,
+       "dueDate": "2027-01-03",
+       "sources": [
+        {
+         "segmentId": "p1-s6",
+         "quote": "Applicants must submit the completed form and the required supporting documents before the stated deadline.",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s16",
+         "quote": "Last date: 03/01/2027.",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      }
+     ],
+     "eligibility": [
+      {
+       "id": "e1",
+       "question": "क्या आप कक्षा 9 से 12 के छात्र हैं?",
+       "sources": [
+        {
+         "segmentId": "p1-s5",
+         "quote": "students of classes 9 to 12",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "e2",
+       "question": "क्या आपके परिवार की सालाना आय 2,50,000 रुपये या उससे कम है?",
+       "sources": [
+        {
+         "segmentId": "p1-s9",
+         "quote": "The family's annual income must not exceed Rs. 2,50,000.",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "e3",
+       "question": "क्या पिछले एग्जाम में आपके कम से कम 60% नंबर आए थे?",
+       "sources": [
+        {
+         "segmentId": "p1-s10",
+         "quote": "The student must have scored at least 60% in the previous examination.",
+         "ok": true
+        }
+       ]
+      }
+     ],
+     "uncertainties": [],
+     "glossary": [
+      {
+       "term": "सालाना आय",
+       "meaning": "एक साल में आपका परिवार कुल कितना कमाता है।"
+      },
+      {
+       "term": "बोनाफाइड सर्टिफिकेट",
+       "meaning": "आपके स्कूल का एक लेटर जो साबित करता है कि आप वहाँ पढ़ते हैं।"
+      }
+     ],
+     "otherMentions": {
+      "dates": [],
+      "amounts": []
+     }
+    }
+   },
+   "answers": {
+    "en": {
+     "What is the last date?": {
+      "text": "The last date is 03/01/2027 [p1-s16].",
+      "lang": "en",
+      "foundInDocument": true,
+      "sources": [
+       {
+        "segmentId": "p1-s16",
+        "quote": null,
+        "ok": true
+       }
+      ],
+      "verified": true
+     },
+     "Is there any fee?": {
+      "text": "",
+      "lang": "en",
+      "foundInDocument": false,
+      "sources": [],
+      "verified": true
+     },
+     "Who can apply?": {
+      "text": "Students of classes 9 to 12 can apply [p1-s5].",
+      "lang": "en",
+      "foundInDocument": true,
+      "sources": [
+       {
+        "segmentId": "p1-s5",
+        "quote": null,
+        "ok": true
+       }
+      ],
+      "verified": true
+     },
+     "Which documents do I need?": {
+      "text": "You need an income certificate [p1-s12].\nYou also need the marks card of the previous year [p1-s13].\nYou need a copy of the bank passbook [p1-s14].\nYou also need a school bonafide certificate [p1-s15].",
+      "lang": "en",
+      "foundInDocument": true,
+      "sources": [
+       {
+        "segmentId": "p1-s12",
+        "quote": null,
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s13",
+        "quote": null,
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s14",
+        "quote": null,
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s15",
+        "quote": null,
+        "ok": true
+       }
+      ],
+      "verified": true
+     }
+    },
+    "kn": {
+     "ಕೊನೆಯ ದಿನಾಂಕ ಯಾವುದು?": {
+      "text": "ಕೊನೆಯ ದಿನಾಂಕ 03/01/2027. [p1-s16]",
+      "lang": "kn",
+      "foundInDocument": true,
+      "sources": [
+       {
+        "segmentId": "p1-s16",
+        "quote": null,
+        "ok": true
+       }
+      ],
+      "verified": true
+     },
+     "ಯಾವ ದಾಖಲೆಗಳು ಬೇಕು?": {
+      "text": "ಅಗತ್ಯವಿರುವ ದಾಖಲೆಗಳು: 1. ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ. [p1-s11] [p1-s12] 2. ಹಿಂದಿನ ವರ್ಷದ ಅಂಕಪಟ್ಟಿ. [p1-s11] [p1-s13] 3. ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್‌ನ ಪ್ರತಿ. [p1-s11] [p1-s14] 4. ಶಾಲೆಯ ಬೋನಫೈಡ್ ಪ್ರಮಾಣಪತ್ರ. [p1-s11] [p1-s15]",
+      "lang": "kn",
+      "foundInDocument": true,
+      "sources": [
+       {
+        "segmentId": "p1-s11",
+        "quote": null,
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s12",
+        "quote": null,
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s13",
+        "quote": null,
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s14",
+        "quote": null,
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s15",
+        "quote": null,
+        "ok": true
+       }
+      ],
+      "verified": true
+     },
+     "ಯಾವುದಾದರೂ ಶುಲ್ಕ ಇದೆಯೇ?": {
+      "text": "",
+      "lang": "kn",
+      "foundInDocument": false,
+      "sources": [],
+      "verified": true
+     },
+     "ಯಾರು ಅರ್ಜಿ ಸಲ್ಲಿಸಬಹುದು?": {
+      "text": "9 ರಿಂದ 12 ನೇ తరగతి ವಿದ್ಯಾರ್ಥಿಗಳು ಅರ್ಜಿ ಸಲ್ಲಿಸಬಹುದು [p1-s5].",
+      "lang": "kn",
+      "foundInDocument": true,
+      "sources": [
+       {
+        "segmentId": "p1-s5",
+        "quote": null,
+        "ok": true
+       }
+      ],
+      "verified": true
+     }
+    },
+    "hi": {
+     "अंतिम तारीख़ क्या है?": {
+      "text": "अंतिम तारीख़ 03/01/2027 है [p1-s16].",
+      "lang": "hi",
+      "foundInDocument": true,
+      "sources": [
+       {
+        "segmentId": "p1-s16",
+        "quote": null,
+        "ok": true
+       }
+      ],
+      "verified": true
+     },
+     "कौन से दस्तावेज़ चाहिए?": {
+      "text": "आवश्यक दस्तावेज़ ये हैं: आय प्रमाण पत्र [p1-s12], पिछले वर्ष का अंक पत्र [p1-s13], बैंक पासबुक की प्रति [p1-s14], और स्कूल का बोनाफाइड प्रमाण पत्र [p1-s15]।",
+      "lang": "hi",
+      "foundInDocument": true,
+      "sources": [
+       {
+        "segmentId": "p1-s12",
+        "quote": null,
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s13",
+        "quote": null,
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s14",
+        "quote": null,
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s15",
+        "quote": null,
+        "ok": true
+       }
+      ],
+      "verified": true
+     },
+     "क्या कोई शुल्क है?": {
+      "text": "",
+      "lang": "hi",
+      "foundInDocument": false,
+      "sources": [],
+      "verified": true
+     },
+     "कौन आवेदन कर सकता है?": {
+      "text": "कक्षा 9 से 12 के छात्र आवेदन कर सकते हैं [p1-s5].",
+      "lang": "hi",
+      "foundInDocument": true,
+      "sources": [
+       {
+        "segmentId": "p1-s5",
+        "quote": null,
+        "ok": true
+       }
+      ],
+      "verified": true
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "p1-s1",
+     "page": 1,
+     "text": "Example District Scholarship Office"
+    },
+    {
+     "id": "p1-s2",
+     "page": 1,
+     "text": "Illustrative sample."
+    },
+    {
+     "id": "p1-s3",
+     "page": 1,
+     "text": "Not a real document."
+    },
+    {
+     "id": "p1-s4",
+     "page": 1,
+     "text": "Notice No. EX/SCH/2026/014"
+    },
+    {
+     "id": "p1-s5",
+     "page": 1,
+     "text": "Applications are invited for the Example Merit Scholarship for students of classes 9 to 12."
+    },
+    {
+     "id": "p1-s6",
+     "page": 1,
+     "text": "Applicants must submit the completed form and the required supporting documents before the stated deadline."
+    },
+    {
+     "id": "p1-s7",
+     "page": 1,
+     "text": "The scholarship amount is Rs. 6,000 per year."
+    },
+    {
+     "id": "p1-s8",
+     "page": 1,
+     "text": "Eligibility:"
+    },
+    {
+     "id": "p1-s9",
+     "page": 1,
+     "text": "1. The family's annual income must not exceed Rs. 2,50,000."
+    },
+    {
+     "id": "p1-s10",
+     "page": 1,
+     "text": "2. The student must have scored at least 60% in the previous examination."
+    },
+    {
+     "id": "p1-s11",
+     "page": 1,
+     "text": "Documents required:"
+    },
+    {
+     "id": "p1-s12",
+     "page": 1,
+     "text": "1. Income certificate"
+    },
+    {
+     "id": "p1-s13",
+     "page": 1,
+     "text": "2. Marks card of the previous year"
+    },
+    {
+     "id": "p1-s14",
+     "page": 1,
+     "text": "3. Copy of the bank passbook"
+    },
+    {
+     "id": "p1-s15",
+     "page": 1,
+     "text": "4. School bonafide certificate"
+    },
+    {
+     "id": "p1-s16",
+     "page": 1,
+     "text": "Last date: 03/01/2027."
+    },
+    {
+     "id": "p1-s17",
+     "page": 1,
+     "text": "Late applications will not be accepted."
+    }
+   ]
+  },
+  "healthClaim": {
+   "lang": "en",
+   "text": "Example Health Insurance Company\nIllustrative sample. Not a real document.\n\nClaim Ref. No. EX-CLM-000123\n\nDear Policyholder,\nWe have received your hospitalisation claim of Rs. 48,500.\nWe need the documents listed below to process it. Please send them within 30 days of discharge.\n\n1. Discharge summary\n2. Original hospital bills and payment receipts\n3. Prescription from the treating doctor\n4. A cancelled cheque\n\nAn amount of Rs. 3,200 for non-medical items is not payable under the policy.\nIf the documents are not received in time, the claim may be closed.",
+   "analyses": {
+    "en": {
+     "lang": "en",
+     "readingLevel": "simple",
+     "documentType": "Insurance claim notice",
+     "summary": {
+      "text": "The insurance company got your hospital claim for Rs. 48,500. They need four more documents from you within 30 days of leaving the hospital. Also, Rs. 3,200 for non-medical items will not be paid.",
+      "sources": [
+       {
+        "segmentId": "p1-s6",
+        "quote": "hospitalisation claim of Rs. 48,500",
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s7",
+        "quote": "We need the documents listed below to process it.",
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s8",
+        "quote": "Please send them within 30 days of discharge.",
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s13",
+        "quote": "An amount of Rs. 3,200 for non-medical items is not payable under the policy.",
+        "ok": true
+       }
+      ]
+     },
+     "sections": [
+      {
+       "id": "s1",
+       "heading": "Documents Needed",
+       "simple": "You need to send a discharge summary, original bills and payment receipts, the doctor's prescription, and a cancelled cheque.",
+       "next": "Gather these four papers to send to the company.",
+       "sources": [
+        {
+         "segmentId": "p1-s9",
+         "quote": "1. Discharge summary",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s10",
+         "quote": "2. Original hospital bills and payment receipts",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s11",
+         "quote": "3. Prescription from the treating doctor",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s12",
+         "quote": "4. A cancelled cheque",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "s2",
+       "heading": "Important Rules",
+       "simple": "You must send the papers within 30 days after leaving the hospital, or they might close your claim. Also, Rs. 3,200 for non-medical items will not be paid.",
+       "next": "Send your papers quickly so your claim stays open.",
+       "sources": [
+        {
+         "segmentId": "p1-s8",
+         "quote": "Please send them within 30 days of discharge.",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s13",
+         "quote": "An amount of Rs. 3,200 for non-medical items is not payable under the policy.",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s14",
+         "quote": "If the documents are not received in time, the claim may be closed.",
+         "ok": true
+        }
+       ]
+      }
+     ],
+     "keyDetails": [
+      {
+       "id": "d1",
+       "category": "reference",
+       "label": "Claim Reference Number",
+       "value": "EX-CLM-000123",
+       "normalized": null,
+       "sources": [
+        {
+         "segmentId": "p1-s4",
+         "quote": "Claim Ref. No. EX-CLM-000123",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d2",
+       "category": "amount",
+       "label": "Claim Amount",
+       "value": "Rs. 48,500",
+       "normalized": "INR 48500",
+       "sources": [
+        {
+         "segmentId": "p1-s6",
+         "quote": "Rs. 48,500",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d3",
+       "category": "amount",
+       "label": "Non-payable Amount",
+       "value": "Rs. 3,200",
+       "normalized": "INR 3200",
+       "sources": [
+        {
+         "segmentId": "p1-s13",
+         "quote": "Rs. 3,200",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d4",
+       "category": "date",
+       "label": "Time Limit",
+       "value": "within 30 days of discharge",
+       "normalized": null,
+       "sources": [
+        {
+         "segmentId": "p1-s8",
+         "quote": "within 30 days of discharge",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      }
+     ],
+     "checklist": [
+      {
+       "id": "c1",
+       "order": 1,
+       "action": "Collect the discharge summary",
+       "details": null,
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s9",
+         "quote": "Discharge summary",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c2",
+       "order": 2,
+       "action": "Collect the original hospital bills and payment receipts",
+       "details": null,
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s10",
+         "quote": "Original hospital bills and payment receipts",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c3",
+       "order": 3,
+       "action": "Collect the prescription from the treating doctor",
+       "details": null,
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s11",
+         "quote": "Prescription from the treating doctor",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c4",
+       "order": 4,
+       "action": "Get a cancelled cheque",
+       "details": null,
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s12",
+         "quote": "A cancelled cheque",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c5",
+       "order": 5,
+       "action": "Send them within 30 days of discharge",
+       "details": null,
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s8",
+         "quote": "Please send them within 30 days of discharge.",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      }
+     ],
+     "eligibility": [],
+     "uncertainties": [
+      {
+       "id": "u1",
+       "severity": "info",
+       "code": null,
+       "message": "The exact calendar date of discharge is not given, so the exact deadline date must be counted from the day you left the hospital.",
+       "sources": [
+        {
+         "segmentId": "p1-s8",
+         "quote": "within 30 days of discharge",
+         "ok": true
+        }
+       ]
+      }
+     ],
+     "glossary": [
+      {
+       "term": "Policyholder",
+       "meaning": "The person who owns the insurance policy."
+      },
+      {
+       "term": "Discharge summary",
+       "meaning": "A paper written by the hospital when you leave, explaining your illness and treatment."
+      },
+      {
+       "term": "Cancelled cheque",
+       "meaning": "A bank cheque with a line drawn across it so no money can be drawn from it, used to share bank account details safely."
+      }
+     ],
+     "otherMentions": {
+      "dates": [],
+      "amounts": []
+     }
+    },
+    "kn": {
+     "lang": "kn",
+     "readingLevel": "simple",
+     "documentType": "ವಿಮಾ ಕ್ಲೈಮ್ ನೋಟಿಸ್",
+     "summary": {
+      "text": "Rs. 48,500 ಕ್ಕಾಗಿ ನಿಮ್ಮ ಆಸ್ಪತ್ರೆ ಕ್ಲೈಮ್ ಅನ್ನು ವಿಮಾ ಕಂಪನಿಯು ಸ್ವೀಕರಿಸಿದೆ. ಆಸ್ಪತ್ರೆಯಿಂದ ಬಿಡುಗಡೆಯಾದ 30 ದಿನಗಳ ಒಳಗೆ ನೀವು ಅವರಿಂದ ನಾಲ್ಕು ಹೆಚ್ಚಿನ ದಾಖಲೆಗಳನ್ನು ನೀಡಬೇಕಾಗುತ್ತದೆ. ಜೊತೆಗೆ, ವೈದ್ಯಕೀಯೇತರ ವಸ್ತುಗಳಿಗೆ ನೀಡಬೇಕಾದ Rs. 3,200 ಅನ್ನು ಪಾವತಿಸಲಾಗುವುದಿಲ್ಲ.",
+      "sources": [
+       {
+        "segmentId": "p1-s6",
+        "quote": "hospitalisation claim of Rs. 48,500",
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s7",
+        "quote": "We need the documents listed below to process it.",
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s8",
+        "quote": "Please send them within 30 days of discharge.",
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s13",
+        "quote": "An amount of Rs. 3,200 for non-medical items is not payable under the policy.",
+        "ok": true
+       }
+      ]
+     },
+     "sections": [
+      {
+       "id": "s1",
+       "heading": "ಬೇಕಾಗಿರುವ ದಾಖಲೆಗಳು",
+       "simple": "ನೀವು ಡಿಸ್ಚಾರ್ಜ್ ಸಮ್ಮರಿ, ಅಸಲಿ ಬಿಲ್‌ಗಳು ಮತ್ತು ಪಾವತಿ ರಶೀದಿಗಳು, ವೈದ್ಯರ ಪ್ರಿಸ್ಕ್ರಿಪ್ಷನ್ ಮತ್ತು ರದ್ದುಗೊಳಿಸಿದ ಚೆಕ್ ಅನ್ನು ಕಳುಹಿಸಬೇಕು.",
+       "next": "ಕಂಪನಿಗೆ ಕಳುಹಿಸಲು ಈ ನಾಲ್ಕು ಕಾಗದಪತ್ರಗಳನ್ನು ಸಂಗ್ರಹಿಸಿ.",
+       "sources": [
+        {
+         "segmentId": "p1-s9",
+         "quote": "1. Discharge summary",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s10",
+         "quote": "2. Original hospital bills and payment receipts",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s11",
+         "quote": "3. Prescription from the treating doctor",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s12",
+         "quote": "4. A cancelled cheque",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "s2",
+       "heading": "ಪ್ರಮುಖ ನಿಯಮಗಳು",
+       "simple": "ನೀವು ಆಸ್ಪತ್ರೆಯಿಂದ ಬಿಡುಗಡೆಯಾದ 30 ದಿನಗಳ ಒಳಗೆ ಕಾಗದಪತ್ರಗಳನ್ನು ಕಳುಹಿಸಬೇಕು, ಇಲ್ಲದಿದ್ದರೆ ಅವರು ನಿಮ್ಮ ಕ್ಲೈಮ್ ಅನ್ನು ಮುಚ್ಚಬಹುದು. ಜೊತೆಗೆ, ವೈದ್ಯಕೀಯೇತರ ವಸ್ತುಗಳಿಗೆ ನೀಡಬೇಕಾದ Rs. 3,200 ಅನ್ನು ಪಾವತಿಸಲಾಗುವುದಿಲ್ಲ.",
+       "next": "ನಿಮ್ಮ ಕ್ಲೈಮ್ ತೆರೆದಿರಲು ನಿಮ್ಮ ಕಾಗದಪತ್ರಗಳನ್ನು ಬೇಗನೆ ಕಳುಹಿಸಿ.",
+       "sources": [
+        {
+         "segmentId": "p1-s8",
+         "quote": "Please send them within 30 days of discharge.",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s13",
+         "quote": "An amount of Rs. 3,200 for non-medical items is not payable under the policy.",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s14",
+         "quote": "If the documents are not received in time, the claim may be closed.",
+         "ok": true
+        }
+       ]
+      }
+     ],
+     "keyDetails": [
+      {
+       "id": "d1",
+       "category": "reference",
+       "label": "ಕ್ಲೈಮ್ ಉಲ್ಲೇಖ ಸಂಖ್ಯೆ",
+       "value": "EX-CLM-000123",
+       "normalized": null,
+       "sources": [
+        {
+         "segmentId": "p1-s4",
+         "quote": "Claim Ref. No. EX-CLM-000123",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d2",
+       "category": "amount",
+       "label": "ಕ್ಲೈಮ್ ಮೊತ್ತ",
+       "value": "Rs. 48,500",
+       "normalized": "INR 48500",
+       "sources": [
+        {
+         "segmentId": "p1-s6",
+         "quote": "Rs. 48,500",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d3",
+       "category": "amount",
+       "label": "ಪಾವತಿಸಲಾಗದ ಮೊತ್ತ",
+       "value": "Rs. 3,200",
+       "normalized": "INR 3200",
+       "sources": [
+        {
+         "segmentId": "p1-s13",
+         "quote": "Rs. 3,200",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d4",
+       "category": "date",
+       "label": "ಸಮಯ ಮಿತಿ",
+       "value": "ಡಿಸ್ಚಾರ್ಜ್ ಆದ 30 ದಿನಗಳ ಒಳಗೆ",
+       "normalized": null,
+       "sources": [
+        {
+         "segmentId": "p1-s8",
+         "quote": "within 30 days of discharge",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      }
+     ],
+     "checklist": [
+      {
+       "id": "c1",
+       "order": 1,
+       "action": "ಡಿಸ್ಚಾರ್ಜ್ ಸಮ್ಮರಿಯನ್ನು ಸಂಗ್ರಹಿಸಿ",
+       "details": null,
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s9",
+         "quote": "Discharge summary",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c2",
+       "order": 2,
+       "action": "ಅಸಲಿ ಆಸ್ಪತ್ರೆ ಬಿಲ್‌ಗಳು ಮತ್ತು ಪಾವತಿ ರಶೀದಿಗಳನ್ನು ಸಂಗ್ರಹಿಸಿ",
+       "details": null,
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s10",
+         "quote": "Original hospital bills and payment receipts",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c3",
+       "order": 3,
+       "action": "ಚಿಕಿತ್ಸೆ ನೀಡುವ ವೈದ್ಯರಿಂದ ಪ್ರಿಸ್ಕ್ರಿಪ್ಷನ್ ಸಂಗ್ರಹಿಸಿ",
+       "details": null,
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s11",
+         "quote": "Prescription from the treating doctor",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c4",
+       "order": 4,
+       "action": "ರದ್ದುಗೊಳಿಸಿದ ಚೆಕ್ ಅನ್ನು ಪಡೆಯಿರಿ",
+       "details": null,
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s12",
+         "quote": "A cancelled cheque",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c5",
+       "order": 5,
+       "action": "ಅವುಗಳನ್ನು ಡಿಸ್ಚಾರ್ಜ್ ಆದ 30 ದಿನಗಳ ಒಳಗೆ ಕಳುಹಿಸಿ",
+       "details": null,
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s8",
+         "quote": "Please send them within 30 days of discharge.",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      }
+     ],
+     "eligibility": [],
+     "uncertainties": [
+      {
+       "id": "u1",
+       "severity": "info",
+       "code": null,
+       "message": "ಡಿಸ್ಚಾರ್ಜ್‌ನ ನಿಖರವಾದ ದಿನಾಂಕವನ್ನು ನೀಡಿಲ್ಲ, ಆದ್ದರಿಂದ ನಿಖರವಾದ ಗಡುವು ದಿನಾಂಕವನ್ನು ನೀವು ಆಸ್ಪತ್ರೆಯಿಂದ ಹೊರಟ ದಿನದಿಂದ ಎಣಿಸಬೇಕು.",
+       "sources": [
+        {
+         "segmentId": "p1-s8",
+         "quote": "within 30 days of discharge",
+         "ok": true
+        }
+       ]
+      }
+     ],
+     "glossary": [
+      {
+       "term": "ಪಾಲಿಸಿದಾರರು",
+       "meaning": "ವಿಮಾ ಪಾಲಿಸಿಯನ್ನು ಹೊಂದಿರುವ ವ್ಯಕ್ತಿ."
+      },
+      {
+       "term": "ಡಿಸ್ಚಾರ್ಜ್ ಸಮ್ಮರಿ",
+       "meaning": "ನೀವು ಹೊರಡುವಾಗ ನಿಮ್ಮ ಕಾಯಿಲೆ ಮತ್ತು ಚಿಕಿತ್ಸೆಯನ್ನು ವಿವರಿಸಿ ಆಸ್ಪತ್ರೆಯಿಂದ ಬರೆಯಲಾದ ಕಾಗದ."
+      },
+      {
+       "term": "ರದ್ದುಗೊಳಿಸಿದ ಚೆಕ್",
+       "meaning": "ಬ್ಯಾಂಕ್ ಖಾತೆ ವಿವರಗಳನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಹಂಚಿಕೊಳ್ಳಲು ಬಳಸಲಾಗುವ, ಅದರಿಂದ ಹಣವನ್ನು ಡ್ರಾ ಮಾಡಲು ಸಾಧ್ಯವಾಗದಂತೆ ಅಡ್ಡಲಾಗಿ ಗೆರೆ ಎಳೆದ ಬ್ಯಾಂಕ್ ಚೆಕ್."
+      }
+     ],
+     "otherMentions": {
+      "dates": [],
+      "amounts": []
+     }
+    },
+    "hi": {
+     "lang": "hi",
+     "readingLevel": "simple",
+     "documentType": "बीमा क्लेम नोटिस",
+     "summary": {
+      "text": "बीमा कंपनी को Rs. 48,500 के लिए आपका अस्पताल का क्लेम मिल गया है। अस्पताल छोड़ने के 30 दिनों के भीतर उन्हें आपसे चार और दस्तावेजों की आवश्यकता है। साथ ही, गैर-चिकित्सा वस्तुओं के लिए Rs. 3,200 का भुगतान नहीं किया जाएगा।",
+      "sources": [
+       {
+        "segmentId": "p1-s6",
+        "quote": "hospitalisation claim of Rs. 48,500",
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s7",
+        "quote": "We need the documents listed below to process it.",
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s8",
+        "quote": "Please send them within 30 days of discharge.",
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s13",
+        "quote": "An amount of Rs. 3,200 for non-medical items is not payable under the policy.",
+        "ok": true
+       }
+      ]
+     },
+     "sections": [
+      {
+       "id": "s1",
+       "heading": "जरूरी दस्तावेज",
+       "simple": "आपको डिस्चार्ज समरी, मूल बिल और भुगतान रसीदें, डॉक्टर का पर्चा और एक कैंसिल्ड चेक भेजना होगा।",
+       "next": "कंपनी को भेजने के लिए ये चार कागजात इकट्ठा करें।",
+       "sources": [
+        {
+         "segmentId": "p1-s9",
+         "quote": "1. Discharge summary",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s10",
+         "quote": "2. Original hospital bills and payment receipts",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s11",
+         "quote": "3. Prescription from the treating doctor",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s12",
+         "quote": "4. A cancelled cheque",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "s2",
+       "heading": "महत्वपूर्ण नियम",
+       "simple": "अस्पताल छोड़ने के 30 दिनों के भीतर आपको कागजात भेजने होंगे, वरना वे आपका क्लेम बंद कर सकते हैं। साथ ही, गैर-चिकित्सा वस्तुओं के लिए Rs. 3,200 का भुगतान नहीं किया जाएगा।",
+       "next": "अपने कागजात जल्दी भेजें ताकि आपका क्लेम खुला रहे।",
+       "sources": [
+        {
+         "segmentId": "p1-s8",
+         "quote": "Please send them within 30 days of discharge.",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s13",
+         "quote": "An amount of Rs. 3,200 for non-medical items is not payable under the policy.",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s14",
+         "quote": "If the documents are not received in time, the claim may be closed.",
+         "ok": true
+        }
+       ]
+      }
+     ],
+     "keyDetails": [
+      {
+       "id": "d1",
+       "category": "reference",
+       "label": "क्लेम संदर्भ संख्या",
+       "value": "EX-CLM-000123",
+       "normalized": null,
+       "sources": [
+        {
+         "segmentId": "p1-s4",
+         "quote": "Claim Ref. No. EX-CLM-000123",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d2",
+       "category": "amount",
+       "label": "क्लेम राशि",
+       "value": "Rs. 48,500",
+       "normalized": "INR 48500",
+       "sources": [
+        {
+         "segmentId": "p1-s6",
+         "quote": "Rs. 48,500",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d3",
+       "category": "amount",
+       "label": "गैर-भुगतान योग्य राशि",
+       "value": "Rs. 3,200",
+       "normalized": "INR 3200",
+       "sources": [
+        {
+         "segmentId": "p1-s13",
+         "quote": "Rs. 3,200",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d4",
+       "category": "date",
+       "label": "समय सीमा",
+       "value": "डिस्चार्ज के 30 दिनों के भीतर",
+       "normalized": null,
+       "sources": [
+        {
+         "segmentId": "p1-s8",
+         "quote": "within 30 days of discharge",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      }
+     ],
+     "checklist": [
+      {
+       "id": "c1",
+       "order": 1,
+       "action": "डिस्चार्ज समरी लें",
+       "details": null,
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s9",
+         "quote": "Discharge summary",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c2",
+       "order": 2,
+       "action": "अस्पताल के मूल बिल और भुगतान रसीदें लें",
+       "details": null,
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s10",
+         "quote": "Original hospital bills and payment receipts",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c3",
+       "order": 3,
+       "action": "इलाज करने वाले डॉक्टर का पर्चा लें",
+       "details": null,
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s11",
+         "quote": "Prescription from the treating doctor",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c4",
+       "order": 4,
+       "action": "एक कैंसिल्ड चेक लें",
+       "details": null,
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s12",
+         "quote": "A cancelled cheque",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c5",
+       "order": 5,
+       "action": "उन्हें डिस्चार्ज के 30 दिनों के भीतर भेजें",
+       "details": null,
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s8",
+         "quote": "Please send them within 30 days of discharge.",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      }
+     ],
+     "eligibility": [],
+     "uncertainties": [
+      {
+       "id": "u1",
+       "severity": "info",
+       "code": null,
+       "message": "डिस्चार्ज की सटीक तारीख नहीं दी गई है, इसलिए अंतिम तारीख की गिनती अस्पताल छोड़ने के दिन से की जानी चाहिए।",
+       "sources": [
+        {
+         "segmentId": "p1-s8",
+         "quote": "within 30 days of discharge",
+         "ok": true
+        }
+       ]
+      }
+     ],
+     "glossary": [
+      {
+       "term": "पॉलिसीधारक",
+       "meaning": "वह व्यक्ति जिसके पास बीमा पॉलिसी है।"
+      },
+      {
+       "term": "डिस्चार्ज समरी",
+       "meaning": "अस्पताल छोड़ने पर उनके द्वारा लिखा गया एक कागजात, जो आपकी बीमारी और इलाज के बारे में बताता है।"
+      },
+      {
+       "term": "कैंसिल्ड चेक",
+       "meaning": "एक बैंक चेक जिस पर एक लाइन खींची होती है ताकि उससे कोई पैसा न निकाला जा सके, इसका उपयोग बैंक खाते की जानकारी सुरक्षित रूप से साझा करने के लिए किया जाता है।"
+      }
+     ],
+     "otherMentions": {
+      "dates": [],
+      "amounts": []
+     }
+    }
+   },
+   "answers": {
+    "en": {
+     "What is the last date?": {
+      "text": "Please send the documents within 30 days of discharge [p1-s8].",
+      "lang": "en",
+      "foundInDocument": true,
+      "sources": [
+       {
+        "segmentId": "p1-s8",
+        "quote": null,
+        "ok": true
+       }
+      ],
+      "verified": true
+     },
+     "Which documents do I need?": {
+      "text": "You need four documents [p1-s7, p1-s9].\nThese are the discharge summary, original hospital bills and payment receipts, the prescription from the treating doctor, and a cancelled cheque [p1-s9, p1-s10, p1-s11, p1-s12].",
+      "lang": "en",
+      "foundInDocument": true,
+      "sources": [
+       {
+        "segmentId": "p1-s7",
+        "quote": null,
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s9",
+        "quote": null,
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s10",
+        "quote": null,
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s11",
+        "quote": null,
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s12",
+        "quote": null,
+        "ok": true
+       }
+      ],
+      "verified": true
+     },
+     "Is there any fee?": {
+      "text": "",
+      "lang": "en",
+      "foundInDocument": false,
+      "sources": [],
+      "verified": true
+     },
+     "Who can apply?": {
+      "text": "",
+      "lang": "en",
+      "foundInDocument": false,
+      "sources": [],
+      "verified": true
+     }
+    },
+    "kn": {
+     "ಕೊನೆಯ ದಿನಾಂಕ ಯಾವುದು?": {
+      "text": "",
+      "lang": "kn",
+      "foundInDocument": false,
+      "sources": [],
+      "verified": true
+     },
+     "ಯಾವ ದಾಖಲೆಗಳು ಬೇಕು?": {
+      "text": "ನಿಮಗೆ ಬೇಕಾದ ದಾಖಲೆಗಳು: 1. ಡಿಸ್ಚಾರ್ಜ್ ಸಾರಾಂಶ [p1-s9]. 2. ಮೂಲ ಆಸ್ಪತ್ರೆ ಬಿಲ್ಗಳು ಮತ್ತು ಪಾವತಿ ರಶೀದಿಗಳು [p1-s10]. 3. ಚಿಕಿತ್ಸೆ ನೀಡುವ ವೈದ್ಯರ ಪ್ರಿಸ್ಕ್ರಿಪ್ಷನ್ [p1-s11]. 4. ರದ್ದುಗೊಳಿಸಿದ ಚೆಕ್ [p1-s12].",
+      "lang": "kn",
+      "foundInDocument": true,
+      "sources": [
+       {
+        "segmentId": "p1-s9",
+        "quote": null,
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s10",
+        "quote": null,
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s11",
+        "quote": null,
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s12",
+        "quote": null,
+        "ok": true
+       }
+      ],
+      "verified": true
+     },
+     "ಯಾವುದಾದರೂ ಶುಲ್ಕ ಇದೆಯೇ?": {
+      "text": "",
+      "lang": "kn",
+      "foundInDocument": false,
+      "sources": [],
+      "verified": true
+     },
+     "ಯಾರು ಅರ್ಜಿ ಸಲ್ಲಿಸಬಹುದು?": {
+      "text": "",
+      "lang": "kn",
+      "foundInDocument": false,
+      "sources": [],
+      "verified": true
+     }
+    },
+    "hi": {
+     "अंतिम तारीख़ क्या है?": {
+      "text": "कृपया अस्पताल से छुट्टी मिलने के 30 दिनों के भीतर दस्तावेज़ भेजें। [p1-s8]",
+      "lang": "hi",
+      "foundInDocument": true,
+      "sources": [
+       {
+        "segmentId": "p1-s8",
+        "quote": null,
+        "ok": true
+       }
+      ],
+      "verified": true
+     },
+     "कौन से दस्तावेज़ चाहिए?": {
+      "text": "हस्पताल से छुट्टी का सारांश चाहिए [p1-s9]. मूल हस्पताल के बिल और भुगतान की रसीदें चाहिए [p1-s10]. इलाज करने वाले डॉक्टर का नुस्खा चाहिए [p1-s11]. एक रद्द किया हुआ चेक चाहिए [p1-s12].",
+      "lang": "hi",
+      "foundInDocument": true,
+      "sources": [
+       {
+        "segmentId": "p1-s9",
+        "quote": null,
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s10",
+        "quote": null,
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s11",
+        "quote": null,
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s12",
+        "quote": null,
+        "ok": true
+       }
+      ],
+      "verified": true
+     },
+     "क्या कोई शुल्क है?": {
+      "text": "नीति के तहत गैर-चिकित्सा वस्तुओं के लिए 3,200 रुपये की राशि देय नहीं है [p1-s13]।",
+      "lang": "hi",
+      "foundInDocument": true,
+      "sources": [
+       {
+        "segmentId": "p1-s13",
+        "quote": null,
+        "ok": true
+       }
+      ],
+      "verified": true
+     },
+     "कौन आवेदन कर सकता है?": {
+      "text": "",
+      "lang": "hi",
+      "foundInDocument": false,
+      "sources": [],
+      "verified": true
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "p1-s1",
+     "page": 1,
+     "text": "Example Health Insurance Company"
+    },
+    {
+     "id": "p1-s2",
+     "page": 1,
+     "text": "Illustrative sample."
+    },
+    {
+     "id": "p1-s3",
+     "page": 1,
+     "text": "Not a real document."
+    },
+    {
+     "id": "p1-s4",
+     "page": 1,
+     "text": "Claim Ref. No. EX-CLM-000123"
+    },
+    {
+     "id": "p1-s5",
+     "page": 1,
+     "text": "Dear Policyholder,"
+    },
+    {
+     "id": "p1-s6",
+     "page": 1,
+     "text": "We have received your hospitalisation claim of Rs. 48,500."
+    },
+    {
+     "id": "p1-s7",
+     "page": 1,
+     "text": "We need the documents listed below to process it."
+    },
+    {
+     "id": "p1-s8",
+     "page": 1,
+     "text": "Please send them within 30 days of discharge."
+    },
+    {
+     "id": "p1-s9",
+     "page": 1,
+     "text": "1. Discharge summary"
+    },
+    {
+     "id": "p1-s10",
+     "page": 1,
+     "text": "2. Original hospital bills and payment receipts"
+    },
+    {
+     "id": "p1-s11",
+     "page": 1,
+     "text": "3. Prescription from the treating doctor"
+    },
+    {
+     "id": "p1-s12",
+     "page": 1,
+     "text": "4. A cancelled cheque"
+    },
+    {
+     "id": "p1-s13",
+     "page": 1,
+     "text": "An amount of Rs. 3,200 for non-medical items is not payable under the policy."
+    },
+    {
+     "id": "p1-s14",
+     "page": 1,
+     "text": "If the documents are not received in time, the claim may be closed."
+    }
+   ]
+  },
+  "cropInsurance": {
+   "lang": "kn",
+   "text": "ಉದಾಹರಣೆ ತಾಲ್ಲೂಕು ಕೃಷಿ ಕಚೇರಿ\nಇದು ಕೇವಲ ಉದಾಹರಣೆ. ನಿಜವಾದ ದಾಖಲೆಯಲ್ಲ.\n\nಸುತ್ತೋಲೆ ಸಂ. EX/KRISHI/2026/07\n\nಮುಂಗಾರು ಹಂಗಾಮಿನ ಬೆಳೆ ವಿಮೆಗೆ ರೈತರಿಂದ ಅರ್ಜಿಗಳನ್ನು ಆಹ್ವಾನಿಸಲಾಗಿದೆ.\nರೈತರು ಪ್ರತಿ ಎಕರೆಗೆ ರೂ. 450 ವಿಮಾ ಕಂತು ಪಾವತಿಸಬೇಕು.\nಅರ್ಜಿ ಸಲ್ಲಿಸಲು ಕೊನೆಯ ದಿನಾಂಕ 31/07/2027.\n\nಅಗತ್ಯ ದಾಖಲೆಗಳು:\n1. ಪಹಣಿ (RTC)\n2. ಗುರುತಿನ ಚೀಟಿಯ ಪ್ರತಿ\n3. ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್ ಪ್ರತಿ\n4. ಬೆಳೆ ಬಿತ್ತನೆ ಪ್ರಮಾಣಪತ್ರ\n\nಬೆಳೆ ಹಾನಿಯಾದರೆ 72 ಗಂಟೆಗಳೊಳಗೆ ಕೃಷಿ ಕಚೇರಿಗೆ ತಿಳಿಸಬೇಕು.",
+   "analyses": {
+    "kn": {
+     "lang": "kn",
+     "readingLevel": "simple",
+     "documentType": "ಅರ್ಜಿ ಆಹ್ವಾನದ ಸೂಚನೆ",
+     "summary": {
+      "text": "ಮುಂಗಾರು ಹಂಗಾಮಿನ ಬೆಳೆ ವಿಮೆಗಾಗಿ ರೈತರು ಅರ್ಜಿ ಹಾಕಬೇಕು.",
+      "sources": [
+       {
+        "segmentId": "p1-s5",
+        "quote": "ಮುಂಗಾರು ಹಂಗಾಮಿನ ಬೆಳೆ ವಿಮೆಗೆ ರೈತರಿಂದ ಅರ್ಜಿಗಳನ್ನು ಆಹ್ವಾನಿಸಲಾಗಿದೆ.",
+        "ok": true
+       }
+      ]
+     },
+     "sections": [
+      {
+       "id": "s1",
+       "heading": "ಸಾಮಾನ್ಯ ಮಾಹಿತಿ",
+       "simple": "ಇದು ಉದಾಹರಣೆ ಕಚೇರಿಯ ಕಾಗದ ಮತ್ತು ನಿಜವಾದ ದಾಖಲೆ ಅಲ್ಲ.",
+       "next": "ಇದು ಕೇವಲ ಉದಾಹರಣೆ ಎಂದು ತಿಳಿಯಿರಿ.",
+       "sources": [
+        {
+         "segmentId": "p1-s1",
+         "quote": "ಉದಾಹರಣೆ ತಾಲ್ಲೂಕು ಕೃಷಿ ಕಚೇರಿ",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s2",
+         "quote": "ಇದು ಕೇವಲ ಉದಾಹರಣೆ.",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s3",
+         "quote": "ನಿಜವಾದ ದಾಖಲೆಯಲ್ಲ.",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s4",
+         "quote": "ಸುತ್ತೋಲೆ ಸಂ. EX/KRISHI/2026/07",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "s2",
+       "heading": "ಹಣ ಮತ್ತು ಕೊನೆಯ ದಿನ",
+       "simple": "ರೈತರು ಒಂದು ಎಕರೆಗೆ ಹಣ ಕಟ್ಟಬೇಕು ಮತ್ತು ಕೊನೆಯ ದಿನದೊಳಗೆ ಅರ್ಜಿ ಹಾಕಬೇಕು.",
+       "next": "ಹಣವನ್ನು ಸಿದ್ಧಪಡಿಸಿ.",
+       "sources": [
+        {
+         "segmentId": "p1-s6",
+         "quote": "ರೈತರು ಪ್ರತಿ ಎಕರೆಗೆ ರೂ. 450 ವಿಮಾ ಕಂತು ಪಾವತಿಸಬೇಕು.",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s7",
+         "quote": "ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ಕೊನೆಯ ದಿನಾಂಕ 31/07/2027.",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "s3",
+       "heading": "ಬೇಕಾದ ಕಾಗದಪತ್ರಗಳು",
+       "simple": "ಅರ್ಜಿ ಜೊತೆಗೆ ಕೆಲವು ದಾಖಲೆಗಳನ್ನು ಕೊಡಬೇಕು.",
+       "next": "ಈ ಕಾಗದಪತ್ರಗಳನ್ನು ಸಂಗ್ರಹಿಸಿ.",
+       "sources": [
+        {
+         "segmentId": "p1-s8",
+         "quote": "ಅಗತ್ಯ ದಾಖಲೆಗಳು:",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s9",
+         "quote": "1. ಪಹಣಿ (RTC)",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s10",
+         "quote": "2. ಗುರುತಿನ ಚೀಟಿಯ ಪ್ರತಿ",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s11",
+         "quote": "3. ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್ ಪ್ರತಿ",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s12",
+         "quote": "4. ಬೆಳೆ ಬಿತ್ತನೆ ಪ್ರಮಾಣಪತ್ರ",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "s4",
+       "heading": "ಬೆಳೆ ಹಾನಿ",
+       "simple": "ಬೆಳೆ ಹಾಳಾದರೆ ಕಚೇರಿಗೆ ಬೇಗ ತಿಳಿಸಬೇಕು.",
+       "next": "ಬೆಳೆ ಹಾನಿಯಾದರೆ ತಕ್ಷಣ ಕಚೇರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ.",
+       "sources": [
+        {
+         "segmentId": "p1-s13",
+         "quote": "ಬೆಳೆ ಹಾನಿಯಾದರೆ 72 ಗಂಟೆಗಳೊಳಗೆ ಕೃಷಿ ಕಚೇರಿಗೆ ತಿಳಿಸಬೇಕು.",
+         "ok": true
+        }
+       ]
+      }
+     ],
+     "keyDetails": [
+      {
+       "id": "d1",
+       "category": "reference",
+       "label": "ಸುತ್ತೋಲೆ ಸಂಖ್ಯೆ",
+       "value": "EX/KRISHI/2026/07",
+       "normalized": null,
+       "sources": [
+        {
+         "segmentId": "p1-s4",
+         "quote": "ಸುತ್ತೋಲೆ ಸಂ. EX/KRISHI/2026/07",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d2",
+       "category": "amount",
+       "label": "ಪ್ರತಿ ಎಕರೆಗೆ ವಿಮಾ ಕಂತು",
+       "value": "ರೂ. 450",
+       "normalized": "INR 450",
+       "sources": [
+        {
+         "segmentId": "p1-s6",
+         "quote": "ರೂ. 450",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d3",
+       "category": "date",
+       "label": "ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ಕೊನೆಯ ದಿನಾಂಕ",
+       "value": "31/07/2027",
+       "normalized": "2027-07-31",
+       "sources": [
+        {
+         "segmentId": "p1-s7",
+         "quote": "31/07/2027",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d4",
+       "category": "document",
+       "label": "ಅಗತ್ಯ ದಾಖಲೆಗಳು",
+       "value": "ಪಹಣಿ (RTC), ಗುರುತಿನ ಚೀಟಿಯ ಪ್ರತಿ, ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್ ಪ್ರತಿ, ಬೆಳೆ ಬಿತ್ತನೆ ಪ್ರಮಾಣಪತ್ರ",
+       "normalized": null,
+       "sources": [
+        {
+         "segmentId": "p1-s9",
+         "quote": "1. ಪಹಣಿ (RTC)",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s10",
+         "quote": "2. ಗುರುತಿನ ಚೀಟಿಯ ಪ್ರತಿ",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s11",
+         "quote": "3. ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್ ಪ್ರತಿ",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s12",
+         "quote": "4. ಬೆಳೆ ಬಿತ್ತನೆ ಪ್ರಮಾಣಪತ್ರ",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      }
+     ],
+     "checklist": [
+      {
+       "id": "c1",
+       "order": 1,
+       "action": "ಪಾವತಿಸಿ",
+       "details": "ಪ್ರತಿ ಎಕರೆಗೆ ರೂ. 450 ವಿಮಾ ಕಂತು ಪಾವತಿಸಿ.",
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s6",
+         "quote": "ರೈತರು ಪ್ರತಿ ಎಕರೆಗೆ ರೂ. 450 ವಿಮಾ ಕಂತು ಪಾವತಿಸಬೇಕು.",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c2",
+       "order": 2,
+       "action": "ಸಂಗ್ರಹಿಸಿ",
+       "details": "ಪಹಣಿ (RTC), ಗುರುತಿನ ಚೀಟಿಯ ಪ್ರತಿ, ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್ ಪ್ರತಿ ಮತ್ತು ಬೆಳೆ ಬಿತ್ತನೆ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಸಿದ್ಧಪಡಿಸಿ.",
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s8",
+         "quote": "ಅಗತ್ಯ ದಾಖಲೆಗಳು:",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s9",
+         "quote": "1. ಪಹಣಿ (RTC)",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s10",
+         "quote": "2. ಗುರುತಿನ ಚೀಟಿಯ ಪ್ರತಿ",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s11",
+         "quote": "3. ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್ ಪ್ರತಿ",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s12",
+         "quote": "4. ಬೆಳೆ ಬಿತ್ತನೆ ಪ್ರಮಾಣಪತ್ರ",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c3",
+       "order": 3,
+       "action": "ಸಲ್ಲಿಸಿ",
+       "details": null,
+       "dueDate": "2027-07-31",
+       "sources": [
+        {
+         "segmentId": "p1-s7",
+         "quote": "ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ಕೊನೆಯ ದಿನಾಂಕ 31/07/2027.",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c4",
+       "order": 4,
+       "action": "ತಿಳಿಸಿ",
+       "details": "ಬೆಳೆ ಹಾನಿಯಾದರೆ 72 ಗಂಟೆಗಳೊಳಗೆ ಕೃಷಿ ಕಚೇರಿಗೆ ತಿಳಿಸಿ.",
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s13",
+         "quote": "ಬೆಳೆ ಹಾನಿಯಾದರೆ 72 ಗಂಟೆಗಳೊಳಗೆ ಕೃಷಿ ಕಚೇರಿಗೆ ತಿಳಿಸಬೇಕು.",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      }
+     ],
+     "eligibility": [],
+     "uncertainties": [],
+     "glossary": [
+      {
+       "term": "ವಿಮಾ ಕಂತು",
+       "meaning": "ವಿಮೆ ಪಡೆಯಲು ಕಟ್ಟಬೇಕಾದ ಹಣ."
+      },
+      {
+       "term": "ಪಹಣಿ",
+       "meaning": "ಜಮೀನಿನ ಮಾಲೀಕತ್ವದ ವಿವರವಿರುವ ಕಾಗದ."
+      }
+     ],
+     "otherMentions": {
+      "dates": [],
+      "amounts": []
+     }
+    },
+    "en": {
+     "lang": "en",
+     "readingLevel": "simple",
+     "documentType": "Notice inviting applications",
+     "summary": {
+      "text": "Farmers should apply for Kharif season crop insurance.",
+      "sources": [
+       {
+        "segmentId": "p1-s5",
+        "quote": "ಮುಂಗಾರು ಹಂಗಾಮಿನ ಬೆಳೆ ವಿಮೆಗೆ ರೈತರಿಂದ ಅರ್ಜಿಗಳನ್ನು ಆಹ್ವಾನಿಸಲಾಗಿದೆ.",
+        "ok": true
+       }
+      ]
+     },
+     "sections": [
+      {
+       "id": "s1",
+       "heading": "General information",
+       "simple": "This is a sample office paper and not a real document.",
+       "next": "Please understand this is only an example.",
+       "sources": [
+        {
+         "segmentId": "p1-s1",
+         "quote": "ಉದಾಹರಣೆ ತಾಲ್ಲೂಕು ಕೃಷಿ ಕಚೇರಿ",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s2",
+         "quote": "ಇದು ಕೇವಲ ಉದಾಹರಣೆ.",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s3",
+         "quote": "ನಿಜವಾದ ದಾಖಲೆಯಲ್ಲ.",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s4",
+         "quote": "ಸುತ್ತೋಲೆ ಸಂ. EX/KRISHI/2026/07",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "s2",
+       "heading": "Money and last day",
+       "simple": "Farmers must pay money per acre and apply by the last day.",
+       "next": "Keep the money ready.",
+       "sources": [
+        {
+         "segmentId": "p1-s6",
+         "quote": "ರೈತರು ಪ್ರತಿ ಎಕರೆಗೆ ರೂ. 450 ವಿಮಾ ಕಂತು ಪಾವತಿಸಬೇಕು.",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s7",
+         "quote": "ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ಕೊನೆಯ ದಿನಾಂಕ 31/07/2027.",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "s3",
+       "heading": "Required documents",
+       "simple": "Some documents must be given along with the application.",
+       "next": "Collect these papers.",
+       "sources": [
+        {
+         "segmentId": "p1-s8",
+         "quote": "ಅಗತ್ಯ ದಾಖಲೆಗಳು:",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s9",
+         "quote": "1. ಪಹಣಿ (RTC)",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s10",
+         "quote": "2. ಗುರುತಿನ ಚೀಟಿಯ ಪ್ರತಿ",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s11",
+         "quote": "3. ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್ ಪ್ರತಿ",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s12",
+         "quote": "4. ಬೆಳೆ ಬಿತ್ತನೆ ಪ್ರಮಾಣಪತ್ರ",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "s4",
+       "heading": "Crop damage",
+       "simple": "If crops are ruined, the office must be informed quickly.",
+       "next": "Contact the office immediately if crop damage happens.",
+       "sources": [
+        {
+         "segmentId": "p1-s13",
+         "quote": "ಬೆಳೆ ಹಾನಿಯಾದರೆ 72 ಗಂಟೆಗಳೊಳಗೆ ಕೃಷಿ ಕಚೇರಿಗೆ ತಿಳಿಸಬೇಕು.",
+         "ok": true
+        }
+       ]
+      }
+     ],
+     "keyDetails": [
+      {
+       "id": "d1",
+       "category": "reference",
+       "label": "Circular number",
+       "value": "EX/KRISHI/2026/07",
+       "normalized": null,
+       "sources": [
+        {
+         "segmentId": "p1-s4",
+         "quote": "ಸುತ್ತೋಲೆ ಸಂ. EX/KRISHI/2026/07",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d2",
+       "category": "amount",
+       "label": "Insurance premium per acre",
+       "value": "Rs. 450",
+       "normalized": "INR 450",
+       "sources": [
+        {
+         "segmentId": "p1-s6",
+         "quote": "ರೂ. 450",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d3",
+       "category": "date",
+       "label": "Last date to submit application",
+       "value": "31/07/2027",
+       "normalized": "2027-07-31",
+       "sources": [
+        {
+         "segmentId": "p1-s7",
+         "quote": "31/07/2027",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d4",
+       "category": "document",
+       "label": "Necessary documents",
+       "value": "RTC, copy of ID card, copy of bank passbook, crop sowing certificate",
+       "normalized": null,
+       "sources": [
+        {
+         "segmentId": "p1-s9",
+         "quote": "1. ಪಹಣಿ (RTC)",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s10",
+         "quote": "2. ಗುರುತಿನ ಚೀಟಿಯ ಪ್ರತಿ",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s11",
+         "quote": "3. ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್ ಪ್ರತಿ",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s12",
+         "quote": "4. ಬೆಳೆ ಬಿತ್ತನೆ ಪ್ರಮಾಣಪತ್ರ",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      }
+     ],
+     "checklist": [
+      {
+       "id": "c1",
+       "order": 1,
+       "action": "Pay",
+       "details": "Pay insurance premium of Rs. 450 per acre.",
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s6",
+         "quote": "ರೈತರು ಪ್ರತಿ ಎಕರೆಗೆ ರೂ. 450 ವಿಮಾ ಕಂತು ಪಾವತಿಸಬೇಕು.",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c2",
+       "order": 2,
+       "action": "Collect",
+       "details": "Get ready RTC, copy of ID card, copy of bank passbook and crop sowing certificate.",
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s8",
+         "quote": "ಅಗತ್ಯ ದಾಖಲೆಗಳು:",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s9",
+         "quote": "1. ಪಹಣಿ (RTC)",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s10",
+         "quote": "2. ಗುರುತಿನ ಚೀಟಿಯ ಪ್ರತಿ",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s11",
+         "quote": "3. ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್ ಪ್ರತಿ",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s12",
+         "quote": "4. ಬೆಳೆ ಬಿತ್ತನೆ ಪ್ರಮಾಣಪತ್ರ",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c3",
+       "order": 3,
+       "action": "Submit",
+       "details": null,
+       "dueDate": "2027-07-31",
+       "sources": [
+        {
+         "segmentId": "p1-s7",
+         "quote": "ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ಕೊನೆಯ ದಿನಾಂಕ 31/07/2027.",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c4",
+       "order": 4,
+       "action": "Inform",
+       "details": "Inform the agriculture office within 72 hours if crop damage occurs.",
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s13",
+         "quote": "ಬೆಳೆ ಹಾನಿಯಾದರೆ 72 ಗಂಟೆಗಳೊಳಗೆ ಕೃಷಿ ಕಚೇರಿಗೆ ತಿಳಿಸಬೇಕು.",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      }
+     ],
+     "eligibility": [],
+     "uncertainties": [],
+     "glossary": [
+      {
+       "term": "Insurance premium",
+       "meaning": "Money to be paid to get insurance."
+      },
+      {
+       "term": "RTC",
+       "meaning": "Paper with land ownership details."
+      }
+     ],
+     "otherMentions": {
+      "dates": [],
+      "amounts": []
+     }
+    },
+    "hi": {
+     "lang": "hi",
+     "readingLevel": "simple",
+     "documentType": "आवेदन मंगाने की सूचना",
+     "summary": {
+      "text": "खरीफ सीजन की फसल बीमा के लिए किसानों को आवेदन करना चाहिए।",
+      "sources": [
+       {
+        "segmentId": "p1-s5",
+        "quote": "ಮುಂಗಾರು ಹಂಗಾಮಿನ ಬೆಳೆ ವಿಮೆಗೆ ರೈತರಿಂದ ಅರ್ಜಿಗಳನ್ನು ಆಹ್ವಾನಿಸಲಾಗಿದೆ.",
+        "ok": true
+       }
+      ]
+     },
+     "sections": [
+      {
+       "id": "s1",
+       "heading": "सामान्य जानकारी",
+       "simple": "यह एक उदाहरण कार्यालय का कागज है और असली दस्तावेज नहीं है।",
+       "next": "कृपया समझें कि यह केवल एक उदाहरण है।",
+       "sources": [
+        {
+         "segmentId": "p1-s1",
+         "quote": "ಉದಾಹರಣೆ ತಾಲ್ಲೂಕು ಕೃಷಿ ಕಚೇರಿ",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s2",
+         "quote": "ಇದು ಕೇವಲ ಉದಾಹರಣೆ.",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s3",
+         "quote": "ನಿಜವಾದ ದಾಖಲೆಯಲ್ಲ.",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s4",
+         "quote": "ಸುತ್ತೋಲೆ ಸಂ. EX/KRISHI/2026/07",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "s2",
+       "heading": "पैसा और आखिरी तारीख",
+       "simple": "किसानों को प्रति एकड़ पैसा देना होगा और आखिरी तारीख तक आवेदन करना होगा।",
+       "next": "पैसा तैयार रखें।",
+       "sources": [
+        {
+         "segmentId": "p1-s6",
+         "quote": "ರೈತರು ಪ್ರತಿ ಎಕರೆಗೆ ರೂ. 450 ವಿಮಾ ಕಂತು ಪಾವತಿಸಬೇಕು.",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s7",
+         "quote": "ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ಕೊನೆಯ ದಿನಾಂಕ 31/07/2027.",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "s3",
+       "heading": "जरूरी कागजात",
+       "simple": "आवेदन के साथ कुछ दस्तावेज देने होंगे।",
+       "next": "इन कागजातों को इकट्ठा करें।",
+       "sources": [
+        {
+         "segmentId": "p1-s8",
+         "quote": "ಅಗತ್ಯ ದಾಖಲೆಗಳು:",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s9",
+         "quote": "1. ಪಹಣಿ (RTC)",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s10",
+         "quote": "2. ಗುರುತಿನ ಚೀಟಿಯ ಪ್ರತಿ",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s11",
+         "quote": "3. ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್ ಪ್ರತಿ",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s12",
+         "quote": "4. ಬೆಳೆ ಬಿತ್ತನೆ ಪ್ರಮಾಣಪತ್ರ",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "s4",
+       "heading": "फसल का नुकसान",
+       "simple": "अगर फसल खराब हो जाए तो ऑफिस को जल्दी बताना चाहिए।",
+       "next": "अगर फसल को नुकसान पहुंचे तो तुरंत ऑफिस से संपर्क करें।",
+       "sources": [
+        {
+         "segmentId": "p1-s13",
+         "quote": "ಬೆಳೆ ಹಾನಿಯಾದರೆ 72 ಗಂಟೆಗಳೊಳಗೆ ಕೃಷಿ ಕಚೇರಿಗೆ ತಿಳಿಸಬೇಕು.",
+         "ok": true
+        }
+       ]
+      }
+     ],
+     "keyDetails": [
+      {
+       "id": "d1",
+       "category": "reference",
+       "label": "परिपत्र संख्या",
+       "value": "EX/KRISHI/2026/07",
+       "normalized": null,
+       "sources": [
+        {
+         "segmentId": "p1-s4",
+         "quote": "ಸುತ್ತೋಲೆ ಸಂ. EX/KRISHI/2026/07",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d2",
+       "category": "amount",
+       "label": "प्रति एकड़ बीमा किस्त",
+       "value": "रु. 450",
+       "normalized": "INR 450",
+       "sources": [
+        {
+         "segmentId": "p1-s6",
+         "quote": "ರೂ. 450",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d3",
+       "category": "date",
+       "label": "आवेदन जमा करने की आखिरी तारीख",
+       "value": "31/07/2027",
+       "normalized": "2027-07-31",
+       "sources": [
+        {
+         "segmentId": "p1-s7",
+         "quote": "31/07/2027",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d4",
+       "category": "document",
+       "label": "जरूरी दस्तावेज",
+       "value": "पहाणी (RTC), पहचान पत्र की कॉपी, बैंक पासबुक की कॉपी, फसल बुवाई प्रमाण पत्र",
+       "normalized": null,
+       "sources": [
+        {
+         "segmentId": "p1-s9",
+         "quote": "1. ಪಹಣಿ (RTC)",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s10",
+         "quote": "2. ಗುರುತಿನ ಚೀಟಿಯ ಪ್ರತಿ",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s11",
+         "quote": "3. ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್ ಪ್ರತಿ",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s12",
+         "quote": "4. ಬೆಳೆ ಬಿತ್ತನೆ ಪ್ರಮಾಣಪತ್ರ",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      }
+     ],
+     "checklist": [
+      {
+       "id": "c1",
+       "order": 1,
+       "action": "भुगतान करें",
+       "details": "प्रति एकड़ रु. 450 बीमा किस्त का भुगतान करें।",
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s6",
+         "quote": "ರೈತರು ಪ್ರತಿ ಎಕರೆಗೆ ರೂ. 450 ವಿಮಾ ಕಂತು ಪಾವತಿಸಬೇಕು.",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c2",
+       "order": 2,
+       "action": "इकट्खा करें",
+       "details": "पहाणी (RTC), पहचान पत्र की कॉपी, बैंक पासबुक की कॉपी और फसल बुवाई प्रमाण पत्र तैयार रखें।",
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s8",
+         "quote": "ಅಗತ್ಯ ದಾಖಲೆಗಳು:",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s9",
+         "quote": "1. ಪಹಣಿ (RTC)",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s10",
+         "quote": "2. ಗುರುತಿನ ಚೀಟಿಯ ಪ್ರತಿ",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s11",
+         "quote": "3. ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್ ಪ್ರತಿ",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s12",
+         "quote": "4. ಬೆಳೆ ಬಿತ್ತನೆ ಪ್ರಮಾಣಪತ್ರ",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c3",
+       "order": 3,
+       "action": "जमा करें",
+       "details": null,
+       "dueDate": "2027-07-31",
+       "sources": [
+        {
+         "segmentId": "p1-s7",
+         "quote": "ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ಕೊನೆಯ ದಿನಾಂಕ 31/07/2027.",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c4",
+       "order": 4,
+       "action": "सूचित करें",
+       "details": "अगर फसल खराब हो जाए तो 72 घंटे के भीतर कृषि कार्यालय को सूचित करें।",
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s13",
+         "quote": "ಬೆಳೆ ಹಾನಿಯಾದರೆ 72 ಗಂಟೆಗಳೊಳಗೆ ಕೃಷಿ ಕಚೇರಿಗೆ ತಿಳಿಸಬೇಕು.",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      }
+     ],
+     "eligibility": [],
+     "uncertainties": [],
+     "glossary": [
+      {
+       "term": "बीमा किस्त",
+       "meaning": "बीमा पाने के लिए चुकाई जाने वाली रकम।"
+      },
+      {
+       "term": "पहाणी",
+       "meaning": "जमीन के मालिकाना हक की जानकारी वाला कागजात।"
+      }
+     ],
+     "otherMentions": {
+      "dates": [],
+      "amounts": []
+     }
+    }
+   },
+   "answers": {
+    "en": {
+     "What is the last date?": {
+      "text": "The last date to submit the application is 31/07/2027 [p1-s7].",
+      "lang": "en",
+      "foundInDocument": true,
+      "sources": [
+       {
+        "segmentId": "p1-s7",
+        "quote": null,
+        "ok": true
+       }
+      ],
+      "verified": true
+     },
+     "Which documents do I need?": {
+      "text": "You need a Record of Rights, Tenancy and Crops (RTC) [p1-s9].\nYou need a copy of your identity card [p1-s10].\nYou need a copy of your bank passbook [p1-s11].\nYou need a crop sowing certificate [p1-s12].",
+      "lang": "en",
+      "foundInDocument": true,
+      "sources": [
+       {
+        "segmentId": "p1-s9",
+        "quote": null,
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s10",
+        "quote": null,
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s11",
+        "quote": null,
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s12",
+        "quote": null,
+        "ok": true
+       }
+      ],
+      "verified": true
+     },
+     "Is there any fee?": {
+      "text": "Yes, farmers must pay an insurance premium of Rs. 450 per acre [p1-s6].",
+      "lang": "en",
+      "foundInDocument": true,
+      "sources": [
+       {
+        "segmentId": "p1-s6",
+        "quote": null,
+        "ok": true
+       }
+      ],
+      "verified": true
+     },
+     "Who can apply?": {
+      "text": "",
+      "lang": "en",
+      "foundInDocument": false,
+      "sources": [],
+      "verified": true
+     }
+    },
+    "kn": {
+     "ಕೊನೆಯ ದಿನಾಂಕ ಯಾವುದು?": {
+      "text": "ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ಕೊನೆಯ ದಿನಾಂಕ 31/07/2027 [p1-s7].",
+      "lang": "kn",
+      "foundInDocument": true,
+      "sources": [
+       {
+        "segmentId": "p1-s7",
+        "quote": null,
+        "ok": true
+       }
+      ],
+      "verified": true
+     },
+     "ಯಾವ ದಾಖಲೆಗಳು ಬೇಕು?": {
+      "text": "ಅಗತ್ಯವಿರುವ ದಾಖಲೆಗಳು ಪಹಣಿ (RTC), ಗುರುತಿನ ಚೀಟಿಯ ಪ್ರತಿ, ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್ ಪ್ರತಿ ಮತ್ತು ಬೆಳೆ ಬಿತ್ತನೆ ಪ್ರಮಾಣಪತ್ರ [p1-s8, p1-s9, p1-s10, p1-s11, p1-s12].",
+      "lang": "kn",
+      "foundInDocument": true,
+      "sources": [
+       {
+        "segmentId": "p1-s8",
+        "quote": null,
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s9",
+        "quote": null,
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s10",
+        "quote": null,
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s11",
+        "quote": null,
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s12",
+        "quote": null,
+        "ok": true
+       }
+      ],
+      "verified": true
+     },
+     "ಯಾವುದಾದರೂ ಶುಲ್ಕ ಇದೆಯೇ?": {
+      "text": "ರೈತರು ಪ್ರತಿ ಎಕರೆಗೆ ರೂ. 450 ವಿಮಾ ಕಂತು ಪಾವತಿಸಬೇಕು [p1-s6].",
+      "lang": "kn",
+      "foundInDocument": true,
+      "sources": [
+       {
+        "segmentId": "p1-s6",
+        "quote": null,
+        "ok": true
+       }
+      ],
+      "verified": true
+     },
+     "ಯಾರು ಅರ್ಜಿ ಸಲ್ಲಿಸಬಹುದು?": {
+      "text": "ಮುಂಗಾರು ಹಂಗಾಮಿನ ಬೆಳೆ ವಿಮೆಗೆ ರೈತರಿಂದ ಅರ್ಜಿಗಳನ್ನು ಆಹ್ವಾನಿಸಲಾಗಿದೆ [p1-s5].",
+      "lang": "kn",
+      "foundInDocument": true,
+      "sources": [
+       {
+        "segmentId": "p1-s5",
+        "quote": null,
+        "ok": true
+       }
+      ],
+      "verified": true
+     }
+    },
+    "hi": {
+     "अंतिम तारीख़ क्या है?": {
+      "text": "",
+      "lang": "hi",
+      "foundInDocument": false,
+      "sources": [],
+      "verified": true
+     },
+     "कौन से दस्तावेज़ चाहिए?": {
+      "text": "",
+      "lang": "hi",
+      "foundInDocument": false,
+      "sources": [],
+      "verified": true
+     },
+     "क्या कोई शुल्क है?": {
+      "text": "",
+      "lang": "hi",
+      "foundInDocument": false,
+      "sources": [],
+      "verified": true
+     },
+     "कौन आवेदन कर सकता है?": {
+      "text": "",
+      "lang": "hi",
+      "foundInDocument": false,
+      "sources": [],
+      "verified": true
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "p1-s1",
+     "page": 1,
+     "text": "ಉದಾಹರಣೆ ತಾಲ್ಲೂಕು ಕೃಷಿ ಕಚೇರಿ"
+    },
+    {
+     "id": "p1-s2",
+     "page": 1,
+     "text": "ಇದು ಕೇವಲ ಉದಾಹರಣೆ."
+    },
+    {
+     "id": "p1-s3",
+     "page": 1,
+     "text": "ನಿಜವಾದ ದಾಖಲೆಯಲ್ಲ."
+    },
+    {
+     "id": "p1-s4",
+     "page": 1,
+     "text": "ಸುತ್ತೋಲೆ ಸಂ. EX/KRISHI/2026/07"
+    },
+    {
+     "id": "p1-s5",
+     "page": 1,
+     "text": "ಮುಂಗಾರು ಹಂಗಾಮಿನ ಬೆಳೆ ವಿಮೆಗೆ ರೈತರಿಂದ ಅರ್ಜಿಗಳನ್ನು ಆಹ್ವಾನಿಸಲಾಗಿದೆ."
+    },
+    {
+     "id": "p1-s6",
+     "page": 1,
+     "text": "ರೈತರು ಪ್ರತಿ ಎಕರೆಗೆ ರೂ. 450 ವಿಮಾ ಕಂತು ಪಾವತಿಸಬೇಕು."
+    },
+    {
+     "id": "p1-s7",
+     "page": 1,
+     "text": "ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ಕೊನೆಯ ದಿನಾಂಕ 31/07/2027."
+    },
+    {
+     "id": "p1-s8",
+     "page": 1,
+     "text": "ಅಗತ್ಯ ದಾಖಲೆಗಳು:"
+    },
+    {
+     "id": "p1-s9",
+     "page": 1,
+     "text": "1. ಪಹಣಿ (RTC)"
+    },
+    {
+     "id": "p1-s10",
+     "page": 1,
+     "text": "2. ಗುರುತಿನ ಚೀಟಿಯ ಪ್ರತಿ"
+    },
+    {
+     "id": "p1-s11",
+     "page": 1,
+     "text": "3. ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್ ಪ್ರತಿ"
+    },
+    {
+     "id": "p1-s12",
+     "page": 1,
+     "text": "4. ಬೆಳೆ ಬಿತ್ತನೆ ಪ್ರಮಾಣಪತ್ರ"
+    },
+    {
+     "id": "p1-s13",
+     "page": 1,
+     "text": "ಬೆಳೆ ಹಾನಿಯಾದರೆ 72 ಗಂಟೆಗಳೊಳಗೆ ಕೃಷಿ ಕಚೇರಿಗೆ ತಿಳಿಸಬೇಕು."
+    }
+   ]
+  },
+  "bankKyc": {
+   "lang": "hi",
+   "text": "उदाहरण बैंक लिमिटेड\nयह केवल एक नमूना है। असली दस्तावेज़ नहीं।\n\nपत्र सं. EX/KYC/2026/118\n\nप्रिय ग्राहक,\nआपके बचत खाते का केवाईसी (KYC) विवरण अद्यतन करना आवश्यक है।\nकृपया इस पत्र की तारीख से 15 दिनों के भीतर अपनी शाखा में दस्तावेज़ जमा करें।\nऐसा न करने पर खाते में लेन-देन अस्थायी रूप से रोका जा सकता है।\n\nआवश्यक दस्तावेज़:\n1. पहचान प्रमाण की प्रति\n2. पते का प्रमाण\n3. हाल की पासपोर्ट आकार की फ़ोटो\n\nइस प्रक्रिया के लिए कोई शुल्क नहीं है।\nबैंक कभी भी फ़ोन पर आपका ओटीपी या पिन नहीं माँगता।",
+   "analyses": {
+    "hi": {
+     "lang": "hi",
+     "readingLevel": "simple",
+     "documentType": "केवाईसी अद्यतन पत्र",
+     "summary": {
+      "text": "आपके बैंक खाते की जानकारी को ठीक रखना ज़रूरी है। इसके लिए आपको 15 दिन के अंदर अपनी बैंक शाखा में कुछ कागज़ात देने होंगे।",
+      "sources": [
+       {
+        "segmentId": "p1-s6",
+        "quote": "आपके बचत खाते का केवाईसी (KYC) विवरण अद्यतन करना आवश्यक है।",
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s7",
+        "quote": "कृपया इस पत्र की तारीख से 15 दिनों के भीतर अपनी शाखा में दस्तावेज़ जमा करें।",
+        "ok": true
+       }
+      ]
+     },
+     "sections": [
+      {
+       "id": "s1",
+       "heading": "ज़रूरी जानकारी",
+       "simple": "यह एक असली दस्तावेज़ नहीं है, बल्कि केवल एक नमूना है।",
+       "next": "यह पहचान लें कि यह सिर्फ एक उदाहरण है।",
+       "sources": [
+        {
+         "segmentId": "p1-s2",
+         "quote": "यह केवल एक नमूना है।",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s3",
+         "quote": "असली दस्तावेज़ नहीं।",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "s2",
+       "heading": "क्या करना है",
+       "simple": "आपको अपनी बैंक शाखा में जाकर अपने कागज़ात जमा करने होंगे। अगर आप ऐसा नहीं करते हैं, तो आपके खाते से पैसे निकालने या जमा करने का काम कुछ समय के लिए बंद किया जा सकता है। इस काम के लिए बैंक कोई भी पैसा नहीं लेगा।",
+       "next": "अपने कागज़ात इकट्ठा करें और बैंक जाएं।",
+       "sources": [
+        {
+         "segmentId": "p1-s7",
+         "quote": "कृपया इस पत्र की तारीख से 15 दिनों के भीतर अपनी शाखा में दस्तावेज़ जमा करें।",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s8",
+         "quote": "ऐसा न करने पर खाते में लेन-देन अस्थायी रूप से रोका जा सकता है।",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s13",
+         "quote": "इस प्रक्रिया के लिए कोई शुल्क नहीं है।",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "s3",
+       "heading": "कौन से कागज़ात चाहिए",
+       "simple": "आपको पहचान का प्रमाण, पते का प्रमाण, और एक हाल की पासपोर्ट साइज़ की फोटो देनी होगी।",
+       "next": "बताए गए तीनों कागज़ात तैयार रखें।",
+       "sources": [
+        {
+         "segmentId": "p1-s10",
+         "quote": "1. पहचान प्रमाण की प्रति",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s11",
+         "quote": "2. पते का प्रमाण",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s12",
+         "quote": "3. हाल की पासपोर्ट आकार की फ़ोटो",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "s4",
+       "heading": "सुरक्षा की चेतावनी",
+       "simple": "बैंक कभी भी फोन पर आपका ओटीपी या पिन नहीं पूछता है।",
+       "next": "किसी को भी अपना ओटीपी या पिन फोन पर न बताएं।",
+       "sources": [
+        {
+         "segmentId": "p1-s14",
+         "quote": "बैंक कभी भी फ़ोन पर आपका ओटीपी या पिन नहीं माँगता।",
+         "ok": true
+        }
+       ]
+      }
+     ],
+     "keyDetails": [
+      {
+       "id": "d1",
+       "category": "reference",
+       "label": "पत्र संख्या",
+       "value": "EX/KYC/2026/118",
+       "normalized": null,
+       "sources": [
+        {
+         "segmentId": "p1-s4",
+         "quote": "पत्र सं. EX/KYC/2026/118",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d2",
+       "category": "requirement",
+       "label": "जमा करने की समय-सीमा",
+       "value": "पत्र की तारीख से 15 दिनों के भीतर",
+       "normalized": null,
+       "sources": [
+        {
+         "segmentId": "p1-s7",
+         "quote": "इस पत्र की तारीख से 15 दिनों के भीतर",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d3",
+       "category": "document",
+       "label": "ज़रूरी दस्तावेज़",
+       "value": "पहचान प्रमाण की प्रति, पते का प्रमाण, हाल की पासपोर्ट आकार की फ़ोटो",
+       "normalized": null,
+       "sources": [
+        {
+         "segmentId": "p1-s10",
+         "quote": "पहचान प्रमाण की प्रति",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s11",
+         "quote": "पते का प्रमाण",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s12",
+         "quote": "हाल की पासपोर्ट आकार की फ़ोटो",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d4",
+       "category": "amount",
+       "label": "प्रक्रिया शुल्क",
+       "value": "कोई शुल्क नहीं",
+       "normalized": null,
+       "sources": [
+        {
+         "segmentId": "p1-s13",
+         "quote": "कोई शुल्क नहीं है।",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      }
+     ],
+     "checklist": [
+      {
+       "id": "c1",
+       "order": 1,
+       "action": "तैयार करें पहचान प्रमाण की प्रति",
+       "details": "अपने साथ पहचान का प्रमाण रखें।",
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s10",
+         "quote": "पहचान प्रमाण की प्रति",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c2",
+       "order": 2,
+       "action": "तैयार करें पते का प्रमाण",
+       "details": "अपने साथ पते का प्रमाण रखें।",
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s11",
+         "quote": "पते का प्रमाण",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c3",
+       "order": 3,
+       "action": "तैयार करें हाल की पासपोर्ट आकार की फ़ोटो",
+       "details": "अपनी एक नई पासपोर्ट साइज़ फोटो लें।",
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s12",
+         "quote": "हाल की पासपोर्ट आकार की फ़ोटो",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c4",
+       "order": 4,
+       "action": "जमा करें दस्तावेज़ अपनी शाखा में",
+       "details": "पत्र की तारीख से 15 दिनों के भीतर अपने बैंक की शाखा में जाकर ये दस्तावेज़ दें।",
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s7",
+         "quote": "कृपया इस पत्र की तारीख से 15 दिनों के भीतर अपनी शाखा में दस्तावेज़ जमा करें।",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      }
+     ],
+     "eligibility": [],
+     "uncertainties": [
+      {
+       "id": "u1",
+       "severity": "warning",
+       "code": null,
+       "message": "पत्र पर कोई तारीख नहीं दी गई है, इसलिए यह साफ नहीं है कि 15 दिन कब से गिने जाएंगे।",
+       "sources": [
+        {
+         "segmentId": "p1-s7",
+         "quote": "इस पत्र की तारीख से 15 दिनों के भीतर",
+         "ok": true
+        }
+       ]
+      }
+     ],
+     "glossary": [
+      {
+       "term": "केवाईसी (KYC)",
+       "meaning": "बैंक द्वारा ग्राहक की पहचान और पते की जानकारी सही होने की जांच करने की प्रक्रिया।"
+      },
+      {
+       "term": "ओटीपी (OTP)",
+       "meaning": "एक गुप्त नंबर जो बैंक आपके फोन पर भेजता है।"
+      },
+      {
+       "term": "पिन (PIN)",
+       "meaning": "गोपनीय पासवर्ड जो आपके खाते की सुरक्षा के लिए होता है।"
+      }
+     ],
+     "otherMentions": {
+      "dates": [],
+      "amounts": []
+     }
+    },
+    "en": {
+     "lang": "en",
+     "readingLevel": "simple",
+     "documentType": "KYC update letter",
+     "summary": {
+      "text": "It is important to keep your bank account information up to date. For this, you need to submit some documents to your bank branch within 15 days.",
+      "sources": [
+       {
+        "segmentId": "p1-s6",
+        "quote": "आपके बचत खाते का केवाईसी (KYC) विवरण अद्यतन करना आवश्यक है।",
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s7",
+        "quote": "कृपया इस पत्र की तारीख से 15 दिनों के भीतर अपनी शाखा में दस्तावेज़ जमा करें।",
+        "ok": true
+       }
+      ]
+     },
+     "sections": [
+      {
+       "id": "s1",
+       "heading": "Important information",
+       "simple": "This is not a real document, but only a sample.",
+       "next": "Please note that this is just an example.",
+       "sources": [
+        {
+         "segmentId": "p1-s2",
+         "quote": "यह केवल एक नमूना है।",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s3",
+         "quote": "असली दस्तावेज़ नहीं।",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "s2",
+       "heading": "What needs to be done",
+       "simple": "You need to visit your bank branch and submit your documents. If you do not do this, withdrawing or depositing money from your account may be temporarily blocked. The bank will not charge any money for this work.",
+       "next": "Gather your documents and go to the bank.",
+       "sources": [
+        {
+         "segmentId": "p1-s7",
+         "quote": "कृपया इस पत्र की तारीख से 15 दिनों के भीतर अपनी शाखा में दस्तावेज़ जमा करें।",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s8",
+         "quote": "ऐसा न करने पर खाते में लेन-देन अस्थायी रूप से रोका जा सकता है।",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s13",
+         "quote": "इस प्रक्रिया के लिए कोई शुल्क नहीं है।",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "s3",
+       "heading": "Which documents are needed",
+       "simple": "You have to provide proof of identity, proof of address, and a recent passport-size photo.",
+       "next": "Keep all three mentioned documents ready.",
+       "sources": [
+        {
+         "segmentId": "p1-s10",
+         "quote": "1. पहचान प्रमाण की प्रति",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s11",
+         "quote": "2. पते का प्रमाण",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s12",
+         "quote": "3. हाल की पासपोर्ट आकार की फ़ोटो",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "s4",
+       "heading": "Security warning",
+       "simple": "The bank never asks for your OTP or PIN over the phone.",
+       "next": "Do not tell your OTP or PIN to anyone over the phone.",
+       "sources": [
+        {
+         "segmentId": "p1-s14",
+         "quote": "बैंक कभी भी फ़ोन पर आपका ओटीपी या पिन नहीं माँगता।",
+         "ok": true
+        }
+       ]
+      }
+     ],
+     "keyDetails": [
+      {
+       "id": "d1",
+       "category": "reference",
+       "label": "Letter number",
+       "value": "EX/KYC/2026/118",
+       "normalized": null,
+       "sources": [
+        {
+         "segmentId": "p1-s4",
+         "quote": "पत्र सं. EX/KYC/2026/118",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d2",
+       "category": "requirement",
+       "label": "Submission deadline",
+       "value": "Within 15 days from the date of the letter",
+       "normalized": null,
+       "sources": [
+        {
+         "segmentId": "p1-s7",
+         "quote": "इस पत्र की तारीख से 15 दिनों के भीतर",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d3",
+       "category": "document",
+       "label": "Required documents",
+       "value": "Copy of ID proof, proof of address, recent passport-size photo",
+       "normalized": null,
+       "sources": [
+        {
+         "segmentId": "p1-s10",
+         "quote": "पहचान प्रमाण की प्रति",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s11",
+         "quote": "पते का प्रमाण",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s12",
+         "quote": "हाल की पासपोर्ट आकार की फ़ोटो",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d4",
+       "category": "amount",
+       "label": "Processing fee",
+       "value": "No fee",
+       "normalized": null,
+       "sources": [
+        {
+         "segmentId": "p1-s13",
+         "quote": "कोई शुल्क नहीं है।",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      }
+     ],
+     "checklist": [
+      {
+       "id": "c1",
+       "order": 1,
+       "action": "Prepare a copy of ID proof",
+       "details": "Keep your proof of identity with you.",
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s10",
+         "quote": "पहचान प्रमाण की प्रति",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c2",
+       "order": 2,
+       "action": "Prepare proof of address",
+       "details": "Keep your proof of address with you.",
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s11",
+         "quote": "पते का प्रमाण",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c3",
+       "order": 3,
+       "action": "Prepare a recent passport-size photo",
+       "details": "Take a new passport-size photo of yourself.",
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s12",
+         "quote": "हाल की पासपोर्ट आकार की फ़ोटो",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c4",
+       "order": 4,
+       "action": "Submit the documents at your branch",
+       "details": "Visit your bank branch and give these documents within 15 days from the date of the letter.",
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s7",
+         "quote": "कृपया इस पत्र की तारीख से 15 दिनों के भीतर अपनी शाखा में दस्तावेज़ जमा करें।",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      }
+     ],
+     "eligibility": [],
+     "uncertainties": [
+      {
+       "id": "u1",
+       "severity": "warning",
+       "code": null,
+       "message": "No date is given on the letter, so it is not clear when the 15 days will be counted from.",
+       "sources": [
+        {
+         "segmentId": "p1-s7",
+         "quote": "इस पत्र की तारीख से 15 दिनों के भीतर",
+         "ok": true
+        }
+       ]
+      }
+     ],
+     "glossary": [
+      {
+       "term": "KYC",
+       "meaning": "The process by which the bank checks that the customer's identity and address information is correct."
+      },
+      {
+       "term": "OTP",
+       "meaning": "A secret number that the bank sends to your phone."
+      },
+      {
+       "term": "PIN",
+       "meaning": "A confidential password meant for the security of your account."
+      }
+     ],
+     "otherMentions": {
+      "dates": [],
+      "amounts": []
+     }
+    },
+    "kn": {
+     "lang": "kn",
+     "readingLevel": "simple",
+     "documentType": "ಕೆವೈಸಿ ನವೀಕರಣ ಪತ್ರ",
+     "summary": {
+      "text": "ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಖಾತೆಯ ವಿವರಗಳನ್ನು ಸರಿಯಾಗಿಟ್ಟುಕೊಳ್ಳುವುದು ಬಹಳ ಮುಖ್ಯ. ಇದಕ್ಕಾಗಿ ನೀವು 15 ದಿನಗಳ ಒಳಗೆ ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಶಾಲೆಗೆ ಕೆಲವು ದಾಖಲೆಗಳನ್ನು ನೀಡಬೇಕಾಗುತ್ತದೆ.",
+      "sources": [
+       {
+        "segmentId": "p1-s6",
+        "quote": "आपके बचत खाते का केवाईसी (KYC) विवरण अद्यतन करना आवश्यक है।",
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s7",
+        "quote": "कृपया इस पत्र की तारीख से 15 दिनों के भीतर अपनी शाखा में दस्तावेज़ जमा करें।",
+        "ok": true
+       }
+      ]
+     },
+     "sections": [
+      {
+       "id": "s1",
+       "heading": "ಅಗತ್ಯವಿರುವ ಮಾಹಿತಿ",
+       "simple": "ಇದು ನಿಜವಾದ ದಾಖಲೆಯಲ್ಲ, ಕೇವಲ ಒಂದು ಮಾದರಿ ಮಾತ್ರ.",
+       "next": "ಇದು ಕೇವಲ ಒಂದು ಉದಾಹರಣೆ ಎಂದು ಗುರುತಿಸಿ.",
+       "sources": [
+        {
+         "segmentId": "p1-s2",
+         "quote": "यह केवल एक नमूना है।",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s3",
+         "quote": "असली दस्तावेज़ नहीं।",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "s2",
+       "heading": "ಏನು ಮಾಡಬೇಕು",
+       "simple": "ನೀವು ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಶಾಖೆಗೆ ಹೋಗಿ ನಿಮ್ಮ ದಾಖಲೆಗಳನ್ನು ಸಲ್ಲಿಸಬೇಕು. ಒಂದು ವೇಳೆ ನೀವು ಹಾಗೆ ಮಾಡದಿದ್ದರೆ, ನಿಮ್ಮ ಖಾತೆಯಿಂದ ಹಣವನ್ನು ತೆಗೆಯುವ ಅಥವಾ ಜಮಾ ಮಾಡುವ ಕೆಲಸವನ್ನು ಸ್ವಲ್ಪ ಸಮಯದವರೆಗೆ ನಿಲ್ಲಿಸಬಹುದು. ಈ ಕೆಲಸಕ್ಕಾಗಿ ಬ್ಯಾಂಕ್ ಯಾವುದೇ ಹಣವನ್ನು ತೆಗೆದುಕೊಳ್ಳುವುದಿಲ್ಲ.",
+       "next": "ನಿಮ್ಮ ದಾಖಲೆಗಳನ್ನು ಸಂಗ್ರಹಿಸಿ ಮತ್ತು ಬ್ಯಾಂಕಿಗೆ ಹೋಗಿ.",
+       "sources": [
+        {
+         "segmentId": "p1-s7",
+         "quote": "कृपया इस पत्र की तारीख से 15 दिनों के भीतर अपनी शाखा में दस्तावेज़ जमा करें।",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s8",
+         "quote": "ऐसा न करने पर खाते में लेन-देन अस्थायी रूप से रोका जा सकता है।",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s13",
+         "quote": "इस प्रक्रिया के लिए कोई शुल्क नहीं है।",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "s3",
+       "heading": "ಯಾವ ದಾಖಲೆಗಳು ಬೇಕು",
+       "simple": "ನೀವು ಗುರುತಿನ ಪುರಾವೆ, ವಿಳಾಸದ ಪುರಾವೆ ಮತ್ತು ಇತ್ತೀಚಿನ ಪಾಸ್‌ಪೋರ್ಟ್ ಅಳತೆಯ ಫೋಟೋವನ್ನು ನೀಡಬೇಕು.",
+       "next": "ಹೇಳಲಾದ ಮೂರು ದಾಖಲೆಗಳನ್ನು ಸಿದ್ಧವಾಗಿಡಿ.",
+       "sources": [
+        {
+         "segmentId": "p1-s10",
+         "quote": "1. पहचान प्रमाण की प्रति",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s11",
+         "quote": "2. पते का प्रमाण",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s12",
+         "quote": "3. हाल की पासपोर्ट आकार की फ़ोटो",
+         "ok": true
+        }
+       ]
+      },
+      {
+       "id": "s4",
+       "heading": "ಭದ್ರತಾ ಎಚ್ಚರಿಕೆ",
+       "simple": "ಬ್ಯಾಂಕ್ کبھی ಕೂಡ ಫೋನ್‌ನಲ್ಲಿ ನಿಮ್ಮ ಒಟಿಪಿ ಅಥವಾ ಪಿನ್ ಅನ್ನು ಕೇಳುವುದಿಲ್ಲ.",
+       "next": "ಯಾರಿಗೂ ಕೂಡ ನಿಮ್ಮ ಒಟಿಪಿ ಅಥವಾ ಪಿನ್ ಅನ್ನು ಫೋನ್‌ನಲ್ಲಿ ಹೇಳಬೇಡಿ.",
+       "sources": [
+        {
+         "segmentId": "p1-s14",
+         "quote": "बैंक कभी भी फ़ोन पर आपका ओटीपी या पिन नहीं माँगता।",
+         "ok": true
+        }
+       ]
+      }
+     ],
+     "keyDetails": [
+      {
+       "id": "d1",
+       "category": "reference",
+       "label": "ಪತ್ರದ ಸಂಖ್ಯೆ",
+       "value": "EX/KYC/2026/118",
+       "normalized": null,
+       "sources": [
+        {
+         "segmentId": "p1-s4",
+         "quote": "पत्र सं. EX/KYC/2026/118",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d2",
+       "category": "requirement",
+       "label": "ಸಲ್ಲಿಸಲು ಕೊನೆಯ ದಿನಾಂಕ",
+       "value": "ಪತ್ರದ ದಿನಾಂಕದಿಂದ 15 ದಿನಗಳ ಒಳಗೆ",
+       "normalized": null,
+       "sources": [
+        {
+         "segmentId": "p1-s7",
+         "quote": "इस पत्र की तारीख से 15 दिनों के भीतर",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d3",
+       "category": "document",
+       "label": "ಅಗತ್ಯವಿರುವ ದಾಖಲೆಗಳು",
+       "value": "ಗುರುತಿನ ಪುರಾವೆಯ ಪ್ರತಿ, ವಿಳಾಸದ ಪುರಾವೆ, ಇತ್ತೀಚಿನ ಪಾಸ್‌ಪೋರ್ಟ್ ಅಳತೆಯ ಫೋಟೋ",
+       "normalized": null,
+       "sources": [
+        {
+         "segmentId": "p1-s10",
+         "quote": "पहचान प्रमाण की प्रति",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s11",
+         "quote": "पते का प्रमाण",
+         "ok": true
+        },
+        {
+         "segmentId": "p1-s12",
+         "quote": "हाल की पासपोर्ट आकार की फ़ोटो",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      },
+      {
+       "id": "d4",
+       "category": "amount",
+       "label": "ಪ್ರಕ್ರಿಯೆ ಶುಲ್ಕ",
+       "value": "ಯಾವ ಶುಲ್ಕವೂ ಇಲ್ಲ",
+       "normalized": null,
+       "sources": [
+        {
+         "segmentId": "p1-s13",
+         "quote": "कोई शुल्क नहीं है।",
+         "ok": true
+        }
+       ],
+       "confidence": "high",
+       "verified": true,
+       "flags": [],
+       "note": null
+      }
+     ],
+     "checklist": [
+      {
+       "id": "c1",
+       "order": 1,
+       "action": "ಗುರುತಿನ ಪುರಾವೆಯ ಪ್ರತಿಯನ್ನು ಸಿದ್ಧಪಡಿಸಿ",
+       "details": "ನಿಮ್ಮ ಬಳಿ ಗುರುತಿನ ಪುರಾವೆಯನ್ನು ಇಟ್ಟುಕೊಳ್ಳಿ.",
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s10",
+         "quote": "पहचान प्रमाण की प्रति",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c2",
+       "order": 2,
+       "action": "ವಿಳಾಸದ ಪುರಾವೆಯನ್ನು ಸಿದ್ಧಪಡಿಸಿ",
+       "details": "ನಿಮ್ಮ ಬಳಿ ವಿಳಾಸದ ಪುರಾವೆಯನ್ನು ಇಟ್ಟುಕೊಳ್ಳಿ.",
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s11",
+         "quote": "पते का प्रमाण",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c3",
+       "order": 3,
+       "action": "ಇತ್ತೀಚಿನ ಪಾಸ್‌ಪೋರ್ಟ್ ಅಳತೆಯ ಫೋಟೋವನ್ನು ಸಿದ್ಧಪಡಿಸಿ",
+       "details": "ನಿಮ್ಮ ಹೊಸ ಪಾಸ್‌ಪೋರ್ಟ್ ಸೈಜ್ ಫೋಟೋ ಒಂದನ್ನು ತೆಗೆದುಕೊಳ್ಳಿ.",
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s12",
+         "quote": "हाल की पासपोर्ट आकार की फ़ोटो",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      },
+      {
+       "id": "c4",
+       "order": 4,
+       "action": "ನಿಮ್ಮ ಶಾಖೆಯಲ್ಲಿ ದಾಖಲೆಗಳನ್ನು ಸಲ್ಲಿಸಿ",
+       "details": "ಪತ್ರದ ದಿನಾಂಕದಿಂದ 15 ದಿನಗಳ ಒಳಗೆ ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಶಾಖೆಗೆ ಹೋಗಿ ಈ ದಾಖಲೆಗಳನ್ನು ನೀಡಿ.",
+       "dueDate": null,
+       "sources": [
+        {
+         "segmentId": "p1-s7",
+         "quote": "कृपया इस पत्र की तारीख से 15 दिनों के भीतर अपनी शाखा में दस्तावेज़ जमा करें।",
+         "ok": true
+        }
+       ],
+       "verified": true,
+       "flags": [],
+       "confirmNote": null
+      }
+     ],
+     "eligibility": [],
+     "uncertainties": [
+      {
+       "id": "u1",
+       "severity": "warning",
+       "code": null,
+       "message": "ಪತ್ರದಲ್ಲಿ ಯಾವುದೇ ದಿನಾಂಕವನ್ನು ನೀಡಿಲ್ಲ, ಆದ್ದರಿಂದ 15 ದಿನಗಳು ಯಾವಾಗ ಪ್ರಾರಂಭವಾಗುತ್ತವೆ ಎಂಬುದು ಸ್ಪಷ್ಟವಾಗಿಲ್ಲ.",
+       "sources": [
+        {
+         "segmentId": "p1-s7",
+         "quote": "इस पत्र की तारीख से 15 दिनों के भीतर",
+         "ok": true
+        }
+       ]
+      }
+     ],
+     "glossary": [
+      {
+       "term": "ಕೆವೈಸಿ (KYC)",
+       "meaning": "ಬ್ಯಾಂಕ್ ಗ್ರಾಹಕರ ಗುರುತು ಮತ್ತು ವಿಳಾಸದ ಮಾಹಿತಿ ಸರಿಯಾಗಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸುವ ಪ್ರಕ್ರಿಯೆ."
+      },
+      {
+       "term": "ಒಟಿಪಿ (OTP)",
+       "meaning": "ಬ್ಯಾಂಕ್ ನಿಮ್ಮ ಫೋನ್‌ಗೆ ಕಳುಹಿಸುವ ಒಂದು ರಹಸ್ಯ ಸಂಖ್ಯೆ."
+      },
+      {
+       "term": "ಪಿನ್ (PIN)",
+       "meaning": "ನಿಮ್ಮ ಖಾತೆಯ ಭದ್ರತೆಗಾಗಿ ಇರುವ ರಹಸ್ಯ ಪಾಸ್‌ವರ್ಡ್."
+      }
+     ],
+     "otherMentions": {
+      "dates": [],
+      "amounts": []
+     }
+    }
+   },
+   "answers": {
+    "en": {
+     "What is the last date?": {
+      "text": "",
+      "lang": "en",
+      "foundInDocument": false,
+      "sources": [],
+      "verified": true
+     },
+     "Which documents do I need?": {
+      "text": "",
+      "lang": "en",
+      "foundInDocument": false,
+      "sources": [],
+      "verified": true
+     },
+     "Is there any fee?": {
+      "text": "There is no fee for this process [p1-s13].",
+      "lang": "en",
+      "foundInDocument": true,
+      "sources": [
+       {
+        "segmentId": "p1-s13",
+        "quote": null,
+        "ok": true
+       }
+      ],
+      "verified": true
+     },
+     "Who can apply?": {
+      "text": "",
+      "lang": "en",
+      "foundInDocument": false,
+      "sources": [],
+      "verified": true
+     }
+    },
+    "kn": {
+     "ಕೊನೆಯ ದಿನಾಂಕ ಯಾವುದು?": {
+      "text": "",
+      "lang": "kn",
+      "foundInDocument": false,
+      "sources": [],
+      "verified": true
+     },
+     "ಯಾವ ದಾಖಲೆಗಳು ಬೇಕು?": {
+      "text": "",
+      "lang": "kn",
+      "foundInDocument": false,
+      "sources": [],
+      "verified": true
+     },
+     "ಯಾವುದಾದರೂ ಶುಲ್ಕ ಇದೆಯೇ?": {
+      "text": "",
+      "lang": "kn",
+      "foundInDocument": false,
+      "sources": [],
+      "verified": true
+     },
+     "ಯಾರು ಅರ್ಜಿ ಸಲ್ಲಿಸಬಹುದು?": {
+      "text": "",
+      "lang": "kn",
+      "foundInDocument": false,
+      "sources": [],
+      "verified": true
+     }
+    },
+    "hi": {
+     "अंतिम तारीख़ क्या है?": {
+      "text": "दस्तावेज़ के अनुसार अंतिम तारीख पत्र की तारीख से 15 दिन है [p1-s7]।",
+      "lang": "hi",
+      "foundInDocument": true,
+      "sources": [
+       {
+        "segmentId": "p1-s7",
+        "quote": null,
+        "ok": true
+       }
+      ],
+      "verified": true
+     },
+     "कौन से दस्तावेज़ चाहिए?": {
+      "text": "आवश्यक दस्तावेज़ पहचान प्रमाण की प्रति, पते का प्रमाण और हाल की पासपोर्ट आकार की फ़ोटो हैं [p1-s9, p1-s10, p1-s11, p1-s12]।",
+      "lang": "hi",
+      "foundInDocument": true,
+      "sources": [
+       {
+        "segmentId": "p1-s9",
+        "quote": null,
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s10",
+        "quote": null,
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s11",
+        "quote": null,
+        "ok": true
+       },
+       {
+        "segmentId": "p1-s12",
+        "quote": null,
+        "ok": true
+       }
+      ],
+      "verified": true
+     },
+     "क्या कोई शुल्क है?": {
+      "text": "इस प्रक्रिया के लिए कोई शुल्क नहीं है [p1-s13]।",
+      "lang": "hi",
+      "foundInDocument": true,
+      "sources": [
+       {
+        "segmentId": "p1-s13",
+        "quote": null,
+        "ok": true
+       }
+      ],
+      "verified": true
+     },
+     "कौन आवेदन कर सकता है?": {
+      "text": "",
+      "lang": "hi",
+      "foundInDocument": false,
+      "sources": [],
+      "verified": true
+     }
+    }
+   },
+   "segments": [
+    {
+     "id": "p1-s1",
+     "page": 1,
+     "text": "उदाहरण बैंक लिमिटेड"
+    },
+    {
+     "id": "p1-s2",
+     "page": 1,
+     "text": "यह केवल एक नमूना है।"
+    },
+    {
+     "id": "p1-s3",
+     "page": 1,
+     "text": "असली दस्तावेज़ नहीं।"
+    },
+    {
+     "id": "p1-s4",
+     "page": 1,
+     "text": "पत्र सं. EX/KYC/2026/118"
+    },
+    {
+     "id": "p1-s5",
+     "page": 1,
+     "text": "प्रिय ग्राहक,"
+    },
+    {
+     "id": "p1-s6",
+     "page": 1,
+     "text": "आपके बचत खाते का केवाईसी (KYC) विवरण अद्यतन करना आवश्यक है।"
+    },
+    {
+     "id": "p1-s7",
+     "page": 1,
+     "text": "कृपया इस पत्र की तारीख से 15 दिनों के भीतर अपनी शाखा में दस्तावेज़ जमा करें।"
+    },
+    {
+     "id": "p1-s8",
+     "page": 1,
+     "text": "ऐसा न करने पर खाते में लेन-देन अस्थायी रूप से रोका जा सकता है।"
+    },
+    {
+     "id": "p1-s9",
+     "page": 1,
+     "text": "आवश्यक दस्तावेज़:"
+    },
+    {
+     "id": "p1-s10",
+     "page": 1,
+     "text": "1. पहचान प्रमाण की प्रति"
+    },
+    {
+     "id": "p1-s11",
+     "page": 1,
+     "text": "2. पते का प्रमाण"
+    },
+    {
+     "id": "p1-s12",
+     "page": 1,
+     "text": "3. हाल की पासपोर्ट आकार की फ़ोटो"
+    },
+    {
+     "id": "p1-s13",
+     "page": 1,
+     "text": "इस प्रक्रिया के लिए कोई शुल्क नहीं है।"
+    },
+    {
+     "id": "p1-s14",
+     "page": 1,
+     "text": "बैंक कभी भी फ़ोन पर आपका ओटीपी या पिन नहीं माँगता।"
+    }
+   ]
+  }
+ },
+ "recorded": "2026-11-29"
+}

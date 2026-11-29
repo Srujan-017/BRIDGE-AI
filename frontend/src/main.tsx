@@ -19,6 +19,10 @@ import { routes } from "./routes";
 import { usePreferences } from "./store/preferences";
 
 // Only when the person has asked for saved explanations to expire
+// ?demo=1 turns demo mode on, ?demo=0 off, for presenting from a link
+const demo = new URLSearchParams(window.location.search).get("demo");
+if (demo === "1" || demo === "0") usePreferences.getState().set({ demoMode: demo === "1" });
+
 const { keepDays } = usePreferences.getState();
 if (keepDays > 0) {
   void import("./features/settings/data")

@@ -44,3 +44,34 @@ def test_rate_limit_format():
             parse_rate_limit(bad)
     with pytest.raises(ValidationError):
         make_settings(rate_limit="lots")
+
+
+@pytest.mark.parametrize(
+    ("hops", "second_status"),
+    [(0, 429), (1, 200)],  # without a trusted proxy the header is ignored
+)
+def test_behind_a_proxy_each_caller_has_their_own_limit(hops, second_status):
+    app = create_app(make_settings(rate_limit="1/minute", trusted_proxy_hops=hops))
+    client = TestClient(app)
+
+    def post(forwarded):
+        return client.post(
+            "/api/extract/text", json={"text": "x"}, headers={"X-Forwarded-For": forwarded}
+        ).status_code
+
+    assert post("1.1.1.1") == 200
+    assert post("2.2.2.2") == second_status
+
+
+def test_a_made_up_forwarded_address_does_not_reset_the_limit():
+    client = TestClient(create_app(make_settings(rate_limit="1/minute", trusted_proxy_hops=1)))
+    body = {"text": "x"}
+
+    first = client.post(
+        "/api/extract/text", json=body, headers={"X-Forwarded-For": "9.9.9.9, 5.5.5.5"}
+    )
+    again = client.post(
+        "/api/extract/text", json=body, headers={"X-Forwarded-For": "8.8.8.8, 5.5.5.5"}
+    )
+
+    assert (first.status_code, again.status_code) == (200, 429)

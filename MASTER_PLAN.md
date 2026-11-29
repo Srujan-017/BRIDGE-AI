@@ -19,7 +19,7 @@
 | 5 | Ask, listen & save | 4 days | ✅ Done (voices still to hear on a real phone) |
 | 6 | Accuracy & usability testing | 3 days + user sessions | 🟨 Measured; people still needed |
 | 7 | Privacy & accessibility hardening | 2 days | ✅ Done (screen readers still to try) |
-| 8 | Deployment, demo & docs | 2 days | ⬜ Not started |
+| 8 | Deployment, demo & docs | 2 days | 🟨 Ready to deploy; going live is the owner's step |
 
 Legend: ⬜ not started · 🟨 in progress · ✅ done.
 Effort = focused working days for one developer (~23 total). A team of four working the
@@ -635,12 +635,14 @@ P2 and P3 can run in parallel: they only meet at the reviewed text and segment c
 - [ ] **(Owner)** Have the Kannada and Hindi privacy page read by a native speaker
 
 ### Phase 8: Deployment, demo & docs (≈ 2 days)
-- [ ] Production backend image (multi-stage, non-root, health check) on Google Cloud Run or Render; secrets in the platform's secret store; minimum 1 instance on demo day (no cold starts)
-- [ ] Frontend build on Vercel or Netlify with `VITE_API_BASE_URL`; CORS locked to the frontend domain
-- [ ] Monitoring without content: uptime check, error tracking with scrubbing, request/latency/error-code metrics
-- [ ] Demo mode (E10): cached analyses for the sample documents (no live API needed), a backup recording, and a demo script that follows the deck: problem → live scan → Understand → Verify → Act → ask in Kannada → listen → save
-- [ ] Docs: README (setup on Windows/macOS/Linux, env vars, architecture), `docs/architecture.md`, `docs/privacy.md`, `docs/prompts.md`
-- [ ] Update the pitch deck with real screenshots and Phase 6 numbers
+- [x] Production backend image (multi-stage, non-root, health check); `render.yaml` prepared
+- [ ] **(Owner)** Deploy it, with the key in the host's secret store and one instance awake on demo day
+- [ ] **(Owner)** Deploy the web app with `VITE_API_BASE_URL` and lock CORS to its address (settings prepared; see `docs/deploy.md`)
+- [ ] **(Owner)** Point an uptime monitor at `/api/health`. Logs already carry status and timing and no content; no third-party error tracker was added
+- [x] Demo mode (E10): recorded replies for the samples; demo script that follows the deck
+- [ ] **(Owner)** Record the backup video
+- [x] Docs: README (setup on Windows/macOS/Linux, env vars, architecture), `docs/architecture.md`, `docs/privacy.md`, `docs/prompts.md`
+- [ ] **(Owner)** Update the pitch deck with `docs/screenshots/` and the numbers in `docs/demo-script.md`
 
 **Done when:** the public URL works on a phone over mobile data, the demo runs end to end in under 3 minutes, and a fresh clone runs locally in ≤ 15 minutes by following the README.
 
@@ -799,3 +801,6 @@ Defer: E1–E11, retrieval for long documents, PWA, the full eval set, and full 
 | 2026-11-29 | Interactive API docs are off | Nothing needs them on a live server | Done |
 | 2026-11-29 | Browser journey and accessibility checks run with Playwright against the built app | The security policy is only present in builds | Done |
 | 2026-11-29 | Content-Security-Policy is a meta tag added at build time | Works on any static host; Phase 8 can add it as a header too | Done |
+| 2026-11-29 | Render Blueprint for both services | One account, one file; not yet tried on a live host | Prepared |
+| 2026-11-29 | Rate limit reads the caller from `X-Forwarded-For` only for `TRUSTED_PROXY_HOPS` entries | Entries further left can be faked | Done |
+| 2026-11-29 | Demo mode intercepts requests for unchanged samples and is labelled on screen | A demo that survives quota and network, without passing recordings off as live | Done |

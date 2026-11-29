@@ -209,3 +209,20 @@ def test_thinking_level_can_be_left_to_the_model():
     provider(sdk, gemini_thinking_level=None).generate_json(system="s", prompt="p", schema={})
 
     assert sdk.config.thinking_config is None
+
+
+def test_a_number_spelt_out_may_be_written_in_digits():
+    original = analysis()
+    original.summary.text = "Send it within fifteen days."
+    original.sections[0].simple = "You have 15 days."
+    provider = Translator(lambda text: "15 दिन में भेजें" if "fifteen" in text else None)
+
+    assert translated(provider, original).json()["summary"]["text"] == "15 दिन में भेजें"
+
+
+def test_a_number_from_nowhere_is_still_refused():
+    original = analysis()
+    original.summary.text = "Send it soon."
+    provider = Translator(lambda text: "45 दिन में भेजें" if "soon" in text else None)
+
+    assert translated(provider, original).json()["summary"]["text"] == "Send it soon."

@@ -125,6 +125,12 @@ export function SettingsPage() {
         onChange={(expire) => prefs.set({ keepDays: expire ? 30 : 0 })}
       />
 
+      <Toggle
+        label={t("demo.setting")}
+        checked={prefs.demoMode}
+        onChange={(demoMode) => prefs.set({ demoMode })}
+      />
+
       <Link to="/privacy" className="flex min-h-11 items-center font-semibold text-blue-text">
         {t("privacy.title")}
       </Link>

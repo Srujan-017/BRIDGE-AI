@@ -411,5 +411,10 @@
     "confirm": "Delete saved explanations, settings and the stored app? This cannot be undone.",
     "confirmYes": "Yes, delete everything",
     "deleted": "Everything on this device was deleted."
+  },
+  "demo": {
+    "notice": "Demo mode: samples show replies recorded earlier.",
+    "off": "Turn off",
+    "setting": "Demo mode (recorded replies for the samples)"
   }
 }

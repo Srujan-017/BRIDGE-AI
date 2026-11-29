@@ -53,8 +53,15 @@ def _slots(analysis: Analysis) -> list[tuple[object, str]]:
     return [(obj, name) for obj, name in slots if getattr(obj, name)]
 
 
-def _same_numbers(original: str, translated: str) -> bool:
-    return find_numbers(normalize(original)) == find_numbers(normalize(translated))
+def _numbers_kept(original: str, translated: str, anywhere: set[float]) -> bool:
+    """Every number is still there, and none is new to the explanation.
+
+    A number may appear in digits where this sentence spelt it out ("fifteen days" to
+    "15 days"), but only if the explanation already gives it in digits somewhere.
+    """
+    before = find_numbers(normalize(original))
+    after = find_numbers(normalize(translated))
+    return before <= after and after - before <= anywhere
 
 
 def translate(provider: LLMProvider, analysis: Analysis, target: Lang) -> Analysis:
@@ -81,10 +88,11 @@ def translate(provider: LLMProvider, analysis: Analysis, target: Lang) -> Analys
         if not set(range(len(originals))) <= done.keys():
             logger.warning("translation incomplete attempt=%d", attempt)
             continue
+        anywhere = find_numbers(normalize(" ".join(originals)))
         kept = 0
         for index, (obj, name) in enumerate(slots):
             text = done[index].strip()
-            if text and _same_numbers(originals[index], text):
+            if text and _numbers_kept(originals[index], text, anywhere):
                 setattr(obj, name, text)
             else:
                 kept += 1  # better the original wording than a changed number

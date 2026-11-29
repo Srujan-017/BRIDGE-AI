@@ -1,0 +1,48 @@
+# Render Blueprint: the API (Docker) and the web app (static site).
+# Values marked "sync: false" are typed into Render by the owner and never stored here.
+services:
+  - type: web
+    name: bridgeai-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash
+      - key: GEMINI_FALLBACK_MODELS
+        value: gemini-3.5-flash-lite
+      # The web app's address, for example https://bridgeai-web.onrender.com
+      - key: ALLOWED_ORIGINS
+        sync: false
+      # Take the caller's address from the host's proxy, so the rate limit is per person
+      - key: TRUSTED_PROXY_HOPS
+        value: "1"
+
+  - type: web
+    name: bridgeai-web
+    runtime: static
+    buildCommand: cd frontend && npm ci && npm run build
+    staticPublishPath: ./frontend/dist
+    envVars:
+      - key: NODE_VERSION
+        value: "26"
+      # The API's address, for example https://bridgeai-api.onrender.com
+      - key: VITE_API_BASE_URL
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer

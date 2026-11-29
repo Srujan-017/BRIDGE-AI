@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, Outlet, useLocation, useMatches } from "react-router";
 
+import { DemoNotice } from "./DemoNotice";
 import { FeedbackButton } from "./FeedbackButton";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { OfflineNotice } from "./OfflineNotice";
@@ -45,6 +46,7 @@ export function AppShell() {
         </div>
       </header>
       <OfflineNotice />
+      <DemoNotice />
 
       <main
         id="main"

@@ -27,6 +27,7 @@ interface Settings {
   voiceSpeed: number;
   maskPersonal: boolean; // hide personal numbers from the AI
   keepDays: number; // saved explanations are deleted after this; 0 keeps them
+  demoMode: boolean; // recorded replies for the samples
 }
 
 const DEFAULTS: Settings = {
@@ -36,6 +37,7 @@ const DEFAULTS: Settings = {
   voiceSpeed: 1,
   maskPersonal: true,
   keepDays: 0,
+  demoMode: false,
 };
 
 interface Preferences extends Settings {

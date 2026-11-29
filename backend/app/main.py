@@ -29,7 +29,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     # The middleware added last runs first: CORS must wrap everything, including errors
     app.add_middleware(BodySizeLimitMiddleware, max_bytes=settings.max_request_mb * 1024 * 1024)
-    app.add_middleware(RateLimitMiddleware, limit=settings.rate_limit)
+    app.add_middleware(
+        RateLimitMiddleware, limit=settings.rate_limit, proxy_hops=settings.trusted_proxy_hops
+    )
     app.add_middleware(RequestLogMiddleware)
     app.add_middleware(SecurityHeadersMiddleware)
     app.add_middleware(

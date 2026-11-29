@@ -27,6 +27,8 @@ class Settings(BaseSettings):
 
     allowed_origins: str = "http://localhost:5173"
     log_level: str = "INFO"
+    # How many proxies in front of the server add to X-Forwarded-For (0: none)
+    trusted_proxy_hops: int = Field(default=0, ge=0, le=5)
     rate_limit: str = Field(default="30/minute", pattern=r"^[1-9]\d*/(second|minute|hour)$")
 
     max_upload_mb: int = 10
