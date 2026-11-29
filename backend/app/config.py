@@ -1,0 +1,53 @@
+"""Settings, read from environment variables and backend/.env."""
+
+from functools import lru_cache
+from pathlib import Path
+from typing import Literal
+
+from pydantic import SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+BACKEND_DIR = Path(__file__).resolve().parent.parent
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=BACKEND_DIR / ".env",
+        env_file_encoding="utf-8",
+        env_ignore_empty=True,
+        extra="ignore",
+    )
+
+    gemini_api_key: SecretStr | None = None
+    gemini_model: str | None = None
+
+    allowed_origins: str = "http://localhost:5173"
+    log_level: str = "INFO"
+    rate_limit: str = "30/minute"
+
+    max_upload_mb: int = 10
+    max_files: int = 10
+    max_pages: int = 15
+    max_chars: int = 60_000
+
+    ocr_langs: str = "eng+kan+hin"
+    ocr_confidence_threshold: int = 70
+    tesseract_cmd: str | None = None
+
+    enable_ai_ocr_fallback: bool = True
+    translation_provider: Literal["gemini", "bhashini", "google"] = "gemini"
+    tts_provider: Literal["none", "google", "bhashini"] = "none"
+    mask_pii_default: bool = True
+
+    @property
+    def cors_origins(self) -> list[str]:
+        return [o.strip().rstrip("/") for o in self.allowed_origins.split(",") if o.strip()]
+
+    @property
+    def model_configured(self) -> bool:
+        return bool(self.gemini_api_key and self.gemini_model)
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

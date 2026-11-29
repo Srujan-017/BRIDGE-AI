@@ -1,0 +1,912 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "BridgeAI API",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Health",
+        "operationId": "health_api_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Analysis": {
+        "properties": {
+          "lang": {
+            "enum": [
+              "en",
+              "kn",
+              "hi"
+            ],
+            "title": "Lang",
+            "type": "string"
+          },
+          "readingLevel": {
+            "enum": [
+              "simple",
+              "very_simple"
+            ],
+            "title": "Readinglevel",
+            "type": "string"
+          },
+          "documentType": {
+            "title": "Documenttype",
+            "type": "string"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/Summary"
+          },
+          "sections": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Section"
+            },
+            "title": "Sections",
+            "type": "array"
+          },
+          "keyDetails": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/KeyDetail"
+            },
+            "title": "Keydetails",
+            "type": "array"
+          },
+          "checklist": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/ChecklistItem"
+            },
+            "title": "Checklist",
+            "type": "array"
+          },
+          "eligibility": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/EligibilityQuestion"
+            },
+            "title": "Eligibility",
+            "type": "array"
+          },
+          "uncertainties": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Uncertainty"
+            },
+            "title": "Uncertainties",
+            "type": "array"
+          },
+          "glossary": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/GlossaryEntry"
+            },
+            "title": "Glossary",
+            "type": "array"
+          },
+          "otherMentions": {
+            "$ref": "#/components/schemas/OtherMentions",
+            "default": {
+              "dates": [],
+              "amounts": []
+            }
+          }
+        },
+        "required": [
+          "lang",
+          "readingLevel",
+          "documentType",
+          "summary",
+          "sections",
+          "keyDetails",
+          "checklist",
+          "eligibility",
+          "uncertainties",
+          "glossary",
+          "otherMentions"
+        ],
+        "title": "Analysis",
+        "type": "object"
+      },
+      "AnalyzeResponse": {
+        "properties": {
+          "segments": {
+            "items": {
+              "$ref": "#/components/schemas/Segment"
+            },
+            "title": "Segments",
+            "type": "array"
+          },
+          "analysis": {
+            "$ref": "#/components/schemas/Analysis"
+          }
+        },
+        "required": [
+          "segments",
+          "analysis"
+        ],
+        "title": "AnalyzeResponse",
+        "type": "object"
+      },
+      "Answer": {
+        "description": "Final event of POST /api/ask.",
+        "properties": {
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "lang": {
+            "enum": [
+              "en",
+              "kn",
+              "hi"
+            ],
+            "title": "Lang",
+            "type": "string"
+          },
+          "foundInDocument": {
+            "title": "Foundindocument",
+            "type": "boolean"
+          },
+          "sources": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/SourceRef"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "verified": {
+            "default": false,
+            "title": "Verified",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "text",
+          "lang",
+          "foundInDocument",
+          "sources",
+          "verified"
+        ],
+        "title": "Answer",
+        "type": "object"
+      },
+      "ChecklistItem": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "order": {
+            "minimum": 1,
+            "title": "Order",
+            "type": "integer"
+          },
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "details": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Details"
+          },
+          "dueDate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Only if stated in the document",
+            "title": "Duedate"
+          },
+          "sources": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/SourceRef"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "verified": {
+            "default": false,
+            "title": "Verified",
+            "type": "boolean"
+          },
+          "confirmNote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Confirmnote"
+          }
+        },
+        "required": [
+          "id",
+          "order",
+          "action",
+          "details",
+          "dueDate",
+          "sources",
+          "verified",
+          "confirmNote"
+        ],
+        "title": "ChecklistItem",
+        "type": "object"
+      },
+      "EligibilityQuestion": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "question": {
+            "title": "Question",
+            "type": "string"
+          },
+          "sources": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/SourceRef"
+            },
+            "title": "Sources",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "question",
+          "sources"
+        ],
+        "title": "EligibilityQuestion",
+        "type": "object"
+      },
+      "ErrorBody": {
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/ErrorCode"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "hint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hint"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "hint"
+        ],
+        "title": "ErrorBody"
+      },
+      "ErrorCode": {
+        "type": "string",
+        "enum": [
+          "UNSUPPORTED_TYPE",
+          "FILE_TOO_LARGE",
+          "TOO_MANY_FILES",
+          "TOO_MANY_PAGES",
+          "ENCRYPTED_PDF",
+          "CORRUPT_FILE",
+          "EMPTY_TEXT",
+          "TEXT_TOO_LONG",
+          "OCR_FAILED",
+          "AI_UNAVAILABLE",
+          "AI_BAD_OUTPUT",
+          "RATE_LIMITED",
+          "INVALID_REQUEST",
+          "NOT_FOUND",
+          "INTERNAL_ERROR"
+        ],
+        "title": "ErrorCode"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorBody"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse"
+      },
+      "ExtractedPage": {
+        "properties": {
+          "number": {
+            "minimum": 1,
+            "title": "Number",
+            "type": "integer"
+          },
+          "method": {
+            "enum": [
+              "text_layer",
+              "ocr",
+              "ai_ocr"
+            ],
+            "title": "Method",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "maximum": 100,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Confidence"
+          },
+          "uncertainWords": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/UncertainWord"
+            },
+            "title": "Uncertainwords",
+            "type": "array"
+          },
+          "warnings": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/ExtractionWarning"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Small JPEG data URL, never stored",
+            "title": "Preview"
+          }
+        },
+        "required": [
+          "number",
+          "method",
+          "text",
+          "confidence",
+          "uncertainWords",
+          "warnings",
+          "preview"
+        ],
+        "title": "ExtractedPage",
+        "type": "object"
+      },
+      "ExtractionResult": {
+        "properties": {
+          "sourceType": {
+            "enum": [
+              "pdf_text",
+              "pdf_scan",
+              "image",
+              "docx",
+              "text",
+              "mixed"
+            ],
+            "title": "Sourcetype",
+            "type": "string"
+          },
+          "detectedLanguage": {
+            "anyOf": [
+              {
+                "enum": [
+                  "en",
+                  "kn",
+                  "hi"
+                ],
+                "type": "string"
+              },
+              {
+                "const": "other",
+                "type": "string"
+              }
+            ],
+            "title": "Detectedlanguage"
+          },
+          "pages": {
+            "items": {
+              "$ref": "#/components/schemas/ExtractedPage"
+            },
+            "title": "Pages",
+            "type": "array"
+          },
+          "warnings": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/ExtractionWarning"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "sourceType",
+          "detectedLanguage",
+          "pages",
+          "warnings"
+        ],
+        "title": "ExtractionResult",
+        "type": "object"
+      },
+      "ExtractionWarning": {
+        "properties": {
+          "code": {
+            "examples": [
+              "BLURRY",
+              "LOW_RES",
+              "TOO_DARK",
+              "LOW_CONFIDENCE"
+            ],
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ExtractionWarning",
+        "type": "object"
+      },
+      "GlossaryEntry": {
+        "properties": {
+          "term": {
+            "title": "Term",
+            "type": "string"
+          },
+          "meaning": {
+            "title": "Meaning",
+            "type": "string"
+          }
+        },
+        "required": [
+          "term",
+          "meaning"
+        ],
+        "title": "GlossaryEntry",
+        "type": "object"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "ocrLanguages": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Ocrlanguages"
+          },
+          "modelConfigured": {
+            "type": "boolean",
+            "title": "Modelconfigured"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "version",
+          "ocrLanguages",
+          "modelConfigured"
+        ],
+        "title": "HealthResponse"
+      },
+      "KeyDetail": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "category": {
+            "enum": [
+              "date",
+              "amount",
+              "requirement",
+              "eligibility",
+              "document",
+              "contact",
+              "reference"
+            ],
+            "title": "Category",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          },
+          "normalized": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "examples": [
+              "2026-03-31",
+              "INR 25000"
+            ],
+            "title": "Normalized"
+          },
+          "sources": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/SourceRef"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ],
+            "title": "Confidence",
+            "type": "string"
+          },
+          "verified": {
+            "default": false,
+            "description": "Set only by the server's verifier",
+            "title": "Verified",
+            "type": "boolean"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Note"
+          }
+        },
+        "required": [
+          "id",
+          "category",
+          "label",
+          "value",
+          "normalized",
+          "sources",
+          "confidence",
+          "verified",
+          "note"
+        ],
+        "title": "KeyDetail",
+        "type": "object"
+      },
+      "OtherMentions": {
+        "description": "Dates and amounts the verifier found that the AI did not mention.",
+        "properties": {
+          "dates": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Dates",
+            "type": "array"
+          },
+          "amounts": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Amounts",
+            "type": "array"
+          }
+        },
+        "required": [
+          "dates",
+          "amounts"
+        ],
+        "title": "OtherMentions",
+        "type": "object"
+      },
+      "Section": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "heading": {
+            "title": "Heading",
+            "type": "string"
+          },
+          "simple": {
+            "title": "Simple",
+            "type": "string"
+          },
+          "next": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Next"
+          },
+          "sources": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/SourceRef"
+            },
+            "title": "Sources",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "heading",
+          "simple",
+          "next",
+          "sources"
+        ],
+        "title": "Section",
+        "type": "object"
+      },
+      "Segment": {
+        "description": "A sentence-sized piece of the document that everything else can point back to.",
+        "properties": {
+          "id": {
+            "examples": [
+              "p2-s7"
+            ],
+            "pattern": "^p[1-9]\\d*-s[1-9]\\d*$",
+            "title": "Id",
+            "type": "string"
+          },
+          "page": {
+            "minimum": 1,
+            "title": "Page",
+            "type": "integer"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "page",
+          "text"
+        ],
+        "title": "Segment",
+        "type": "object"
+      },
+      "SourceRef": {
+        "properties": {
+          "segmentId": {
+            "pattern": "^p[1-9]\\d*-s[1-9]\\d*$",
+            "title": "Segmentid",
+            "type": "string"
+          },
+          "quote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Exact words from the document",
+            "title": "Quote"
+          },
+          "ok": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Set by the verifier",
+            "title": "Ok"
+          }
+        },
+        "required": [
+          "segmentId",
+          "quote",
+          "ok"
+        ],
+        "title": "SourceRef",
+        "type": "object"
+      },
+      "Summary": {
+        "properties": {
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "sources": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/SourceRef"
+            },
+            "title": "Sources",
+            "type": "array"
+          }
+        },
+        "required": [
+          "text",
+          "sources"
+        ],
+        "title": "Summary",
+        "type": "object"
+      },
+      "UncertainWord": {
+        "properties": {
+          "start": {
+            "description": "Character offset in the page text",
+            "minimum": 0,
+            "title": "Start",
+            "type": "integer"
+          },
+          "end": {
+            "minimum": 0,
+            "title": "End",
+            "type": "integer"
+          },
+          "confidence": {
+            "maximum": 100,
+            "minimum": 0,
+            "title": "Confidence",
+            "type": "number"
+          }
+        },
+        "required": [
+          "start",
+          "end",
+          "confidence"
+        ],
+        "title": "UncertainWord",
+        "type": "object"
+      },
+      "Uncertainty": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "info",
+              "warning"
+            ],
+            "title": "Severity",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "sources": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/SourceRef"
+            },
+            "title": "Sources",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "severity",
+          "message",
+          "sources"
+        ],
+        "title": "Uncertainty",
+        "type": "object"
+      }
+    }
+  }
+}
