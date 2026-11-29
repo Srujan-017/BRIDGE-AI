@@ -1,7 +1,7 @@
 # Putting BridgeAI online
 
-These steps need your own accounts, so they are yours to do. The settings below have been
-prepared but **not tried on a live host**; expect to adjust something the first time.
+These steps need your own accounts, so they are yours to do. The settings below were
+checked against Render's documentation but **not tried on a live host**; expect to adjust something the first time.
 
 ## Before you start
 
@@ -13,20 +13,36 @@ prepared but **not tried on a live host**; expect to adjust something the first 
 
 ## Render (one account for both parts)
 
-1. Sign in at render.com and connect the GitHub repository.
-2. Choose **New → Blueprint** and pick the repository. Render reads [render.yaml](../render.yaml).
-3. Fill in the values it asks for:
+1. Make a new Gemini key at <https://aistudio.google.com/apikey>.
+2. Sign up at <https://render.com> and connect your GitHub account.
+3. Choose **New → Blueprint**, connect `BRIDGE-AI`, and pick the branch
+   `phase-0-foundations`. Render reads [render.yaml](../render.yaml): a free API service and a
+   static web app.
+4. Render asks for three values, **only this first time**:
 
-   | Service | Setting | Value |
-   |---|---|---|
-   | bridgeai-api | `GEMINI_API_KEY` | your new key |
-   | bridgeai-api | `ALLOWED_ORIGINS` | the web app's address, e.g. `https://bridgeai-web.onrender.com` |
-   | bridgeai-web | `VITE_API_BASE_URL` | the API's address, e.g. `https://bridgeai-api.onrender.com` |
+   | Setting | Value |
+   |---|---|
+   | `GEMINI_API_KEY` | your new key |
+   | `ALLOWED_ORIGINS` | `https://bridgeai-web.onrender.com` |
+   | `VITE_API_BASE_URL` | `https://bridgeai-api.onrender.com` |
 
-   The addresses exist only after the first deploy. Set them, then redeploy both.
-4. Check `https://<api>/api/health`: it should show `"status":"ok"`, three OCR languages and
+   These are guesses at your addresses; Render changes them if the names are taken. No slash at
+   the end, and keep the `https://`.
+5. When both have deployed, compare the real addresses on each service's page. If they differ,
+   edit the value under that service's **Environment**. After changing `VITE_API_BASE_URL`,
+   redeploy the web app from **Manual Deploy** (the address is built into the app).
+6. Open `https://<api address>/api/health`. Expect `"status":"ok"`, three OCR languages and
    `"modelConfigured":true`.
-5. Open the web address on your phone over mobile data and run a sample.
+7. Open the web address on your phone and run a sample.
+
+### What the free plan means
+
+From <https://render.com/docs/free>, read 2026-11-29:
+
+- The API has 512 MB of memory and a small share of a processor. Reading photos will be much
+  slower than on a computer, and large ones may fail. **Not measured yet.**
+- It sleeps after 15 minutes without traffic and takes about a minute to wake.
+- 750 free instance hours a month. Files on disk (problem reports) are lost on restart.
 
 Cloud Run also works: build `backend/` with its Dockerfile, set the same variables, keep the key
 in Secret Manager, and host `frontend/dist` on any static host that sends unknown paths to
@@ -38,7 +54,7 @@ in Secret Manager, and host `frontend/dist` on any static host that sends unknow
   to 1. If everyone is limited together, the host has more proxies; raise it to match. Never set
   it higher than the real number, or callers can fake their address.
 - **Problem reports** are written to the server's disk, which many hosts erase on redeploy. Add a
-  persistent disk at `/srv/data`, or accept that reports are temporary.
+  persistent disk at `/srv/data` (paid plans only), or accept that reports are temporary.
 
 ## On demo day
 

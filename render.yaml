@@ -4,6 +4,8 @@ services:
   - type: web
     name: bridgeai-api
     runtime: docker
+    # Without this line Render picks a paid plan
+    plan: free
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
     healthCheckPath: /api/health
