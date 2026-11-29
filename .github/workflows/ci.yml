@@ -25,6 +25,8 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
       - run: pytest -q
+      - name: Known vulnerabilities in Python packages
+        run: pip install --upgrade pip setuptools pip-audit && pip-audit --skip-editable
 
   frontend:
     runs-on: ubuntu-latest
@@ -43,6 +45,25 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - name: Known vulnerabilities in what the app ships
+        run: npm audit --omit=dev
+
+  e2e:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Whole journey with accessibility checks
+        run: npm run e2e
 
   contracts:
     runs-on: ubuntu-latest

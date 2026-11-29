@@ -365,5 +365,51 @@
     "comment": "What went wrong or could be better",
     "privacy": "Do not include names, numbers or anything from your document. The app's team stores what you write.",
     "thanks": "Thank you. Your report was saved."
+  },
+  "privacy": {
+    "title": "Privacy",
+    "intro": "What happens to your document, in plain words.",
+    "terms": "Google's terms for Gemini",
+    "server": {
+      "title": "Our server",
+      "body": "It reads your files to get the text, then forgets them. Nothing about your document is stored or written in logs. A large file may be held in a temporary file while it is being read, and is deleted right after."
+    },
+    "ai": {
+      "title": "The AI",
+      "body": "The text you checked, and your questions, are sent to Google's Gemini to explain, translate and answer. Photos and files are not sent to Google. On Gemini's free service Google may use what is sent to improve its products."
+    },
+    "numbers": {
+      "title": "Personal numbers",
+      "body": "Before sending, Aadhaar, PAN, phone, email and bank account numbers are replaced with placeholders. This can miss some, and it does not hide names or addresses. You can turn it off in Settings."
+    },
+    "device": {
+      "title": "On your device",
+      "body": "Explanations are saved only if you say yes. They stay in this browser, and anyone who uses this device can open them."
+    },
+    "reports": {
+      "title": "Problem reports",
+      "body": "If you report a problem, your rating and words are kept by the app's team. Long numbers and email addresses are removed. Do not write personal details."
+    },
+    "voice": {
+      "title": "Voice",
+      "body": "Reading aloud uses your device's voices. If you speak a question, your browser may send the sound to its maker."
+    },
+    "delete": {
+      "title": "Deleting",
+      "body": "Delete one explanation under Saved explanations, or everything under Settings."
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "textSize": "Text size",
+    "contrast": "High contrast",
+    "voiceSpeed": "Reading-aloud speed",
+    "mask": "Hide personal numbers from the AI",
+    "maskHint": "Aadhaar, PAN, phone, email and account numbers.",
+    "expire": "Delete saved explanations after 30 days",
+    "deleteAll": "Delete all my data on this device",
+    "confirm": "Delete saved explanations, settings and the stored app? This cannot be undone.",
+    "confirmYes": "Yes, delete everything",
+    "deleted": "Everything on this device was deleted."
   }
 }

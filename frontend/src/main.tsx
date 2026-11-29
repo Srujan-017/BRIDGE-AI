@@ -16,6 +16,15 @@ import { createRoot } from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router";
 
 import { routes } from "./routes";
+import { usePreferences } from "./store/preferences";
+
+// Only when the person has asked for saved explanations to expire
+const { keepDays } = usePreferences.getState();
+if (keepDays > 0) {
+  void import("./features/settings/data")
+    .then((data) => data.deleteExpired(keepDays))
+    .catch(() => {});
+}
 
 const queryClient = new QueryClient();
 const router = createBrowserRouter(routes);

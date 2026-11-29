@@ -1,5 +1,5 @@
 import { MessageCircleQuestion } from "lucide-react";
-import { type KeyboardEvent, useState } from "react";
+import { type KeyboardEvent, lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, Navigate } from "react-router";
 
@@ -9,7 +9,6 @@ import { ErrorBanner } from "@/components/ErrorBanner";
 import { PageHeader } from "@/components/PageHeader";
 import { SendingNotice } from "@/components/SendingNotice";
 import { Button } from "@/components/ui/button";
-import { ChatSheet } from "@/features/ask/ChatSheet";
 import { ActTab } from "@/features/results/ActTab";
 import { SourceDrawer } from "@/features/results/Sources";
 import { UnderstandTab } from "@/features/results/UnderstandTab";
@@ -20,6 +19,10 @@ import { SavePanel } from "@/features/saved/SavePanel";
 import { cn } from "@/lib/utils";
 import { usePreferences } from "@/store/preferences";
 import { useSession } from "@/store/session";
+
+const ChatSheet = lazy(async () => ({
+  default: (await import("@/features/ask/ChatSheet")).ChatSheet,
+}));
 
 const TABS = ["understand", "verify", "act"] as const;
 
@@ -112,12 +115,14 @@ function Results({ explanation }: { explanation: AnalyzeResponse }) {
       </Button>
 
       {asking && (
+        <Suspense fallback={null}>
         <ChatSheet
           segments={segments}
           lang={uiLang}
           onShow={setHighlighted}
           onClose={() => setAsking(false)}
         />
+        </Suspense>
       )}
 
       {highlighted && (

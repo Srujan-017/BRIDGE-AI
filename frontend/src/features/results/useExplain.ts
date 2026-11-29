@@ -4,6 +4,7 @@ import { useNavigate } from "react-router";
 
 import { apiPost } from "@/api/client";
 import type { AnalyzeResponse, Lang, ReadingLevel } from "@/api/types";
+import { usePreferences } from "@/store/preferences";
 import { useSession } from "@/store/session";
 
 /** Send the reviewed text to be explained. Can be cancelled while it is working. */
@@ -25,7 +26,7 @@ export function useExplain() {
       const pages = (result?.pages ?? []).map(({ number, text }) => ({ number, text }));
       return apiPost<AnalyzeResponse>(
         "/api/analyze",
-        { pages, lang, readingLevel, userContext },
+        { pages, lang, readingLevel, userContext, maskPersonal: usePreferences.getState().maskPersonal },
         controller.current.signal,
       );
     },

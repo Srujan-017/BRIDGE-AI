@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import type { Lang } from "@/api/types";
 import { Button } from "@/components/ui/button";
+import { usePreferences } from "@/store/preferences";
 
 import { findVoice, SPEEDS, speechSupported, toSentences, useSpeech } from "./speech";
 
@@ -26,6 +27,7 @@ export function ReadAloud({ id, texts, lang }: { id: string; texts: string[]; la
   const { t } = useTranslation();
   const speech = useSpeech();
   const available = useVoice(lang);
+  const rate = usePreferences((s) => s.voiceSpeed);
   const active = speech.id === `${id}-${lang}`;
   const stop = speech.stop;
 
@@ -71,7 +73,7 @@ export function ReadAloud({ id, texts, lang }: { id: string; texts: string[]; la
         <label className="flex items-center gap-2 text-sm">
           {t("voice.speed")}
           <select
-            value={speech.rate}
+            value={rate}
             onChange={(event) => speech.setRate(Number(event.target.value))}
             className="min-h-11 rounded-xl border-2 border-border bg-background px-2"
           >

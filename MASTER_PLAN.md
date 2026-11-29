@@ -17,8 +17,8 @@
 | 3 | Simplification & key information | 3 days | ✅ Done (tried on the real model) |
 | 4 | Translation, checklist & personalisation | 3 days | ✅ Done (native-speaker check pending) |
 | 5 | Ask, listen & save | 4 days | ✅ Done (voices still to hear on a real phone) |
-| 6 | Accuracy & usability testing | 3 days + user sessions | ⬜ Not started |
-| 7 | Privacy & accessibility hardening | 2 days | ⬜ Not started |
+| 6 | Accuracy & usability testing | 3 days + user sessions | 🟨 Measured; people still needed |
+| 7 | Privacy & accessibility hardening | 2 days | ✅ Done (screen readers still to try) |
 | 8 | Deployment, demo & docs | 2 days | ⬜ Not started |
 
 Legend: ⬜ not started · 🟨 in progress · ✅ done.
@@ -611,25 +611,28 @@ P2 and P3 can run in parallel: they only meet at the reviewed text and segment c
 
 ### Phase 6: Accuracy & usability testing (≈ 3 days + sessions), roadmap: *Accuracy and usability testing*
 **Goal:** measure quality, fix weak spots, and get real numbers for the pitch.
-- [ ] Golden set of ~24 synthetic or public documents (4 personas × 3 languages × digital + photo), each with annotated key details, expected checklist, ~8 questions (3 unanswerable) and planted ambiguities; no real personal data
-- [ ] `eval/run_eval.py` runs extract → analyze → translate → ask and reports: OCR character error rate, key-detail precision/recall per category, citation verification rate, planted-ambiguity recall, Q&A grounding (correct refusals, citation accuracy), latency p50/p95 → `eval/report.md`
-- [ ] Iterate on prompts and the verifier with versioned prompts; compare D5 (direct target language) with English-first-then-translate, and Flash with Pro; keep the winners
-- [ ] Native-speaker review of Kannada and Hindi output (fluency, simplicity, faithfulness, 1–5) and of the interface strings
-- [ ] Usability tests with 5–8 people from the target groups: tasks like "find the deadline", "which documents are needed", "listen to the explanation"; measure task success, time and SUS score; fix the top issues
-- [ ] (E9) In-app "Report a problem" (rating + comment, no document content)
+- [x] Golden set of ~24 synthetic or public documents (4 personas × 3 languages × digital + photo), each with annotated key details, expected checklist, ~8 questions (3 unanswerable) and planted ambiguities; no real personal data. Built with 12 documents; the photo versions are drawn by the OCR stage
+- [x] `eval/run_eval.py` runs extract → analyze → translate → ask and reports: OCR character error rate, key-detail precision/recall per category, citation verification rate, planted-ambiguity recall, Q&A grounding (correct refusals, citation accuracy), latency p50/p95 → `eval/report.md`
+- [x] Iterate on prompts and the verifier with versioned prompts; compare D5 (direct target language) with English-first-then-translate, and Flash with Pro; keep the winners. One iteration (`analyze-3`). The D5 and Flash-vs-Pro comparisons were not run: free-tier quota
+- [ ] **(Owner)** Native-speaker review of Kannada and Hindi output (fluency, simplicity, faithfulness, 1–5) and of the interface strings. Review sheets are in `eval/language-review/`
+- [ ] **(Owner)** Usability tests with 5–8 people from the target groups: tasks like "find the deadline", "which documents are needed", "listen to the explanation"; measure task success, time and SUS score; fix the top issues. Kit: `docs/usability-test.md`
+- [x] (E9) In-app "Report a problem" (rating + comment, no document content)
 
 **Deliverable:** `eval/report.md` with metrics and the list of fixes made.
 **Done when:** no unflagged wrong date or amount on the golden set, citation verification ≥ 95 %, and the top 5 usability issues are fixed.
+- [ ] **(Owner)** Rerun the evaluation with a key that has quota for the main model
 
 ### Phase 7: Privacy & accessibility hardening (≈ 2 days), roadmap: *Privacy and accessibility improvements*
-- [ ] (E7) PII masking before AI, with a toggle (default on)
-- [ ] Privacy page in EN/KN/HI: what goes to the AI provider, nothing stored on the server, on-device saving, delete-all, provider data terms
-- [ ] Data controls: delete all (IndexedDB, caches, service worker); optional auto-expiry of saved items (e.g. 30 days)
-- [ ] Security: headers and CSP, tuned rate limits, timeouts, `pip-audit` / `npm audit`, malicious-file tests (decompression bombs, polyglots, huge pages), prompt-injection documents, every AI output rendered as text only
-- [ ] Accessibility audit: axe-core in Playwright (0 serious/critical), keyboard-only run, NVDA and TalkBack passes, 200 % zoom, high contrast, reduced motion, Lighthouse accessibility ≥ 95
-- [ ] Low-end phone performance: code splitting, lazy-loaded camera/chat/voice, Lighthouse on throttled mobile
+- [x] (E7) PII masking before AI, with a toggle (default on)
+- [x] Privacy page in EN/KN/HI: what goes to the AI provider, nothing stored on the server, on-device saving, delete-all, provider data terms
+- [x] Data controls: delete all (IndexedDB, caches, service worker); optional auto-expiry of saved items (e.g. 30 days)
+- [x] Security: headers and CSP, tuned rate limits, timeouts, `pip-audit` / `npm audit`, malicious-file tests (decompression bombs, polyglots, huge pages), prompt-injection documents, every AI output rendered as text only
+- [x] Accessibility audit: axe-core in Playwright (0 serious/critical), keyboard-only run, NVDA and TalkBack passes, 200 % zoom, high contrast, reduced motion, Lighthouse accessibility ≥ 95. Done by machine (axe: 0 serious or critical; keyboard; 320 px; high contrast; Lighthouse accessibility 100)
+- [x] Low-end phone performance: code splitting, lazy-loaded camera/chat/voice, Lighthouse on throttled mobile
 
 **Done when:** all audits pass, the privacy page is reviewed, and a log-scan test proves no document content is logged.
+- [ ] **(Owner)** Try with NVDA on Windows and TalkBack on a phone
+- [ ] **(Owner)** Have the Kannada and Hindi privacy page read by a native speaker
 
 ### Phase 8: Deployment, demo & docs (≈ 2 days)
 - [ ] Production backend image (multi-stage, non-root, health check) on Google Cloud Run or Render; secrets in the platform's secret store; minimum 1 instance on demo day (no cold starts)
@@ -791,3 +794,8 @@ Defer: E1–E11, retrieval for long documents, PWA, the full eval set, and full 
 | 2026-11-29 | Read-aloud shows the sentence being read in its player | Simpler and reliable across tabs | Done |
 | 2026-11-29 | Pause stops, and Continue repeats the current sentence | Browser pause is unreliable on phones | Done |
 | 2026-11-29 | Accept moderate `npm audit` warnings in `workbox-build` | Build-time only; the fix would break the offline plugin | Revisit |
+| 2026-11-29 | Personal numbers are hidden by wrapping the model, not each feature | One place covers explain, translate and ask | Done |
+| 2026-11-29 | Problem reports go to a file on the server, long numbers and addresses blanked | No database needed; revisit storage when deploying | Revisit |
+| 2026-11-29 | Interactive API docs are off | Nothing needs them on a live server | Done |
+| 2026-11-29 | Browser journey and accessibility checks run with Playwright against the built app | The security policy is only present in builds | Done |
+| 2026-11-29 | Content-Security-Policy is a meta tag added at build time | Works on any static host; Phase 8 can add it as a header too | Done |

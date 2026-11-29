@@ -15,4 +15,4 @@ def translate_analysis(request: Request, body: TranslateRequest) -> Analysis:
     # Bound what is passed on to the model; an explanation is never near this long
     if len(body.analysis.model_dump_json()) > settings.max_chars * 4:
         raise AppError(ErrorCode.TEXT_TOO_LONG, "There is too much to translate.", status_code=413)
-    return translate(provider_for(request), body.analysis, body.target)
+    return translate(provider_for(request, body.mask_personal), body.analysis, body.target)

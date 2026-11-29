@@ -63,6 +63,13 @@ export function AppShell() {
       <footer className="bg-navy-deep text-white print:hidden">
         <div className="mx-auto flex max-w-3xl flex-col items-start gap-3 p-4">
           <p className="text-sm">{t("footer.disclaimer")}</p>
+          <nav className="flex flex-wrap gap-4">
+            {(["settings", "privacy"] as const).map((page) => (
+              <Link key={page} to={`/${page}`} className="flex min-h-11 items-center underline">
+                {t(`${page}.title`)}
+              </Link>
+            ))}
+          </nav>
           <FeedbackButton />
         </div>
       </footer>

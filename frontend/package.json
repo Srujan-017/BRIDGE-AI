@@ -12,6 +12,7 @@
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc -b",
     "test": "vitest run",
+    "e2e": "playwright test",
     "gen:types": "openapi-typescript openapi.json -o src/api/types.gen.ts"
   },
   "dependencies": {
@@ -34,7 +35,9 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
     "@eslint/js": "^10.0.0",
+    "@playwright/test": "^1.65.0",
     "@tailwindcss/vite": "^4.3.0",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "^8.0.0",

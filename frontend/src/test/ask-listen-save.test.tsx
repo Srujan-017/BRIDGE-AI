@@ -64,7 +64,7 @@ describe("asking", () => {
     const { user } = openResults();
 
     await user.click(await screen.findByRole("button", { name: "Ask your document" }));
-    await user.click(screen.getByRole("button", { name: "Is there any fee?" }));
+    await user.click(await screen.findByRole("button", { name: "Is there any fee?" }));
 
     const chat = screen.getByRole("dialog", { name: "Ask your document" });
     expect(await within(chat).findByText("The fee is Rs. 500.")).toBeInTheDocument();
@@ -83,7 +83,7 @@ describe("asking", () => {
     mockApi(() => stream({ type: "answer", answer }));
     const { user } = openResults();
     await user.click(await screen.findByRole("button", { name: "Ask your document" }));
-    const box = screen.getByRole("textbox", { name: "Type your question" });
+    const box = await screen.findByRole("textbox", { name: "Type your question" });
 
     await user.type(box, "Weather?{enter}");
     expect(await screen.findByText(/The document doesn't say/)).toBeInTheDocument();

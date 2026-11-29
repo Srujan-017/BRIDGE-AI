@@ -27,7 +27,8 @@ export function ExplainPanel() {
   const { t } = useTranslation();
   const lang = usePreferences((s) => s.lang);
   const hasText = useSession((s) => s.result?.pages.some((page) => page.text.trim()) ?? false);
-  const [level, setLevel] = useState<ReadingLevel>("simple");
+  const level = usePreferences((s) => s.readingLevel);
+  const setLevel = (readingLevel: ReadingLevel) => usePreferences.getState().set({ readingLevel });
   const [role, setRole] = useState<(typeof ROLES)[number] | "">("");
   const [more, setMore] = useState("");
   const about = `${role ? ROLE_NOTES[role] : ""} ${more.trim()}`.trim().slice(0, 300) || null;

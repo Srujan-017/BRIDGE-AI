@@ -2,6 +2,7 @@
 import { create } from "zustand";
 
 import type { Lang } from "@/api/types";
+import { usePreferences } from "@/store/preferences";
 
 const LOCALES: Record<Lang, string> = { en: "en-IN", kn: "kn-IN", hi: "hi-IN" };
 export const locale = (lang: Lang) => LOCALES[lang];
@@ -28,7 +29,6 @@ interface Speech {
   sentences: string[];
   index: number;
   paused: boolean;
-  rate: number;
   play: (id: string, sentences: string[], lang: Lang) => void;
   pause: () => void;
   resume: () => void;
@@ -42,7 +42,8 @@ export const useSpeech = create<Speech>()((set, get) => {
   let lang: Lang = "en";
 
   function say(run: number) {
-    const { sentences, index, rate } = get();
+    const { sentences, index } = get();
+    const rate = usePreferences.getState().voiceSpeed;
     if (run !== session) return;
     if (index >= sentences.length) return set({ id: null, index: 0 });
 
@@ -72,7 +73,6 @@ export const useSpeech = create<Speech>()((set, get) => {
     sentences: [],
     index: 0,
     paused: false,
-    rate: 1,
     play: (id, sentences, language) => {
       lang = language;
       set({ id, sentences, index: 0, paused: false });
@@ -94,7 +94,7 @@ export const useSpeech = create<Speech>()((set, get) => {
       set({ id: null, index: 0, paused: false });
     },
     setRate: (rate) => {
-      set({ rate });
+      usePreferences.getState().set({ voiceSpeed: rate });
       if (get().id && !get().paused) restart();
     },
   };

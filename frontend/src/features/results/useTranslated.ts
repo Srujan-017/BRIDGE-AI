@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { apiPost } from "@/api/client";
 import type { Analysis, Lang } from "@/api/types";
+import { usePreferences } from "@/store/preferences";
 
 /**
  * The explanation in the interface language. Each language is fetched once and then kept,
@@ -12,7 +13,11 @@ export function useTranslated(original: Analysis, id: number, lang: Lang) {
   const query = useQuery({
     queryKey: ["translation", id, lang],
     queryFn: ({ signal }) =>
-      apiPost<Analysis>("/api/translate", { analysis: original, target: lang }, signal),
+      apiPost<Analysis>(
+        "/api/translate",
+        { analysis: original, target: lang, maskPersonal: usePreferences.getState().maskPersonal },
+        signal,
+      ),
     enabled: needed,
     staleTime: Infinity,
     gcTime: 30 * 60_000,

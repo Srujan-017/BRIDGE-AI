@@ -84,3 +84,13 @@ them is right, which is why the app still tells people to check the original.
 - Saved explanations live in IndexedDB on the device, only after consent. Page pictures are
   left out unless ticked.
 - The service worker stores the app's own files only, never `/api` replies.
+
+## Privacy and security
+
+- `app/trust/pii.py` wraps the model: Aadhaar, PAN, phone, email and account numbers become
+  tokens in the prompt and are restored in the reply. Names and addresses are not hidden. On by
+  default (`maskPersonal`, `MASK_PII_DEFAULT`).
+- Every API reply has `no-store`, `nosniff`, a deny-all Content-Security-Policy and related
+  headers. Built web pages carry their own policy allowing only the app's files and its API.
+- CI runs `pip-audit` and `npm audit --omit=dev`.
+- Problem reports: `backend/data/feedback.jsonl` (`FEEDBACK_FILE`).

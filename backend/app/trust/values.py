@@ -27,6 +27,11 @@ _MONTH_NAMES = [
 ]
 
 
+def ascii_digits(text: str) -> str:
+    """Kannada and Devanagari digits as 0-9; the length does not change."""
+    return text.translate(_DIGITS)
+
+
 def normalize(text: str) -> str:
     """NFC, ASCII digits, single spaces, lower case."""
     text = unicodedata.normalize("NFC", text).translate(_DIGITS)

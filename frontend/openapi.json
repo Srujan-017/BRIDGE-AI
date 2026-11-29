@@ -1095,6 +1095,18 @@
             ],
             "title": "Usercontext",
             "description": "Not stored"
+          },
+          "maskPersonal": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maskpersonal",
+            "description": "Hide personal numbers"
           }
         },
         "type": "object",
@@ -1221,6 +1233,18 @@
             "maxItems": 6,
             "title": "History",
             "default": []
+          },
+          "maskPersonal": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maskpersonal",
+            "description": "Hide personal numbers"
           }
         },
         "type": "object",
@@ -2832,6 +2856,18 @@
               "hi"
             ],
             "title": "Target"
+          },
+          "maskPersonal": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maskpersonal",
+            "description": "Hide personal numbers"
           }
         },
         "type": "object",

@@ -104,6 +104,7 @@ class AnalyzeRequest(ApiModel):
     lang: Lang
     reading_level: ReadingLevel = "simple"
     user_context: str | None = Field(default=None, max_length=300, description="Not stored")
+    mask_personal: bool | None = Field(default=None, description="Hide personal numbers")
 
 
 class AnalyzeResponse(ApiModel):
@@ -116,3 +117,4 @@ class TranslateRequest(ApiModel):
 
     analysis: Analysis
     target: Lang
+    mask_personal: bool | None = Field(default=None, description="Hide personal numbers")

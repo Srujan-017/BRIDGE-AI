@@ -5,6 +5,13 @@ import { fileInput, mockApi, renderApp } from "./helpers";
 
 const photo = (name: string) => new File([name], name, { type: "image/jpeg" });
 
+// The screen loads on demand, so wait for it
+async function openScan() {
+  const view = renderApp("/scan");
+  await screen.findByRole("heading", { name: "Scan with camera" });
+  return view;
+}
+
 function stubCamera(getUserMedia: () => Promise<MediaStream>) {
   vi.stubGlobal("navigator", {
     language: "en",
@@ -16,7 +23,7 @@ function stubCamera(getUserMedia: () => Promise<MediaStream>) {
 describe("scan", () => {
   it("collects pages, reorders, retakes and deletes them, then sends them in order", async () => {
     const posted = mockApi();
-    const { user, container } = renderApp("/scan");
+    const { user, container } = await openScan();
     const add = (name: string) => user.upload(fileInput(container), photo(name));
     const done = screen.getByRole("button", { name: "Done, continue" });
     expect(done).toBeDisabled();
@@ -49,7 +56,7 @@ describe("scan", () => {
     stubCamera(async () => {
       throw new DOMException("no", "NotAllowedError");
     });
-    const { user } = renderApp("/scan");
+    const { user } = await openScan();
 
     await user.click(screen.getByRole("button", { name: "Open camera" }));
 
@@ -62,7 +69,7 @@ describe("scan", () => {
     const stop = vi.fn();
     stubCamera(async () => ({ getTracks: () => [{ stop }] }) as unknown as MediaStream);
     vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
-    const { user } = renderApp("/scan");
+    const { user } = await openScan();
 
     await user.click(screen.getByRole("button", { name: "Open camera" }));
     expect(await screen.findByLabelText("Camera view")).toBeInTheDocument();
@@ -72,9 +79,9 @@ describe("scan", () => {
     expect(stop).toHaveBeenCalled();
   });
 
-  it("offers only the phone's own camera when a viewfinder is not possible", () => {
+  it("offers only the phone's own camera when a viewfinder is not possible", async () => {
     mockApi();
-    renderApp("/scan"); // jsdom has no mediaDevices, like a page served without HTTPS
+    await openScan(); // jsdom has no mediaDevices, like a page served without HTTPS
 
     expect(screen.queryByRole("button", { name: "Open camera" })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Take or choose a photo" })).toBeEnabled();

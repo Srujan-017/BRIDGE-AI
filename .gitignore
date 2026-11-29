@@ -36,3 +36,7 @@ eval/.cache/
 
 # problem reports
 backend/data/
+
+# browser test output
+test-results/
+playwright-report/

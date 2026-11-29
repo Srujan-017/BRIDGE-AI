@@ -122,6 +122,7 @@ describe("explaining", () => {
         lang: "en",
         readingLevel: "very_simple",
         userContext: null,
+        maskPersonal: true,
       },
     });
     const panel = screen.getByRole("tabpanel");

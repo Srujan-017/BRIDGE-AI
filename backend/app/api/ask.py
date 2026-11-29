@@ -22,7 +22,13 @@ def ask_document(request: Request, body: AskRequest) -> StreamingResponse:
     if sum(len(s.text) for s in body.segments) > settings.max_chars * 1.1:
         raise AppError(ErrorCode.TEXT_TOO_LONG, "The document is too long.", status_code=413)
     # A missing key fails here, as an ordinary error, before the stream starts
-    events = ask(provider_for(request), body.segments, body.question, body.lang, body.history)
+    events = ask(
+        provider_for(request, body.mask_personal),
+        body.segments,
+        body.question,
+        body.lang,
+        body.history,
+    )
 
     def lines() -> Iterator[str]:
         def line(event: TokenEvent | AnswerEvent | ErrorEvent) -> str:

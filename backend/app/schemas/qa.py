@@ -16,6 +16,7 @@ class AskRequest(ApiModel):
     question: str = Field(min_length=1, max_length=500)
     lang: Lang
     history: list[Turn] = Field(default=[], max_length=6)
+    mask_personal: bool | None = Field(default=None, description="Hide personal numbers")
 
 
 class Answer(ApiModel):

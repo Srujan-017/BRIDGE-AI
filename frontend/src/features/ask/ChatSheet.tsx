@@ -9,6 +9,7 @@ import { SendingNotice } from "@/components/SendingNotice";
 import { Button } from "@/components/ui/button";
 import { SourceChips } from "@/features/results/Sources";
 import { ReadAloud } from "@/features/voice/ReadAloud";
+import { usePreferences } from "@/store/preferences";
 import { type ChatTurn, useSession } from "@/store/session";
 
 import { useDictation } from "./useDictation";
@@ -66,7 +67,13 @@ export function ChatSheet({
     try {
       let text = "";
       const answer = await apiAsk(
-        { segments, question: trimmed, lang, history },
+        {
+          segments,
+          question: trimmed,
+          lang,
+          history,
+          maskPersonal: usePreferences.getState().maskPersonal,
+        },
         (piece) => updateTurn(id, { text: (text += piece) }),
         controller.current.signal,
       );

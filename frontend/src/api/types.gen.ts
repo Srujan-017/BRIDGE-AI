@@ -312,6 +312,11 @@ export interface components {
              * @description Not stored
              */
             userContext?: string | null;
+            /**
+             * Maskpersonal
+             * @description Hide personal numbers
+             */
+            maskPersonal?: boolean | null;
         };
         /** AnalyzeResponse */
         AnalyzeResponse: {
@@ -372,6 +377,11 @@ export interface components {
              * @default []
              */
             history: components["schemas"]["Turn"][];
+            /**
+             * Maskpersonal
+             * @description Hide personal numbers
+             */
+            maskPersonal?: boolean | null;
         };
         /** Body_extract_files_api_extract_post */
         Body_extract_files_api_extract_post: {
@@ -1072,6 +1082,11 @@ export interface components {
              * @enum {string}
              */
             target: "en" | "kn" | "hi";
+            /**
+             * Maskpersonal
+             * @description Hide personal numbers
+             */
+            maskPersonal?: boolean | null;
         };
         /** Turn */
         Turn: {

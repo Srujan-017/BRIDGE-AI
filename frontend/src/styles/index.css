@@ -77,3 +77,23 @@
     }
   }
 }
+
+/* Settings: high contrast. Black text, strong borders, no pale fills. */
+html.contrast {
+  --color-slate-text: #000000;
+  --color-navy: #000000;
+  --color-ink: #000000;
+  --color-navy-deep: #000000;
+  --color-blue-text: #003b99;
+  --color-border: #000000;
+  --color-surface: #ffffff;
+  --color-sky: #ffffff;
+  --color-warn: #5c2600;
+  --color-warn-bg: #ffffff;
+  --color-danger: #8f0000;
+}
+
+html.contrast .bg-sky,
+html.contrast .bg-warn-bg {
+  border: 2px solid #000000;
+}

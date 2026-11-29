@@ -5,6 +5,7 @@ from app import __version__
 from app.api import analyze, ask, extract, feedback, health, translate
 from app.config import Settings, get_settings
 from app.errors import ErrorResponse, register_error_handlers
+from app.headers import SecurityHeadersMiddleware
 from app.logging_setup import configure_logging
 from app.middleware import RequestLogMiddleware
 from app.protection import BodySizeLimitMiddleware, RateLimitMiddleware
@@ -17,6 +18,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(
         title="BridgeAI API",
         version=__version__,
+        # The schema is exported by a script; nothing needs to browse it on a live server
+        docs_url=None,
+        redoc_url=None,
         responses={
             code: {"model": ErrorResponse} for code in (400, 413, 415, 422, 429, 500, 502, 503)
         },
@@ -27,6 +31,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(BodySizeLimitMiddleware, max_bytes=settings.max_request_mb * 1024 * 1024)
     app.add_middleware(RateLimitMiddleware, limit=settings.rate_limit)
     app.add_middleware(RequestLogMiddleware)
+    app.add_middleware(SecurityHeadersMiddleware)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,

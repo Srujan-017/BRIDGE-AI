@@ -6,9 +6,9 @@ BridgeAI turns complex documents into plain-language explanations, source-linked
 a checklist of next steps, in English, Kannada and Hindi. Built by Team Aeternex.
 
 The full feature list and roadmap are in [MASTER_PLAN.md](MASTER_PLAN.md).
-**Current status:** Phases 1 to 5 are done: add a document, check its text, get a checked
-explanation and checklist in English, Kannada or Hindi, ask questions about it, hear it read
-aloud, and save, print or share it. Accuracy testing, hardening and deployment come next.
+**Current status:** Phases 1 to 7 are built. Accuracy on the small invented test set is in
+[eval/report.md](eval/report.md). Still needed from people: usability sessions, a native-speaker
+review and screen-reader checks. Deployment (Phase 8) is next.
 
 To try offline use and installing, run the built app: `npm run build; npm run preview` in
 `frontend`.
@@ -116,6 +116,7 @@ npm run lint
 npm run typecheck
 npm test
 npm run build
+npm run e2e   # whole journey and accessibility, uses your installed Chrome
 ```
 
 ## API types

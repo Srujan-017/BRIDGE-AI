@@ -13,7 +13,7 @@ RUN apt-get update \
 WORKDIR /srv
 COPY pyproject.toml ./
 COPY app ./app
-RUN pip install --no-cache-dir .
+RUN pip install --no-cache-dir --upgrade setuptools && pip install --no-cache-dir .
 
 RUN useradd --create-home --uid 10001 bridge && mkdir data && chown bridge data
 USER bridge
