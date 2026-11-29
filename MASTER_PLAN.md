@@ -645,6 +645,8 @@ P2 and P3 can run in parallel: they only meet at the reviewed text and segment c
 - [ ] **(Owner)** Update the pitch deck with `docs/screenshots/` and the numbers in `docs/demo-script.md`
 
 **Done when:** the public URL works on a phone over mobile data, the demo runs end to end in under 3 minutes, and a fresh clone runs locally in ≤ 15 minutes by following the README.
+- [x] Fresh clone to a running, tested app in about 6 minutes (2026-11-29, Windows, with package caches already warm)
+- [ ] **(Owner)** Public URL on a phone, and the demo rehearsed in under 3 minutes
 
 ---
 
