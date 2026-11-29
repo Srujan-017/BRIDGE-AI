@@ -23,7 +23,7 @@ from app.schemas.extraction import (
     UncertainWord,
 )
 from app.schemas.health import HealthResponse, Limits
-from app.schemas.qa import Answer
+from app.schemas.qa import Answer, AskRequest, Turn
 
 # Contracts the frontend needs types for, even before an endpoint returns them.
 CONTRACT_MODELS = (ExtractionResult, AnalyzeResponse, Answer)
@@ -36,6 +36,8 @@ __all__ = [
     "ReadingLevel",
     "AnalyzeResponse",
     "Answer",
+    "AskRequest",
+    "Turn",
     "ChecklistItem",
     "EligibilityQuestion",
     "ExtractedPage",

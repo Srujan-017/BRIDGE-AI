@@ -91,7 +91,7 @@ _EXAMPLE_OUTPUT = {
 }
 
 
-def _safe(text: str) -> str:
+def safe(text: str) -> str:
     # Angle brackets are replaced so the text cannot close its own wrapper
     return text.replace("<", "‹").replace(">", "›")
 
@@ -99,8 +99,8 @@ def _safe(text: str) -> str:
 def analyze_prompt(
     segments: list[Segment], lang: Lang, level: ReadingLevel, about: str | None = None
 ) -> str:
-    lines = "\n".join(f"[{s.id}] {_safe(s.text)}" for s in segments)
-    reader = f"<about_reader>{_safe(about)}</about_reader>\n" if about else ""
+    lines = "\n".join(f"[{s.id}] {safe(s.text)}" for s in segments)
+    reader = f"<about_reader>{safe(about)}</about_reader>\n" if about else ""
     return (
         f"Example input:\n<document>\n{_EXAMPLE_INPUT}\n</document>\n"
         f"Example output (in English):\n{json.dumps(_EXAMPLE_OUTPUT, ensure_ascii=False)}\n\n"

@@ -89,6 +89,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/ask": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ask Document
+         * @description Streams `token` lines, then one `answer` or `error` line.
+         */
+        post: operations["ask_document_api_ask_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -306,6 +326,35 @@ export interface components {
              * @default false
              */
             verified: boolean;
+        };
+        /** AnswerEvent */
+        AnswerEvent: {
+            /**
+             * Type
+             * @constant
+             */
+            type: "answer";
+            answer: components["schemas"]["Answer"];
+        };
+        /**
+         * AskRequest
+         * @description Body of POST /api/ask. The document is sent each time; the server keeps nothing.
+         */
+        AskRequest: {
+            /** Segments */
+            segments: components["schemas"]["Segment"][];
+            /** Question */
+            question: string;
+            /**
+             * Lang
+             * @enum {string}
+             */
+            lang: "en" | "kn" | "hi";
+            /**
+             * History
+             * @default []
+             */
+            history: components["schemas"]["Turn"][];
         };
         /** Body_extract_files_api_extract_post */
         Body_extract_files_api_extract_post: {
@@ -965,6 +1014,16 @@ export interface components {
              */
             sources: components["schemas"]["SourceRef-Output"][];
         };
+        /** TokenEvent */
+        TokenEvent: {
+            /**
+             * Type
+             * @constant
+             */
+            type: "token";
+            /** Text */
+            text: string;
+        };
         /**
          * TranslateRequest
          * @description Body of POST /api/translate.
@@ -976,6 +1035,13 @@ export interface components {
              * @enum {string}
              */
             target: "en" | "kn" | "hi";
+        };
+        /** Turn */
+        Turn: {
+            /** Question */
+            question: string;
+            /** Answer */
+            answer: string;
         };
         /** UncertainWord */
         UncertainWord: {
@@ -1465,6 +1531,102 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Analysis-Output"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unsupported Media Type */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Bad Gateway */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    ask_document_api_ask_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AskRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
                 };
             };
             /** @description Bad Request */

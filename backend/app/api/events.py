@@ -1,10 +1,11 @@
-"""Lines of the streamed form of POST /api/extract (one JSON object per line)."""
+"""Lines of the streamed replies of /api/extract and /api/ask (one JSON object per line)."""
 
 from typing import Literal
 
 from app.errors import ErrorBody
 from app.schemas.base import ApiModel
 from app.schemas.extraction import ExtractionResult
+from app.schemas.qa import Answer
 
 
 class ProgressEvent(ApiModel):
@@ -24,4 +25,14 @@ class ErrorEvent(ApiModel):
     error: ErrorBody
 
 
-EVENT_MODELS = (ProgressEvent, ResultEvent, ErrorEvent)
+class TokenEvent(ApiModel):
+    type: Literal["token"]
+    text: str
+
+
+class AnswerEvent(ApiModel):
+    type: Literal["answer"]
+    answer: Answer
+
+
+EVENT_MODELS = (ProgressEvent, ResultEvent, ErrorEvent, TokenEvent, AnswerEvent)

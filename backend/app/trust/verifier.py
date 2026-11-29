@@ -51,7 +51,7 @@ _DEADLINE_WORDS = [
 _PERIOD = re.compile(r"\d+ ?(?:days?|weeks?|months?|hours?|दिन|घंटे|महीने|ದಿನ|ಗಂಟೆ|ತಿಂಗಳ)")
 
 
-class _Document:
+class Document:
     def __init__(self, segments: list[Segment]):
         self.order = [s.id for s in segments]
         self.text = {s.id: normalize(s.text) for s in segments}
@@ -121,7 +121,7 @@ def verify(
     reading_level: ReadingLevel,
     today: date,
 ) -> Analysis:
-    document = _Document(segments)
+    document = Document(segments)
     details = [
         _check_detail(f"d{n}", item, document, today)
         for n, item in enumerate(draft.key_details, start=1)
@@ -212,7 +212,7 @@ def verify(
 
 
 def _check_detail(
-    detail_id: str, item: DraftKeyDetail, document: _Document, today: date
+    detail_id: str, item: DraftKeyDetail, document: Document, today: date
 ) -> KeyDetail:
     sources = document.sources(item.sources)
     flags: list[str] = []
@@ -275,7 +275,7 @@ def _check_detail(
     )
 
 
-def _check_step(order: int, item: DraftChecklistItem, document: _Document) -> ChecklistItem:
+def _check_step(order: int, item: DraftChecklistItem, document: Document) -> ChecklistItem:
     sources = document.sources(item.sources)
     flags: list[str] = []
     if not sources or not all(ref.ok for ref in sources):
@@ -312,7 +312,7 @@ def _check_step(order: int, item: DraftChecklistItem, document: _Document) -> Ch
     )
 
 
-def _other_mentions(document: _Document, details: list[KeyDetail]) -> OtherMentions:
+def _other_mentions(document: Document, details: list[KeyDetail]) -> OtherMentions:
     """Dates and amounts in the document that none of the key details cover."""
     covered = " ".join(
         normalize(f"{d.value} {d.normalized or ''} " + " ".join(s.quote or "" for s in d.sources))

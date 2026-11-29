@@ -1,6 +1,7 @@
 """Gemini through Google's SDK. The API key stays on the server."""
 
 import logging
+from collections.abc import Callable, Iterator
 
 from google import genai
 from google.genai import errors, types
@@ -31,22 +32,22 @@ class GeminiProvider:
             http_options=types.HttpOptions(timeout=_TIMEOUT_MS),
         )
 
-    def generate_json(self, *, system: str, prompt: str, schema: dict) -> str:
-        config = types.GenerateContentConfig(
+    def _config(self, system: str, **extra) -> types.GenerateContentConfig:
+        return types.GenerateContentConfig(
             system_instruction=system,
             temperature=0.2,
-            response_mime_type="application/json",
-            response_json_schema=schema,
             thinking_config=types.ThinkingConfig(thinking_level=self.thinking_level)
             if self.thinking_level
             else None,
+            **extra,
         )
+
+    def _first_that_works(self, call: Callable[[str], object]):
+        """Run `call` with each model in turn until one answers."""
         busy = False
         for attempt, model in enumerate(self.models, start=1):
             try:
-                response = self.client.models.generate_content(
-                    model=model, contents=prompt, config=config
-                )
+                return call(model)
             except errors.APIError as error:
                 # Only the status: the message could quote the request
                 logger.warning("model error status=%s attempt=%d", error.code, attempt)
@@ -62,10 +63,6 @@ class GeminiProvider:
                 logger.warning(
                     "model call failed type=%s attempt=%d", type(error).__name__, attempt
                 )
-            else:
-                if response.text:
-                    return response.text
-                raise AppError(ErrorCode.AI_BAD_OUTPUT, "The AI gave no answer.", status_code=502)
         if busy:
             raise AppError(
                 ErrorCode.RATE_LIMITED,
@@ -73,9 +70,55 @@ class GeminiProvider:
                 status_code=429,
                 hint="Wait a minute, then try again.",
             )
-        raise AppError(
-            ErrorCode.AI_UNAVAILABLE,
-            "The AI service could not be reached.",
-            status_code=503,
-            hint="Try again in a few minutes.",
+        raise _unavailable()
+
+    def generate_json(self, *, system: str, prompt: str, schema: dict) -> str:
+        config = self._config(
+            system, response_mime_type="application/json", response_json_schema=schema
         )
+        response = self._first_that_works(
+            lambda model: self.client.models.generate_content(
+                model=model, contents=prompt, config=config
+            )
+        )
+        if not response.text:
+            raise _no_answer()
+        return response.text
+
+    def stream_text(self, *, system: str, prompt: str) -> Iterator[str]:
+        config = self._config(system)
+
+        def start(model: str):
+            stream = iter(
+                self.client.models.generate_content_stream(
+                    model=model, contents=prompt, config=config
+                )
+            )
+            # Errors only surface with the first piece, while another model can still be tried
+            return next(stream, None), stream
+
+        first, rest = self._first_that_works(start)
+        if first is None:
+            raise _no_answer()
+        if first.text:
+            yield first.text
+        try:
+            for chunk in rest:
+                if chunk.text:
+                    yield chunk.text
+        except Exception as error:
+            logger.warning("model stream broke type=%s", type(error).__name__)
+            raise _unavailable() from None
+
+
+def _no_answer() -> AppError:
+    return AppError(ErrorCode.AI_BAD_OUTPUT, "The AI gave no answer.", status_code=502)
+
+
+def _unavailable() -> AppError:
+    return AppError(
+        ErrorCode.AI_UNAVAILABLE,
+        "The AI service could not be reached.",
+        status_code=503,
+        hint="Try again in a few minutes.",
+    )

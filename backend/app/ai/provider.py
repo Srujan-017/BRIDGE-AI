@@ -1,5 +1,6 @@
 """The one thing features need from a language model, so providers can be swapped."""
 
+from collections.abc import Iterator
 from typing import Protocol
 
 
@@ -9,4 +10,8 @@ class LLMProvider(Protocol):
 
         Raises AppError (AI_UNAVAILABLE, RATE_LIMITED or AI_BAD_OUTPUT).
         """
+        ...
+
+    def stream_text(self, *, system: str, prompt: str) -> Iterator[str]:
+        """The reply as plain text, in pieces. Raises the same errors."""
         ...
