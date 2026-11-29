@@ -82,10 +82,17 @@ jobs:
           assert {"eng", "hin", "kan"} <= set(health["ocrLanguages"]), health'
       - name: Read real pages in English, Kannada and Hindi inside the image
         run: |
-          docker compose run --rm --user root -e REQUIRE_OCR=1             -v "$PWD/backend:/work" -w /work backend sh -c '
+          docker compose run --rm --user root -e REQUIRE_OCR=1             -v "$PWD:/work" -w /work/backend backend sh -c '
               apt-get update -qq &&
               apt-get install -y -qq --no-install-recommends fonts-noto-core libfribidi0 >/dev/null &&
               pip install -q -e ".[dev]" &&
               python -m pytest -m ocr -q -s -p no:cacheprovider'
+      - name: OCR error rate on the golden set
+        run: |
+          docker compose run --rm --user root -v "$PWD:/work" -w /work/backend backend sh -c '
+            apt-get update -qq &&
+            apt-get install -y -qq --no-install-recommends fonts-noto-core libfribidi0 >/dev/null &&
+            pip install -q -e ".[dev]" &&
+            python ../eval/run_eval.py ocr'
       - if: failure()
         run: docker compose logs

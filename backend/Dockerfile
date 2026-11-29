@@ -15,7 +15,7 @@ COPY pyproject.toml ./
 COPY app ./app
 RUN pip install --no-cache-dir .
 
-RUN useradd --create-home --uid 10001 bridge
+RUN useradd --create-home --uid 10001 bridge && mkdir data && chown bridge data
 USER bridge
 
 EXPOSE 8000

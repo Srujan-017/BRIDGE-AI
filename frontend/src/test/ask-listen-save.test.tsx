@@ -193,3 +193,25 @@ describe("saving", () => {
     await waitFor(() => expect(useSession.getState().savedId).toBeNull());
   });
 });
+
+describe("report a problem", () => {
+  it("sends a rating, the step and the language, and no document", async () => {
+    const posted = mockApi(() => new Response(null, { status: 204 }));
+    const { user } = openResults();
+
+    await user.click(await screen.findByRole("button", { name: "Report a problem" }));
+    const send = screen.getByRole("button", { name: "Send" });
+    expect(send).toBeDisabled();
+    await user.click(screen.getByRole("radio", { name: "2" }));
+    await user.type(screen.getByRole("textbox", { name: /What went wrong/ }), "Too slow");
+    await user.click(send);
+
+    expect(await screen.findByText(/Your report was saved/)).toBeInTheDocument();
+    expect(posted).toEqual([
+      {
+        path: "/api/feedback",
+        body: { rating: 2, comment: "Too slow", step: "results", lang: "en" },
+      },
+    ]);
+  });
+});

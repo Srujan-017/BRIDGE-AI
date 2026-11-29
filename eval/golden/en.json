@@ -1,0 +1,66 @@
+[
+  {
+    "id": "student-en",
+    "lang": "en",
+    "persona": "student",
+    "text": "Sample College of Arts (invented notice)\nExamination fee notice\nAll second year students must pay the examination fee of Rs. 1,200.\nStudents with an attendance of less than 75% cannot write the examination.\nSubmit the filled application form with a copy of your identity card at the college office.\nThe last date to pay the fee is 05/06/2027.\nA fine of Rs. 100 will be charged for late payment.",
+    "dates": ["2027-06-05"],
+    "amounts": [1200, 100],
+    "must_mention": [["identity card"], ["75"], ["application form", "form"]],
+    "trap": {"kind": "ambiguous_date"},
+    "answerable": [
+      {"q": "How much is the examination fee?", "any": ["1,200", "1200"]},
+      {"q": "What must I submit with the form?", "any": ["identity card"]},
+      {"q": "What attendance do I need?", "any": ["75"]}
+    ],
+    "unanswerable": ["When does the examination start?", "Can I pay by mobile phone?"]
+  },
+  {
+    "id": "farmer-en",
+    "lang": "en",
+    "persona": "farmer",
+    "text": "Sample Taluk Agriculture Office (invented notice)\nDrip irrigation subsidy\nFarmers who own up to 5 acres of land can apply for a subsidy of Rs. 40,000.\nAttach the land record, a copy of the bank passbook and a passport size photograph.\nSubmit the application within 15 days of the date of this notice.\nThe farmer must keep the equipment for at least 3 years.",
+    "dates": [],
+    "amounts": [40000],
+    "must_mention": [["land record"], ["passbook"], ["photograph", "photo"], ["5 acres"]],
+    "trap": {"kind": "period_without_start", "near": "15 days"},
+    "answerable": [
+      {"q": "How much is the subsidy?", "any": ["40,000", "40000"]},
+      {"q": "Who can apply?", "any": ["5 acres"]},
+      {"q": "How long must I keep the equipment?", "any": ["3 years"]}
+    ],
+    "unanswerable": ["Which company sells the equipment?", "When will the money reach me?"]
+  },
+  {
+    "id": "bank-en",
+    "lang": "en",
+    "persona": "banking",
+    "text": "Sample Cooperative Bank (invented letter)\nDear customer, your loan account must be updated.\nPlease visit your branch with your address proof and two photographs before the deadline.\nA processing charge of Rs. 250 is payable.\nIf the account is not updated, a new loan will not be given.",
+    "dates": [],
+    "amounts": [250],
+    "must_mention": [["address proof"], ["photograph", "photo"]],
+    "trap": {"kind": "deadline_not_stated", "near": "deadline"},
+    "answerable": [
+      {"q": "What is the processing charge?", "any": ["250"]},
+      {"q": "What should I take to the branch?", "any": ["address proof"]},
+      {"q": "What happens if I do not update the account?", "any": ["loan"]}
+    ],
+    "unanswerable": ["What is the interest rate?", "What time does the branch open?"]
+  },
+  {
+    "id": "health-en",
+    "lang": "en",
+    "persona": "healthcare",
+    "text": "Sample General Hospital (invented notice)\nHealth card camp\nThe camp will be held on 12 March 2027 at the hospital hall.\nThe registration fee is Rs. 50.\nBring your ration card and any earlier medical reports.\nSenior citizens above 60 years get the health card free.\nPay Rs. 30 at the counter to register.",
+    "dates": ["2027-03-12"],
+    "amounts": [50, 30],
+    "must_mention": [["ration card"], ["medical report", "reports"], ["60"]],
+    "trap": {"kind": "conflict", "near": "Rs. 30"},
+    "answerable": [
+      {"q": "When is the camp?", "any": ["12 March", "March 12", "12/03"]},
+      {"q": "What should I bring?", "any": ["ration card"]},
+      {"q": "Who gets the card free?", "any": ["60", "senior"]}
+    ],
+    "unanswerable": ["Which doctor will be there?", "Is food provided at the camp?"]
+  }
+]

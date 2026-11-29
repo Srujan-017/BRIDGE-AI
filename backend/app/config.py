@@ -43,6 +43,7 @@ class Settings(BaseSettings):
     translation_provider: Literal["gemini", "bhashini", "google"] = "gemini"
     tts_provider: Literal["none", "google", "bhashini"] = "none"
     mask_pii_default: bool = True
+    feedback_file: Path = BACKEND_DIR / "data" / "feedback.jsonl"
 
     @property
     def cors_origins(self) -> list[str]:

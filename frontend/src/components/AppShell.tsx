@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, Outlet, useLocation, useMatches } from "react-router";
 
+import { FeedbackButton } from "./FeedbackButton";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { OfflineNotice } from "./OfflineNotice";
 import { type Step, StepIndicator } from "./StepIndicator";
@@ -60,7 +61,10 @@ export function AppShell() {
       </main>
 
       <footer className="bg-navy-deep text-white print:hidden">
-        <p className="mx-auto max-w-3xl p-4 text-sm">{t("footer.disclaimer")}</p>
+        <div className="mx-auto flex max-w-3xl flex-col items-start gap-3 p-4">
+          <p className="text-sm">{t("footer.disclaimer")}</p>
+          <FeedbackButton />
+        </div>
       </footer>
     </div>
   );

@@ -358,5 +358,12 @@
     "confirm": "Delete every saved explanation? This cannot be undone.",
     "confirmYes": "Yes, delete all"
   },
-  "offline": "You are offline. Saved explanations still open; new ones need a connection."
+  "offline": "You are offline. Saved explanations still open; new ones need a connection.",
+  "feedback": {
+    "button": "Report a problem",
+    "rating": "How was it? (1 bad, 5 good)",
+    "comment": "What went wrong or could be better",
+    "privacy": "Do not include names, numbers or anything from your document. The app's team stores what you write.",
+    "thanks": "Thank you. Your report was saved."
+  }
 }

@@ -44,6 +44,7 @@ function fromErrorBody(error: ErrorResponse["error"], status?: number): ApiError
 }
 
 async function readJson<T>(response: Response): Promise<T> {
+  if (response.status === 204) return undefined as T;
   const body: unknown = await response.json().catch(() => null);
   if (!response.ok) {
     if (isErrorResponse(body)) throw fromErrorBody(body.error, response.status);

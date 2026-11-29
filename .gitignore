@@ -30,3 +30,9 @@ Thumbs.db
 
 # local preview config with machine-specific paths
 .claude/launch.json
+
+# saved model replies from eval runs
+eval/.cache/
+
+# problem reports
+backend/data/
