@@ -27,3 +27,6 @@ Thumbs.db
 .idea/
 *.log
 .claude/settings.local.json
+
+# local preview config with machine-specific paths
+.claude/launch.json

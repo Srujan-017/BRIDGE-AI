@@ -1,0 +1,12 @@
+// Friendly names for the generated API types. Edit the Pydantic models, not this list's shapes.
+import type { components } from "./types.gen";
+
+type Schemas = components["schemas"];
+
+export type Lang = Schemas["Analysis"]["lang"];
+export type HealthResponse = Schemas["HealthResponse"];
+export type ErrorResponse = Schemas["ErrorResponse"];
+export type ErrorCode = Schemas["ErrorCode"];
+export type ExtractionResult = Schemas["ExtractionResult"];
+export type AnalyzeResponse = Schemas["AnalyzeResponse"];
+export type Answer = Schemas["Answer"];

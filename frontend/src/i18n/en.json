@@ -1,0 +1,34 @@
+{
+  "app": {
+    "tagline": "Understand anything. Take the next step.",
+    "intro": "BridgeAI explains complex documents in plain language and shows you what to do next.",
+    "skipToContent": "Skip to content"
+  },
+  "language": { "label": "Language" },
+  "home": {
+    "comingSoon": "Uploading, scanning and pasting documents arrive in the next build phase.",
+    "understand": {
+      "title": "Understand",
+      "body": "Get a clear, plain-language explanation in your language."
+    },
+    "verify": {
+      "title": "Verify",
+      "body": "Check key details against the exact words in your document."
+    },
+    "act": { "title": "Act", "body": "Follow a checklist of next steps." }
+  },
+  "status": {
+    "label": "Service status",
+    "checking": "Checking the service…",
+    "online": "Service is ready",
+    "offline": "Cannot reach the service",
+    "retry": "Try again",
+    "aiMissing": "AI model is not set up yet",
+    "ocrMissing": "Text scanning is not available on this server",
+    "ocrReady": "Text scanning ready: {{languages}}"
+  },
+  "notFound": { "title": "Page not found", "home": "Go to the home page" },
+  "footer": {
+    "disclaimer": "BridgeAI helps you understand documents. Always confirm important details on the original or with the issuing office."
+  }
+}

@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+/* Design tokens taken from the BridgeAI deck (MASTER_PLAN.md, section 7.2) */
+@theme {
+  --color-navy: #102a43;
+  --color-navy-deep: #0f2942;
+  --color-ink: #0b1f33;
+  --color-slate-text: #243b53;
+  --color-blue: #1677ff; /* large accents only: too light for small text */
+  --color-blue-text: #0958d9;
+  --color-teal: #11c4b3; /* use with navy text, never white */
+  --color-sky: #cce1ff;
+  --color-surface: #f4f7fb;
+  --color-warn: #92400e;
+  --color-warn-bg: #fef3c7;
+  --color-danger: #b42318;
+  --color-border: #d9e2ec;
+
+  /* shadcn/ui names, mapped to the deck palette */
+  --color-background: #ffffff;
+  --color-foreground: var(--color-slate-text);
+  --color-primary: var(--color-navy);
+  --color-primary-foreground: #ffffff;
+  --color-ring: var(--color-blue-text);
+
+  --font-sans: "IBM Plex Sans", "IBM Plex Sans Devanagari", "Noto Sans Kannada", system-ui, sans-serif;
+  --font-heading: "Space Grotesk", "IBM Plex Sans Devanagari", "Noto Sans Kannada", system-ui, sans-serif;
+}
+
+@layer base {
+  /* 18px at the default browser setting, and still follows the user's own text size */
+  html {
+    font-size: 112.5%;
+  }
+
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+
+  /* Kannada and Devanagari vowel signs need more room */
+  :lang(kn),
+  :lang(hi) {
+    line-height: 1.8;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--color-navy);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  h1:lang(kn),
+  h2:lang(kn),
+  h3:lang(kn),
+  h1:lang(hi),
+  h2:lang(hi),
+  h3:lang(hi) {
+    line-height: 1.5;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
