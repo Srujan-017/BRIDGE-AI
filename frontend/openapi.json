@@ -23,8 +23,230 @@
               }
             }
           },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "422": {
             "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/extract/text": {
+      "post": {
+        "tags": [
+          "extract"
+        ],
+        "summary": "Extract Pasted Text",
+        "operationId": "extract_pasted_text_api_extract_text_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PastedText"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExtractionResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/extract": {
+      "post": {
+        "tags": [
+          "extract"
+        ],
+        "summary": "Extract Files",
+        "operationId": "extract_files_api_extract_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_extract_files_api_extract_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExtractionResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
             "content": {
               "application/json": {
                 "schema": {
@@ -211,6 +433,23 @@
         "title": "Answer",
         "type": "object"
       },
+      "Body_extract_files_api_extract_post": {
+        "properties": {
+          "files": {
+            "items": {
+              "type": "string",
+              "contentMediaType": "application/octet-stream"
+            },
+            "type": "array",
+            "title": "Files"
+          }
+        },
+        "type": "object",
+        "required": [
+          "files"
+        ],
+        "title": "Body_extract_files_api_extract_post"
+      },
       "ChecklistItem": {
         "properties": {
           "id": {
@@ -336,13 +575,26 @@
               }
             ],
             "title": "Hint"
+          },
+          "fileIndex": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fileindex",
+            "description": "Which file failed, from 0"
           }
         },
         "type": "object",
         "required": [
           "code",
           "message",
-          "hint"
+          "hint",
+          "fileIndex"
         ],
         "title": "ErrorBody"
       },
@@ -382,52 +634,51 @@
       "ExtractedPage": {
         "properties": {
           "number": {
-            "minimum": 1,
-            "title": "Number",
-            "type": "integer"
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Number"
           },
           "method": {
+            "type": "string",
             "enum": [
               "text_layer",
               "ocr",
               "ai_ocr"
             ],
-            "title": "Method",
-            "type": "string"
+            "title": "Method"
           },
           "text": {
-            "title": "Text",
-            "type": "string"
+            "type": "string",
+            "title": "Text"
           },
           "confidence": {
             "anyOf": [
               {
-                "maximum": 100,
-                "minimum": 0,
-                "type": "number"
+                "type": "number",
+                "maximum": 100.0,
+                "minimum": 0.0
               },
               {
                 "type": "null"
               }
             ],
-            "default": null,
             "title": "Confidence"
           },
           "uncertainWords": {
-            "default": [],
             "items": {
               "$ref": "#/components/schemas/UncertainWord"
             },
+            "type": "array",
             "title": "Uncertainwords",
-            "type": "array"
+            "default": []
           },
           "warnings": {
-            "default": [],
             "items": {
               "$ref": "#/components/schemas/ExtractionWarning"
             },
+            "type": "array",
             "title": "Warnings",
-            "type": "array"
+            "default": []
           },
           "preview": {
             "anyOf": [
@@ -438,11 +689,11 @@
                 "type": "null"
               }
             ],
-            "default": null,
-            "description": "Small JPEG data URL, never stored",
-            "title": "Preview"
+            "title": "Preview",
+            "description": "Small JPEG data URL, never stored"
           }
         },
+        "type": "object",
         "required": [
           "number",
           "method",
@@ -452,12 +703,12 @@
           "warnings",
           "preview"
         ],
-        "title": "ExtractedPage",
-        "type": "object"
+        "title": "ExtractedPage"
       },
       "ExtractionResult": {
         "properties": {
           "sourceType": {
+            "type": "string",
             "enum": [
               "pdf_text",
               "pdf_scan",
@@ -466,22 +717,21 @@
               "text",
               "mixed"
             ],
-            "title": "Sourcetype",
-            "type": "string"
+            "title": "Sourcetype"
           },
           "detectedLanguage": {
             "anyOf": [
               {
+                "type": "string",
                 "enum": [
                   "en",
                   "kn",
                   "hi"
-                ],
-                "type": "string"
+                ]
               },
               {
-                "const": "other",
-                "type": "string"
+                "type": "string",
+                "const": "other"
               }
             ],
             "title": "Detectedlanguage"
@@ -490,50 +740,50 @@
             "items": {
               "$ref": "#/components/schemas/ExtractedPage"
             },
-            "title": "Pages",
-            "type": "array"
+            "type": "array",
+            "title": "Pages"
           },
           "warnings": {
-            "default": [],
             "items": {
               "$ref": "#/components/schemas/ExtractionWarning"
             },
+            "type": "array",
             "title": "Warnings",
-            "type": "array"
+            "default": []
           }
         },
+        "type": "object",
         "required": [
           "sourceType",
           "detectedLanguage",
           "pages",
           "warnings"
         ],
-        "title": "ExtractionResult",
-        "type": "object"
+        "title": "ExtractionResult"
       },
       "ExtractionWarning": {
         "properties": {
           "code": {
+            "type": "string",
+            "title": "Code",
             "examples": [
+              "TEXT_NOT_READ",
               "BLURRY",
               "LOW_RES",
-              "TOO_DARK",
-              "LOW_CONFIDENCE"
-            ],
-            "title": "Code",
-            "type": "string"
+              "TOO_DARK"
+            ]
           },
           "message": {
-            "title": "Message",
-            "type": "string"
+            "type": "string",
+            "title": "Message"
           }
         },
+        "type": "object",
         "required": [
           "code",
           "message"
         ],
-        "title": "ExtractionWarning",
-        "type": "object"
+        "title": "ExtractionWarning"
       },
       "GlossaryEntry": {
         "properties": {
@@ -574,6 +824,9 @@
           "modelConfigured": {
             "type": "boolean",
             "title": "Modelconfigured"
+          },
+          "limits": {
+            "$ref": "#/components/schemas/Limits"
           }
         },
         "type": "object",
@@ -581,7 +834,8 @@
           "status",
           "version",
           "ocrLanguages",
-          "modelConfigured"
+          "modelConfigured",
+          "limits"
         ],
         "title": "HealthResponse"
       },
@@ -678,6 +932,40 @@
         "title": "KeyDetail",
         "type": "object"
       },
+      "Limits": {
+        "properties": {
+          "maxUploadMb": {
+            "type": "integer",
+            "title": "Maxuploadmb"
+          },
+          "maxRequestMb": {
+            "type": "integer",
+            "title": "Maxrequestmb"
+          },
+          "maxFiles": {
+            "type": "integer",
+            "title": "Maxfiles"
+          },
+          "maxPages": {
+            "type": "integer",
+            "title": "Maxpages"
+          },
+          "maxChars": {
+            "type": "integer",
+            "title": "Maxchars"
+          }
+        },
+        "type": "object",
+        "required": [
+          "maxUploadMb",
+          "maxRequestMb",
+          "maxFiles",
+          "maxPages",
+          "maxChars"
+        ],
+        "title": "Limits",
+        "description": "Upload limits, so the app can check files before sending them."
+      },
       "OtherMentions": {
         "description": "Dates and amounts the verifier found that the AI did not mention.",
         "properties": {
@@ -704,6 +992,20 @@
         ],
         "title": "OtherMentions",
         "type": "object"
+      },
+      "PastedText": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "PastedText",
+        "description": "Body of POST /api/extract/text."
       },
       "Section": {
         "properties": {
@@ -846,30 +1148,30 @@
       "UncertainWord": {
         "properties": {
           "start": {
-            "description": "Character offset in the page text",
-            "minimum": 0,
+            "type": "integer",
+            "minimum": 0.0,
             "title": "Start",
-            "type": "integer"
+            "description": "Character offset in the page text"
           },
           "end": {
-            "minimum": 0,
-            "title": "End",
-            "type": "integer"
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "End"
           },
           "confidence": {
-            "maximum": 100,
-            "minimum": 0,
-            "title": "Confidence",
-            "type": "number"
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Confidence"
           }
         },
+        "type": "object",
         "required": [
           "start",
           "end",
           "confidence"
         ],
-        "title": "UncertainWord",
-        "type": "object"
+        "title": "UncertainWord"
       },
       "Uncertainty": {
         "properties": {

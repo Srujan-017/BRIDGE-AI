@@ -5,6 +5,7 @@ from enum import StrEnum
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from pydantic import Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.schemas.base import ApiModel
@@ -32,6 +33,7 @@ class ErrorBody(ApiModel):
     code: ErrorCode
     message: str
     hint: str | None = None
+    file_index: int | None = Field(default=None, description="Which file failed, from 0")
 
 
 class ErrorResponse(ApiModel):
@@ -49,6 +51,7 @@ class AppError(Exception):
         self.message = message
         self.status_code = status_code
         self.hint = hint
+        self.file_index: int | None = None
 
 
 def error_response(
@@ -57,13 +60,17 @@ def error_response(
     message: str,
     hint: str | None = None,
     headers: dict[str, str] | None = None,
+    file_index: int | None = None,
 ) -> JSONResponse:
-    body = ErrorResponse(error=ErrorBody(code=code, message=message, hint=hint))
+    error = ErrorBody(code=code, message=message, hint=hint, file_index=file_index)
+    body = ErrorResponse(error=error)
     return JSONResponse(body.model_dump(mode="json"), status_code=status_code, headers=headers)
 
 
 async def _handle_app_error(_: Request, exc: AppError) -> JSONResponse:
-    return error_response(exc.status_code, exc.code, exc.message, exc.hint)
+    return error_response(
+        exc.status_code, exc.code, exc.message, exc.hint, file_index=exc.file_index
+    )
 
 
 async def _handle_validation_error(_: Request, exc: RequestValidationError) -> JSONResponse:
@@ -78,13 +85,18 @@ async def _handle_validation_error(_: Request, exc: RequestValidationError) -> J
 
 
 async def _handle_http_error(_: Request, exc: StarletteHTTPException) -> JSONResponse:
-    if exc.status_code == 404:
+    message, hint = str(exc.detail), None
+    if exc.status_code == 413:
+        # Raised by BodySizeLimitMiddleware for uploads that did not declare their size
+        code = ErrorCode.FILE_TOO_LARGE
+        message, hint = "What you sent is too large.", "Send fewer or smaller files."
+    elif exc.status_code == 404:
         code = ErrorCode.NOT_FOUND
     elif exc.status_code >= 500:
         code = ErrorCode.INTERNAL_ERROR
     else:
         code = ErrorCode.INVALID_REQUEST
-    return error_response(exc.status_code, code, str(exc.detail), headers=exc.headers)
+    return error_response(exc.status_code, code, message, hint, headers=exc.headers)
 
 
 def register_error_handlers(app: FastAPI) -> None:

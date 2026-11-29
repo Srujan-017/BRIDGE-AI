@@ -20,6 +20,13 @@ def test_health_reports_status_and_languages(client):
         "version": "0.1.0",
         "ocrLanguages": ["eng", "hin", "kan"],
         "modelConfigured": False,
+        "limits": {
+            "maxUploadMb": 10,
+            "maxRequestMb": 40,
+            "maxFiles": 10,
+            "maxPages": 15,
+            "maxChars": 60000,
+        },
     }
     assert response.headers["x-request-id"]
 

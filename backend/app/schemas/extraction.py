@@ -8,8 +8,14 @@ from app.schemas.base import ApiModel
 from app.schemas.common import Lang
 
 
+class PastedText(ApiModel):
+    """Body of POST /api/extract/text."""
+
+    text: str
+
+
 class ExtractionWarning(ApiModel):
-    code: str = Field(examples=["BLURRY", "LOW_RES", "TOO_DARK", "LOW_CONFIDENCE"])
+    code: str = Field(examples=["TEXT_NOT_READ", "BLURRY", "LOW_RES", "TOO_DARK"])
     message: str
 
 

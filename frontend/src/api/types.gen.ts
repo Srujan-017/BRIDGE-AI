@@ -21,6 +21,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/extract/text": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Extract Pasted Text */
+        post: operations["extract_pasted_text_api_extract_text_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/extract": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Extract Files */
+        post: operations["extract_files_api_extract_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -109,6 +143,11 @@ export interface components {
              */
             verified: boolean;
         };
+        /** Body_extract_files_api_extract_post */
+        Body_extract_files_api_extract_post: {
+            /** Files */
+            files: string[];
+        };
         /** ChecklistItem */
         ChecklistItem: {
             /** Id */
@@ -163,6 +202,11 @@ export interface components {
             message: string;
             /** Hint */
             hint: string | null;
+            /**
+             * Fileindex
+             * @description Which file failed, from 0
+             */
+            fileIndex: number | null;
         };
         /**
          * ErrorCode
@@ -184,10 +228,7 @@ export interface components {
             method: "text_layer" | "ocr" | "ai_ocr";
             /** Text */
             text: string;
-            /**
-             * Confidence
-             * @default null
-             */
+            /** Confidence */
             confidence: number | null;
             /**
              * Uncertainwords
@@ -202,7 +243,6 @@ export interface components {
             /**
              * Preview
              * @description Small JPEG data URL, never stored
-             * @default null
              */
             preview: string | null;
         };
@@ -227,10 +267,10 @@ export interface components {
         ExtractionWarning: {
             /**
              * Code
+             * @example TEXT_NOT_READ
              * @example BLURRY
              * @example LOW_RES
              * @example TOO_DARK
-             * @example LOW_CONFIDENCE
              */
             code: string;
             /** Message */
@@ -256,6 +296,7 @@ export interface components {
             ocrLanguages: string[];
             /** Modelconfigured */
             modelConfigured: boolean;
+            limits: components["schemas"]["Limits"];
         };
         /** KeyDetail */
         KeyDetail: {
@@ -300,6 +341,22 @@ export interface components {
             note: string | null;
         };
         /**
+         * Limits
+         * @description Upload limits, so the app can check files before sending them.
+         */
+        Limits: {
+            /** Maxuploadmb */
+            maxUploadMb: number;
+            /** Maxrequestmb */
+            maxRequestMb: number;
+            /** Maxfiles */
+            maxFiles: number;
+            /** Maxpages */
+            maxPages: number;
+            /** Maxchars */
+            maxChars: number;
+        };
+        /**
          * OtherMentions
          * @description Dates and amounts the verifier found that the AI did not mention.
          */
@@ -314,6 +371,14 @@ export interface components {
              * @default []
              */
             amounts: string[];
+        };
+        /**
+         * PastedText
+         * @description Body of POST /api/extract/text.
+         */
+        PastedText: {
+            /** Text */
+            text: string;
         };
         /** Section */
         Section: {
@@ -432,8 +497,200 @@ export interface operations {
                     "application/json": components["schemas"]["HealthResponse"];
                 };
             };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unsupported Media Type */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
             /** @description Unprocessable Entity */
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    extract_pasted_text_api_extract_text_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PastedText"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExtractionResult"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unsupported Media Type */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    extract_files_api_extract_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_extract_files_api_extract_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExtractionResult"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unsupported Media Type */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };

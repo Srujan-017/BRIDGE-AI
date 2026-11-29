@@ -27,7 +27,12 @@ def test_app_error_is_returned_with_its_code_and_hint(app):
 
     assert response.status_code == 413
     assert response.json() == {
-        "error": {"code": "FILE_TOO_LARGE", "message": "Too big.", "hint": "Shrink it."}
+        "error": {
+            "code": "FILE_TOO_LARGE",
+            "message": "Too big.",
+            "hint": "Shrink it.",
+            "fileIndex": None,
+        }
     }
 
 

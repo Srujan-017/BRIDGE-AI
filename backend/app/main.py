@@ -2,11 +2,12 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import __version__
-from app.api import health
+from app.api import extract, health
 from app.config import Settings, get_settings
 from app.errors import ErrorResponse, register_error_handlers
 from app.logging_setup import configure_logging
 from app.middleware import RequestLogMiddleware
+from app.protection import BodySizeLimitMiddleware, RateLimitMiddleware
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -16,11 +17,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(
         title="BridgeAI API",
         version=__version__,
-        responses={422: {"model": ErrorResponse}, 500: {"model": ErrorResponse}},
+        responses={code: {"model": ErrorResponse} for code in (400, 413, 415, 422, 429, 500)},
     )
     app.state.settings = settings
 
     # The middleware added last runs first: CORS must wrap everything, including errors
+    app.add_middleware(BodySizeLimitMiddleware, max_bytes=settings.max_request_mb * 1024 * 1024)
+    app.add_middleware(RateLimitMiddleware, limit=settings.rate_limit)
     app.add_middleware(RequestLogMiddleware)
     app.add_middleware(
         CORSMiddleware,
@@ -31,6 +34,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     register_error_handlers(app)
     app.include_router(health.router)
+    app.include_router(extract.router)
     return app
 
 

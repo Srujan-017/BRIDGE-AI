@@ -15,9 +15,10 @@ from app.schemas.extraction import (
     ExtractedPage,
     ExtractionResult,
     ExtractionWarning,
+    PastedText,
     UncertainWord,
 )
-from app.schemas.health import HealthResponse
+from app.schemas.health import HealthResponse, Limits
 from app.schemas.qa import Answer
 
 # Contracts the frontend needs types for, even before an endpoint returns them.
@@ -37,7 +38,9 @@ __all__ = [
     "HealthResponse",
     "KeyDetail",
     "Lang",
+    "Limits",
     "OtherMentions",
+    "PastedText",
     "Section",
     "Segment",
     "SourceRef",

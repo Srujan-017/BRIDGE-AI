@@ -4,7 +4,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import SecretStr
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
@@ -23,9 +23,10 @@ class Settings(BaseSettings):
 
     allowed_origins: str = "http://localhost:5173"
     log_level: str = "INFO"
-    rate_limit: str = "30/minute"
+    rate_limit: str = Field(default="30/minute", pattern=r"^[1-9]\d*/(second|minute|hour)$")
 
     max_upload_mb: int = 10
+    max_request_mb: int = 40
     max_files: int = 10
     max_pages: int = 15
     max_chars: int = 60_000
