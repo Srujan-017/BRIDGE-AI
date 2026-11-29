@@ -1,3 +1,4 @@
+import { MessageCircleQuestion } from "lucide-react";
 import { type KeyboardEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, Navigate } from "react-router";
@@ -8,11 +9,14 @@ import { ErrorBanner } from "@/components/ErrorBanner";
 import { PageHeader } from "@/components/PageHeader";
 import { SendingNotice } from "@/components/SendingNotice";
 import { Button } from "@/components/ui/button";
+import { ChatSheet } from "@/features/ask/ChatSheet";
 import { ActTab } from "@/features/results/ActTab";
 import { SourceDrawer } from "@/features/results/Sources";
 import { UnderstandTab } from "@/features/results/UnderstandTab";
 import { useTranslated } from "@/features/results/useTranslated";
 import { VerifyTab } from "@/features/results/VerifyTab";
+import { PrintView } from "@/features/saved/PrintView";
+import { SavePanel } from "@/features/saved/SavePanel";
 import { cn } from "@/lib/utils";
 import { usePreferences } from "@/store/preferences";
 import { useSession } from "@/store/session";
@@ -31,6 +35,7 @@ function Results({ explanation }: { explanation: AnalyzeResponse }) {
   const { result, explanationId } = useSession();
   const [tab, setTab] = useState<(typeof TABS)[number]>("understand");
   const [highlighted, setHighlighted] = useState<string[] | null>(null);
+  const [asking, setAsking] = useState(false);
   const { segments } = explanation;
   const translation = useTranslated(explanation.analysis, explanationId, uiLang);
   const { analysis } = translation;
@@ -45,7 +50,9 @@ function Results({ explanation }: { explanation: AnalyzeResponse }) {
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <>
+    <PrintView analysis={analysis} />
+    <div className="flex flex-col gap-4 print:hidden">
       <PageHeader title={t("results.title")}>
         <span lang={analysis.lang}>{analysis.documentType}</span>
       </PageHeader>
@@ -92,9 +99,26 @@ function Results({ explanation }: { explanation: AnalyzeResponse }) {
         )}
       </div>
 
+      <SavePanel analysis={analysis} />
+
       <Button asChild variant="outline">
         <Link to="/review">{t("results.back")}</Link>
       </Button>
+
+      {/* Stays within reach while scrolling */}
+      <Button className="sticky bottom-3 shadow-lg" onClick={() => setAsking(true)}>
+        <MessageCircleQuestion aria-hidden="true" />
+        {t("ask.title")}
+      </Button>
+
+      {asking && (
+        <ChatSheet
+          segments={segments}
+          lang={uiLang}
+          onShow={setHighlighted}
+          onClose={() => setAsking(false)}
+        />
+      )}
 
       {highlighted && (
         <SourceDrawer
@@ -105,5 +129,6 @@ function Results({ explanation }: { explanation: AnalyzeResponse }) {
         />
       )}
     </div>
+    </>
   );
 }

@@ -1,4 +1,4 @@
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { act } from "react";
 import { describe, expect, it, vi } from "vitest";
 
@@ -107,7 +107,8 @@ describe("act", () => {
     await user.click(screen.getByRole("button", { name: "Compare with the original" }));
 
     for (const text of ["The fee is Rs. 500.", "You must pay.", "Pay at the office."]) {
-      expect(screen.getByText(text)).toBeInTheDocument();
+      // within the panel: the hidden print copy repeats the words
+      expect(within(screen.getByRole("tabpanel")).getByText(text)).toBeInTheDocument();
     }
   });
 

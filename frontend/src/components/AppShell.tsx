@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Link, Outlet, useLocation, useMatches } from "react-router";
 
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { OfflineNotice } from "./OfflineNotice";
 import { type Step, StepIndicator } from "./StepIndicator";
 
 export function AppShell() {
@@ -31,7 +32,7 @@ export function AppShell() {
         {t("app.skipToContent")}
       </a>
 
-      <header className="border-b border-border">
+      <header className="border-b border-border print:hidden">
         <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-3 p-4">
           <Link
             to="/"
@@ -42,6 +43,7 @@ export function AppShell() {
           <LanguageSwitcher />
         </div>
       </header>
+      <OfflineNotice />
 
       <main
         id="main"
@@ -49,11 +51,15 @@ export function AppShell() {
         tabIndex={-1}
         className="mx-auto w-full max-w-3xl flex-1 p-4 focus-visible:outline-none"
       >
-        {step && <StepIndicator current={step} />}
+        {step && (
+          <div className="print:hidden">
+            <StepIndicator current={step} />
+          </div>
+        )}
         <Outlet />
       </main>
 
-      <footer className="bg-navy-deep text-white">
+      <footer className="bg-navy-deep text-white print:hidden">
         <p className="mx-auto max-w-3xl p-4 text-sm">{t("footer.disclaimer")}</p>
       </footer>
     </div>

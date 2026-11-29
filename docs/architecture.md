@@ -72,3 +72,15 @@ shows each accuracy figure on the run page.
 
 "Verified" means the words and numbers match the document. It does not mean the explanation of
 them is right, which is why the app still tells people to check the original.
+
+## Questions, voice and saving
+
+- `POST /api/ask` streams the reply, then sends the checked `Answer`. Citations, dates and
+  numbers must match the cited sentences, or the app shows a warning. Words appear before they
+  are checked.
+- Read-aloud uses the browser's voices, one sentence per utterance. Which languages work
+  depends on the device. Voice questions use the browser's recognition, which may send audio
+  to the browser maker; the app says so.
+- Saved explanations live in IndexedDB on the device, only after consent. Page pictures are
+  left out unless ticked.
+- The service worker stores the app's own files only, never `/api` replies.

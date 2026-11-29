@@ -5,6 +5,7 @@ import type { AnalyzeResponse, ChecklistItem } from "@/api/types";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { download, toCalendar } from "@/features/checklist/ics";
+import { ReadAloud } from "@/features/voice/ReadAloud";
 import { cn } from "@/lib/utils";
 import { useSession } from "@/store/session";
 
@@ -53,6 +54,12 @@ export function ActTab({
               className="h-3 w-full accent-navy"
             />
           </div>
+
+          <ReadAloud
+            id="checklist"
+            lang={lang}
+            texts={checklist.map((step) => `${step.order}. ${step.action}.`)}
+          />
 
           <ol className="flex flex-col gap-2">
             {checklist.map((step) => {

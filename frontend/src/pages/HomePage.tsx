@@ -1,4 +1,5 @@
 import {
+  Bookmark,
   Camera,
   ClipboardPaste,
   FileText,
@@ -14,6 +15,7 @@ import { toProblem } from "@/api/client";
 import { ApiStatus } from "@/components/ApiStatus";
 import { ErrorBanner } from "@/components/ErrorBanner";
 import { SendingNotice } from "@/components/SendingNotice";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { SAMPLES } from "@/features/capture/samples";
 import { useExtract } from "@/features/capture/useExtract";
@@ -67,6 +69,13 @@ export function HomePage() {
           {t("app.privacy")}
         </p>
       </section>
+
+      <Button asChild variant="outline">
+        <Link to="/saved">
+          <Bookmark aria-hidden="true" />
+          {t("saved.title")}
+        </Link>
+      </Button>
 
       <section aria-labelledby="samples" className="flex flex-col gap-3">
         <h2 id="samples" className="text-xl">

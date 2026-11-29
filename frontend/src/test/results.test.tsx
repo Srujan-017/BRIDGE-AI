@@ -124,7 +124,8 @@ describe("explaining", () => {
         userContext: null,
       },
     });
-    expect(screen.getByText("Pay <b>500</b> rupees.")).toBeInTheDocument();
+    const panel = screen.getByRole("tabpanel");
+    expect(within(panel).getByText("Pay <b>500</b> rupees.")).toBeInTheDocument();
     expect(container.querySelector("b, img")).toBeNull();
     expect(screen.getByText("Money you pay.")).toBeInTheDocument();
   });

@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import type { AnalyzeResponse, SourceRef } from "@/api/types";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { ReadAloud } from "@/features/voice/ReadAloud";
 
 import { CompareView } from "./CompareView";
 
@@ -21,6 +22,15 @@ export function UnderstandTab({ analysis, segments }: AnalyzeResponse) {
         <h2 className="text-xl">{t("results.summary")}</h2>
         <p lang={lang}>{analysis.summary.text}</p>
       </Card>
+
+      <ReadAloud
+        id="explanation"
+        lang={lang}
+        texts={[
+          analysis.summary.text,
+          ...analysis.sections.flatMap((s) => [s.heading + ".", s.simple]),
+        ]}
+      />
 
       {analysis.sections.length > 0 && (
         <Button variant="outline" aria-pressed={compare} onClick={() => setCompare(!compare)}>

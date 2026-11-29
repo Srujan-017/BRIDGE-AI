@@ -16,7 +16,7 @@
 | 2 | Text extraction, OCR & review | 3 days | ✅ Done (real phone photos still to try) |
 | 3 | Simplification & key information | 3 days | ✅ Done (tried on the real model) |
 | 4 | Translation, checklist & personalisation | 3 days | ✅ Done (native-speaker check pending) |
-| 5 | Ask, listen & save | 4 days | ⬜ Not started |
+| 5 | Ask, listen & save | 4 days | ✅ Done (voices still to hear on a real phone) |
 | 6 | Accuracy & usability testing | 3 days + user sessions | ⬜ Not started |
 | 7 | Privacy & accessibility hardening | 2 days | ⬜ Not started |
 | 8 | Deployment, demo & docs | 2 days | ⬜ Not started |
@@ -594,19 +594,20 @@ P2 and P3 can run in parallel: they only meet at the reviewed text and segment c
 
 ### Phase 5: Ask, listen & save (≈ 4 days), roadmap: *Q&A and voice*
 **Goal:** grounded Q&A with citations, read-aloud in three languages, and save/share with consent.
-- [ ] `POST /api/ask` over SSE: answer text with inline `[p1-s4]` markers, then a final event with verified sources and `foundInDocument`. When the answer isn't in the document: "The document doesn't say. You could ask the issuing office."
-- [ ] Chat UI (bottom sheet on mobile): suggested questions per document type ("What is the last date?", "Which documents do I need?", "How much is the fee?"), citation chips that highlight the passage, copy answer, questions in any language
-- [ ] Long documents: if segments exceed the context budget, use Gemini embeddings + cosine top-k + neighbouring segments; otherwise send the full document
-- [ ] (E2) Voice questions via `SpeechRecognition` (`en-IN` / `kn-IN` / `hi-IN`) where supported; button hidden elsewhere
-- [ ] Read aloud via `speechSynthesis`: voice chosen per language, sentence-by-sentence queue (works around Chrome cutting off long utterances), current sentence highlighted, play/pause/stop, speed 0.75–1.25×; for summary, sections, checklist and answers
-- [ ] Voice availability check with guidance ("No Kannada voice on this device. Try Microsoft Edge or Chrome on Android."); (E8) optional `/api/tts` fallback behind a flag
-- [ ] Save: consent dialog (what's saved, where — this device only — and how to delete) → Dexie stores segments, analysis and checklist state; the scan is kept only if "also keep the scan" is ticked; Saved screen with delete / delete all
-- [ ] Export & share: print stylesheet → **Download PDF** through the browser's print dialog (renders Kannada/Devanagari correctly, unlike most JS PDF libraries); copy as text; Web Share API with summary + checklist (E5)
-- [ ] (E6) PWA: manifest, icons, offline shell; saved explanations open offline; clear offline states
-- [ ] Tests: answerable and unanswerable questions, citation parsing, TTS queue (mocked `speechSynthesis`), save/delete, Playwright happy path
+- [x] `POST /api/ask` over SSE: answer text with inline `[p1-s4]` markers, then a final event with verified sources and `foundInDocument`. When the answer isn't in the document: "The document doesn't say. You could ask the issuing office."
+- [x] Chat UI (bottom sheet on mobile): suggested questions per document type ("What is the last date?", "Which documents do I need?", "How much is the fee?"), citation chips that highlight the passage, copy answer, questions in any language
+- [ ] **(Not needed now)** Long documents: if segments exceed the context budget, use Gemini embeddings + cosine top-k + neighbouring segments; otherwise send the full document. Documents are capped at 60,000 characters, which fits in one request
+- [x] (E2) Voice questions via `SpeechRecognition` (`en-IN` / `kn-IN` / `hi-IN`) where supported; button hidden elsewhere
+- [x] Read aloud via `speechSynthesis`: voice chosen per language, sentence-by-sentence queue (works around Chrome cutting off long utterances), current sentence highlighted, play/pause/stop, speed 0.75–1.25×; for summary, sections, checklist and answers
+- [x] Voice availability check with guidance (E8 server voice fallback not built: it needs a second provider)
+- [x] Save: consent dialog (what's saved, where — this device only — and how to delete) → Dexie stores segments, analysis and checklist state; the scan is kept only if "also keep the scan" is ticked; Saved screen with delete / delete all
+- [x] Export & share: print stylesheet → **Download PDF** through the browser's print dialog (renders Kannada/Devanagari correctly, unlike most JS PDF libraries); copy as text; Web Share API with summary + checklist (E5)
+- [x] (E6) PWA: manifest, icons, offline shell; saved explanations open offline; clear offline states
+- [x] Tests: answerable and unanswerable questions, citation parsing, TTS queue (mocked `speechSynthesis`), save/delete, Playwright happy path. The Playwright journey moves to Phase 7 with the accessibility checks
 
 **Deliverable:** the full workflow on a phone: scan → review → explain → checklist → ask → listen → save.
 **Done when:** unanswerable questions get "not in the document" ≥ 90 % of the time on the eval set; read-aloud works in EN/HI on Chrome and KN on Edge/Android, or shows the fallback message; saved items survive reload and offline mode.
+- [ ] **(Owner)** Listen on a real phone in all three languages; the development browser only had an English voice
 
 ### Phase 6: Accuracy & usability testing (≈ 3 days + sessions), roadmap: *Accuracy and usability testing*
 **Goal:** measure quality, fix weak spots, and get real numbers for the pitch.
@@ -785,3 +786,8 @@ Defer: E1–E11, retrieval for long documents, PWA, the full eval set, and full 
 | 2026-11-29 | Minimal thinking level by default | About 6 s against 13-16 s in one Kannada comparison; recheck quality in Phase 6 | Done |
 | 2026-11-29 | Optional fallback models (`GEMINI_FALLBACK_MODELS`) | The newest Flash models returned 503 and timeouts on 2026-11-29 | Done |
 | 2026-11-29 | Development model: `gemini-3.5-flash`, fallback `gemini-3.5-flash-lite` | Answered reliably when newer ones did not | Revisit |
+| 2026-11-29 | No retrieval for long documents | The whole document fits in one request at our size limit | Done |
+| 2026-11-29 | The model says `NOT_IN_DOCUMENT`; the app shows its own translated sentence | Same wording every time, in the person's language | Done |
+| 2026-11-29 | Read-aloud shows the sentence being read in its player | Simpler and reliable across tabs | Done |
+| 2026-11-29 | Pause stops, and Continue repeats the current sentence | Browser pause is unreliable on phones | Done |
+| 2026-11-29 | Accept moderate `npm audit` warnings in `workbox-build` | Build-time only; the fix would break the offline plugin | Revisit |

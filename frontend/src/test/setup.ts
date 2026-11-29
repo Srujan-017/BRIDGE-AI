@@ -1,3 +1,4 @@
+import "fake-indexeddb/auto";
 import "@testing-library/jest-dom/vitest";
 
 import { cleanup } from "@testing-library/react";
@@ -17,7 +18,8 @@ beforeEach(() => {
     this.open = false;
     this.dispatchEvent(new Event("close"));
   };
-  Element.prototype.scrollIntoView = () => {};
+  // Like current Chrome, which returns a promise: catches effects that leak the value
+  Element.prototype.scrollIntoView = (() => Promise.resolve()) as () => void;
 });
 
 afterEach(() => {

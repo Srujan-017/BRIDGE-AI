@@ -304,5 +304,59 @@
     "someNo": "Answered no: {{no}}. Ask the office before you apply.",
     "someUnsure": "Not sure: {{unsure}}. Ask the office about these.",
     "decides": "Only the issuing office can decide whether you qualify."
-  }
+  },
+  "voice": {
+    "listen": "Listen",
+    "pause": "Pause",
+    "resume": "Continue",
+    "stop": "Stop",
+    "speed": "Speed",
+    "none_en": "This device has no English voice. Try Chrome or Edge.",
+    "none_kn": "This device has no Kannada voice. Try Microsoft Edge, or Chrome on Android.",
+    "none_hi": "This device has no Hindi voice. Try Microsoft Edge, or Chrome on Android."
+  },
+  "ask": {
+    "title": "Ask your document",
+    "intro": "Answers come only from your document. Your question and the text are sent to Google's Gemini.",
+    "label": "Type your question",
+    "send": "Send",
+    "speak": "Speak your question",
+    "speakNote": "Your browser may send your voice to its maker to turn it into words.",
+    "thinking": "Looking in the document…",
+    "notFound": "The document doesn't say. You could ask the office that issued it.",
+    "unchecked": "This answer could not be fully matched to your document. Check the original.",
+    "copy": "Copy",
+    "suggest": {
+      "lastDate": "What is the last date?",
+      "documents": "Which documents do I need?",
+      "fee": "Is there any fee?",
+      "who": "Who can apply?"
+    }
+  },
+  "save": {
+    "button": "Save",
+    "done": "Saved",
+    "print": "Print or PDF",
+    "copy": "Copy text",
+    "share": "Share",
+    "copied": "Copied.",
+    "saved": "Saved on this device.",
+    "failed": "This browser would not allow saving.",
+    "view": "See saved explanations",
+    "consentTitle": "Save on this device?",
+    "what": "Saved: the document's text, the explanation and your ticks.",
+    "where": "It stays in this browser on this device. Anyone who uses this device can open it.",
+    "howDelete": "You can delete it at any time under Saved explanations.",
+    "pictures": "Also keep the page pictures",
+    "agree": "Yes, save"
+  },
+  "saved": {
+    "title": "Saved explanations",
+    "note": "Kept only on this device.",
+    "empty": "Nothing is saved yet.",
+    "deleteAll": "Delete all",
+    "confirm": "Delete every saved explanation? This cannot be undone.",
+    "confirmYes": "Yes, delete all"
+  },
+  "offline": "You are offline. Saved explanations still open; new ones need a connection."
 }

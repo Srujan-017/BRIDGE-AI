@@ -1,4 +1,10 @@
-import type { ErrorCode, ErrorResponse, ProgressEvent, StreamEvent } from "./types";
+import type {
+  Answer,
+  ErrorCode,
+  ErrorResponse,
+  ProgressEvent,
+  StreamEvent,
+} from "./types";
 
 // Empty in development, where Vite forwards /api to the backend
 const BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
@@ -54,6 +60,37 @@ async function request<T>(path: string, init: RequestInit): Promise<T> {
 }
 
 const STREAM_TYPE = "application/x-ndjson";
+const isStream = (response: Response) =>
+  response.ok && !!response.headers.get("content-type")?.startsWith(STREAM_TYPE);
+
+/** Read one JSON event per line until `handle` returns the final value. */
+async function readStream<T>(
+  response: Response,
+  handle: (event: StreamEvent) => T | undefined,
+  signal?: AbortSignal,
+): Promise<T> {
+  const reader = response.body!.getReader();
+  const decoder = new TextDecoder();
+  let pending = "";
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      pending += decoder.decode(value, { stream: !done });
+      const lines = pending.split("\n");
+      pending = lines.pop()!;
+      for (const line of lines) {
+        const event = JSON.parse(line) as StreamEvent;
+        if (event.type === "error") throw fromErrorBody(event.error);
+        const result = handle(event);
+        if (result !== undefined) return result;
+      }
+      if (done) break;
+    }
+  } catch (error) {
+    if (error instanceof ApiError || signal?.aborted) throw error;
+  }
+  throw new ApiError("NETWORK", "The connection was lost while reading.");
+}
 
 /** Upload files, reporting each progress line while the server reads the pages. */
 export async function apiUpload<T>(
@@ -67,31 +104,35 @@ export async function apiUpload<T>(
     headers: { Accept: STREAM_TYPE },
   });
   // Errors found before reading starts arrive as ordinary JSON
-  if (!response.ok || !response.headers.get("content-type")?.startsWith(STREAM_TYPE)) {
-    return readJson<T>(response);
-  }
+  if (!isStream(response)) return readJson<T>(response);
+  return readStream<T>(response, (event) => {
+    if (event.type === "progress") onProgress?.(event);
+    if (event.type === "result") return event.result as T;
+    return undefined;
+  });
+}
 
-  const reader = response.body!.getReader();
-  const decoder = new TextDecoder();
-  let pending = "";
-  try {
-    for (;;) {
-      const { done, value } = await reader.read();
-      pending += decoder.decode(value, { stream: !done });
-      const lines = pending.split("\n");
-      pending = lines.pop()!;
-      for (const line of lines) {
-        const event = JSON.parse(line) as StreamEvent;
-        if (event.type === "progress") onProgress?.(event);
-        else if (event.type === "error") throw fromErrorBody(event.error);
-        else return event.result as T;
-      }
-      if (done) break;
-    }
-  } catch (error) {
-    if (error instanceof ApiError) throw error;
-  }
-  throw new ApiError("NETWORK", "The connection was lost while reading.");
+/** Ask about the document, receiving the answer's words as they are written. */
+export async function apiAsk(
+  body: object,
+  onToken: (text: string) => void,
+  signal?: AbortSignal,
+): Promise<Answer> {
+  const response = await send("/api/ask", {
+    method: "POST",
+    signal,
+    body: JSON.stringify(body),
+    headers: { "Content-Type": "application/json" },
+  });
+  if (!isStream(response)) return readJson<Answer>(response);
+  return readStream<Answer>(
+    response,
+    (event) => {
+      if (event.type === "token") onToken(event.text);
+      return event.type === "answer" ? event.answer : undefined;
+    },
+    signal,
+  );
 }
 
 export function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> {

@@ -14,7 +14,12 @@ export type Limits = Schemas["Limits"];
 export type ExtractedPage = Schemas["ExtractedPage"];
 export type UncertainWord = Schemas["UncertainWord"];
 export type ProgressEvent = Schemas["ProgressEvent"];
-export type StreamEvent = ProgressEvent | Schemas["ResultEvent"] | Schemas["ErrorEvent"];
+export type StreamEvent =
+  | ProgressEvent
+  | Schemas["ResultEvent"]
+  | Schemas["ErrorEvent"]
+  | Schemas["TokenEvent"]
+  | Schemas["AnswerEvent"];
 export type Analysis = Schemas["Analysis"];
 export type KeyDetail = Schemas["KeyDetail"];
 export type SourceRef = Schemas["SourceRef"];

@@ -6,6 +6,7 @@ import { NotFoundPage } from "@/pages/NotFoundPage";
 import { PastePage } from "@/pages/PastePage";
 import { ResultsPage } from "@/pages/ResultsPage";
 import { ReviewPage } from "@/pages/ReviewPage";
+import { SavedPage } from "@/pages/SavedPage";
 import { ScanPage } from "@/pages/ScanPage";
 import { UploadPage } from "@/pages/UploadPage";
 
@@ -21,6 +22,7 @@ export const routes: RouteObject[] = [
       { path: "paste", element: <PastePage />, handle: { step: "capture" } },
       { path: "review", element: <ReviewPage />, handle: { step: "review" } },
       { path: "results", element: <ResultsPage />, handle: { step: "understand" } },
+      { path: "saved", element: <SavedPage /> },
       { path: "*", element: <NotFoundPage /> },
     ],
   },
