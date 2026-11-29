@@ -20,9 +20,10 @@ def analyze(
     segments: list[Segment],
     lang: Lang,
     reading_level: ReadingLevel,
+    about: str | None = None,
     today: date | None = None,
 ) -> Analysis:
-    prompt = analyze_prompt(segments, lang, reading_level)
+    prompt = analyze_prompt(segments, lang, reading_level, about)
     schema = DraftAnalysis.model_json_schema()
     # A model sometimes returns broken JSON once, so ask a second time
     for attempt in (1, 2):

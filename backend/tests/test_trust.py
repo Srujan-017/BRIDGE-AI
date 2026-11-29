@@ -65,13 +65,15 @@ def detail(category, value, segment, quote, normalized=None):
     }
 
 
-def check(*details, text=NOTICE, summary="A notice.", uncertainties=()):
+def check(*details, text=NOTICE, summary="A notice.", uncertainties=(), checklist=()):
     draft = DraftAnalysis.model_validate(
         {
             "documentType": "Notice",
             "summary": {"text": summary, "sources": [{"segmentId": "p1-s1"}]},
             "sections": [],
             "keyDetails": list(details),
+            "checklist": list(checklist),
+            "eligibility": [],
             "uncertainties": list(uncertainties),
             "glossary": [],
         }
@@ -166,3 +168,11 @@ def test_the_decks_sentence_is_flagged_as_having_no_deadline_date():
 )
 def test_a_stated_deadline_is_not_flagged(text):
     assert check(text=text).uncertainties == []
+
+
+def test_the_same_deadline_point_is_not_shown_twice():
+    from_model = {"severity": "warning", "message": "No date.", "sources": [{"segmentId": "p1-s1"}]}
+
+    result = check(text="Apply before the deadline.", uncertainties=[from_model])
+
+    assert [u.message for u in result.uncertainties] == ["No date."]

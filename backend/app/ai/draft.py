@@ -20,6 +20,7 @@ class DraftSummary(ApiModel):
 class DraftSection(ApiModel):
     heading: str
     simple: str
+    next: str | None = Field(default=None, description="What to do about this part")
     sources: list[DraftSource]
 
 
@@ -35,6 +36,21 @@ class DraftKeyDetail(ApiModel):
     sources: list[DraftSource]
     confidence: Literal["high", "medium", "low"]
     note: str | None = None
+
+
+class DraftChecklistItem(ApiModel):
+    action: str = Field(description="One thing to do, starting with a verb")
+    details: str | None = None
+    due_date: str | None = Field(
+        default=None, description="YYYY-MM-DD, only if the document gives it"
+    )
+    sources: list[DraftSource]
+    confirm_note: str | None = None
+
+
+class DraftEligibility(ApiModel):
+    question: str = Field(description="A yes/no question where yes means the rule is met")
+    sources: list[DraftSource]
 
 
 class DraftUncertainty(ApiModel):
@@ -53,5 +69,7 @@ class DraftAnalysis(ApiModel):
     summary: DraftSummary
     sections: list[DraftSection]
     key_details: list[DraftKeyDetail]
+    checklist: list[DraftChecklistItem]
+    eligibility: list[DraftEligibility]
     uncertainties: list[DraftUncertainty]
     glossary: list[DraftGlossary]

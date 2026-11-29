@@ -23,5 +23,7 @@ def analyze_document(request: Request, body: AnalyzeRequest) -> AnalyzeResponse:
     # The same clean-up and limits as pasted text, applied to the whole reviewed document
     check_text("\n".join(page.text for page in body.pages), settings.max_chars)
     segments = segment_pages((page.number, page.text) for page in body.pages)
-    analysis = analyze(provider_for(request), segments, body.lang, body.reading_level)
+    analysis = analyze(
+        provider_for(request), segments, body.lang, body.reading_level, body.user_context
+    )
     return AnalyzeResponse(segments=segments, analysis=analysis)

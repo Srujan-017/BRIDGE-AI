@@ -48,6 +48,7 @@ class ChecklistItem(ApiModel):
     due_date: str | None = Field(default=None, description="Only if stated in the document")
     sources: list[SourceRef] = []
     verified: bool = False
+    flags: list[str] = []
     confirm_note: str | None = None
 
 
@@ -102,8 +103,16 @@ class AnalyzeRequest(ApiModel):
     pages: list[PageText] = Field(min_length=1, max_length=100)
     lang: Lang
     reading_level: ReadingLevel = "simple"
+    user_context: str | None = Field(default=None, max_length=300, description="Not stored")
 
 
 class AnalyzeResponse(ApiModel):
     segments: list[Segment]
     analysis: Analysis
+
+
+class TranslateRequest(ApiModel):
+    """Body of POST /api/translate."""
+
+    analysis: Analysis
+    target: Lang

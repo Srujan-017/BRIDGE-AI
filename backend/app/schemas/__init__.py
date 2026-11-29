@@ -11,6 +11,7 @@ from app.schemas.analysis import (
     ReadingLevel,
     Section,
     Summary,
+    TranslateRequest,
     Uncertainty,
 )
 from app.schemas.common import Lang, Segment, SourceRef
@@ -51,6 +52,7 @@ __all__ = [
     "Segment",
     "SourceRef",
     "Summary",
+    "TranslateRequest",
     "UncertainWord",
     "Uncertainty",
 ]

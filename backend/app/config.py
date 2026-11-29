@@ -20,6 +20,10 @@ class Settings(BaseSettings):
 
     gemini_api_key: SecretStr | None = None
     gemini_model: str | None = None
+    # Tried in order when the main model is busy, comma separated
+    gemini_fallback_models: str = ""
+    # minimal | low | medium | high; empty leaves the model's own default
+    gemini_thinking_level: str | None = "minimal"
 
     allowed_origins: str = "http://localhost:5173"
     log_level: str = "INFO"
@@ -43,6 +47,11 @@ class Settings(BaseSettings):
     @property
     def cors_origins(self) -> list[str]:
         return [o.strip().rstrip("/") for o in self.allowed_origins.split(",") if o.strip()]
+
+    @property
+    def models(self) -> list[str]:
+        names = [self.gemini_model or "", *self.gemini_fallback_models.split(",")]
+        return list(dict.fromkeys(n.strip() for n in names if n.strip()))
 
     @property
     def model_configured(self) -> bool:

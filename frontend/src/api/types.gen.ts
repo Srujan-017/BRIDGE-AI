@@ -72,6 +72,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/translate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Translate Analysis */
+        post: operations["translate_analysis_api_translate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -129,6 +146,112 @@ export interface components {
              */
             otherMentions: components["schemas"]["OtherMentions"];
         };
+        /** Analysis */
+        "Analysis-Input": {
+            /**
+             * Lang
+             * @enum {string}
+             */
+            lang: "en" | "kn" | "hi";
+            /**
+             * Readinglevel
+             * @enum {string}
+             */
+            readingLevel: "simple" | "very_simple";
+            /** Documenttype */
+            documentType: string;
+            summary: components["schemas"]["Summary-Input"];
+            /**
+             * Sections
+             * @default []
+             */
+            sections: components["schemas"]["Section-Input"][];
+            /**
+             * Keydetails
+             * @default []
+             */
+            keyDetails: components["schemas"]["KeyDetail-Input"][];
+            /**
+             * Checklist
+             * @default []
+             */
+            checklist: components["schemas"]["ChecklistItem-Input"][];
+            /**
+             * Eligibility
+             * @default []
+             */
+            eligibility: components["schemas"]["EligibilityQuestion-Input"][];
+            /**
+             * Uncertainties
+             * @default []
+             */
+            uncertainties: components["schemas"]["Uncertainty-Input"][];
+            /**
+             * Glossary
+             * @default []
+             */
+            glossary: components["schemas"]["GlossaryEntry"][];
+            /**
+             * @default {
+             *       "dates": [],
+             *       "amounts": []
+             *     }
+             */
+            otherMentions: components["schemas"]["OtherMentions-Input"];
+        };
+        /** Analysis */
+        "Analysis-Output": {
+            /**
+             * Lang
+             * @enum {string}
+             */
+            lang: "en" | "kn" | "hi";
+            /**
+             * Readinglevel
+             * @enum {string}
+             */
+            readingLevel: "simple" | "very_simple";
+            /** Documenttype */
+            documentType: string;
+            summary: components["schemas"]["Summary-Output"];
+            /**
+             * Sections
+             * @default []
+             */
+            sections: components["schemas"]["Section-Output"][];
+            /**
+             * Keydetails
+             * @default []
+             */
+            keyDetails: components["schemas"]["KeyDetail-Output"][];
+            /**
+             * Checklist
+             * @default []
+             */
+            checklist: components["schemas"]["ChecklistItem-Output"][];
+            /**
+             * Eligibility
+             * @default []
+             */
+            eligibility: components["schemas"]["EligibilityQuestion-Output"][];
+            /**
+             * Uncertainties
+             * @default []
+             */
+            uncertainties: components["schemas"]["Uncertainty-Output"][];
+            /**
+             * Glossary
+             * @default []
+             */
+            glossary: components["schemas"]["GlossaryEntry"][];
+            /**
+             * @default {
+             *       "dates": [],
+             *       "amounts": []
+             *     }
+             */
+            otherMentions: components["schemas"]["OtherMentions-Output"];
+        };
         /**
          * AnalyzeRequest
          * @description Body of POST /api/analyze: the text after the person has checked it.
@@ -147,12 +270,17 @@ export interface components {
              * @enum {string}
              */
             readingLevel: "simple" | "very_simple";
+            /**
+             * Usercontext
+             * @description Not stored
+             */
+            userContext?: string | null;
         };
         /** AnalyzeResponse */
         AnalyzeResponse: {
             /** Segments */
             segments: components["schemas"]["Segment"][];
-            analysis: components["schemas"]["Analysis"];
+            analysis: components["schemas"]["Analysis-Output"];
         };
         /**
          * Answer
@@ -194,11 +322,15 @@ export interface components {
             order: number;
             /** Action */
             action: string;
-            /** Details */
+            /**
+             * Details
+             * @default null
+             */
             details: string | null;
             /**
              * Duedate
              * @description Only if stated in the document
+             * @default null
              */
             dueDate: string | null;
             /**
@@ -211,6 +343,80 @@ export interface components {
              * @default false
              */
             verified: boolean;
+            /**
+             * Flags
+             * @default []
+             */
+            flags: string[];
+            /**
+             * Confirmnote
+             * @default null
+             */
+            confirmNote: string | null;
+        };
+        /** ChecklistItem */
+        "ChecklistItem-Input": {
+            /** Id */
+            id: string;
+            /** Order */
+            order: number;
+            /** Action */
+            action: string;
+            /** Details */
+            details?: string | null;
+            /**
+             * Duedate
+             * @description Only if stated in the document
+             */
+            dueDate?: string | null;
+            /**
+             * Sources
+             * @default []
+             */
+            sources: components["schemas"]["SourceRef-Input"][];
+            /**
+             * Verified
+             * @default false
+             */
+            verified: boolean;
+            /**
+             * Flags
+             * @default []
+             */
+            flags: string[];
+            /** Confirmnote */
+            confirmNote?: string | null;
+        };
+        /** ChecklistItem */
+        "ChecklistItem-Output": {
+            /** Id */
+            id: string;
+            /** Order */
+            order: number;
+            /** Action */
+            action: string;
+            /** Details */
+            details: string | null;
+            /**
+             * Duedate
+             * @description Only if stated in the document
+             */
+            dueDate: string | null;
+            /**
+             * Sources
+             * @default []
+             */
+            sources: components["schemas"]["SourceRef-Output"][];
+            /**
+             * Verified
+             * @default false
+             */
+            verified: boolean;
+            /**
+             * Flags
+             * @default []
+             */
+            flags: string[];
             /** Confirmnote */
             confirmNote: string | null;
         };
@@ -225,6 +431,30 @@ export interface components {
              * @default []
              */
             sources: components["schemas"]["SourceRef"][];
+        };
+        /** EligibilityQuestion */
+        "EligibilityQuestion-Input": {
+            /** Id */
+            id: string;
+            /** Question */
+            question: string;
+            /**
+             * Sources
+             * @default []
+             */
+            sources: components["schemas"]["SourceRef-Input"][];
+        };
+        /** EligibilityQuestion */
+        "EligibilityQuestion-Output": {
+            /** Id */
+            id: string;
+            /** Question */
+            question: string;
+            /**
+             * Sources
+             * @default []
+             */
+            sources: components["schemas"]["SourceRef-Output"][];
         };
         /** ErrorBody */
         ErrorBody: {
@@ -354,6 +584,7 @@ export interface components {
             value: string;
             /**
              * Normalized
+             * @default null
              * @example 2026-03-31
              * @example INR 25000
              */
@@ -363,6 +594,105 @@ export interface components {
              * @default []
              */
             sources: components["schemas"]["SourceRef"][];
+            /**
+             * Confidence
+             * @enum {string}
+             */
+            confidence: "high" | "medium" | "low";
+            /**
+             * Verified
+             * @description Set only by the server's verifier
+             * @default false
+             */
+            verified: boolean;
+            /**
+             * Flags
+             * @default []
+             * @example [
+             *       "AMBIGUOUS_DATE",
+             *       "DATE_PASSED",
+             *       "QUOTE_NOT_FOUND"
+             *     ]
+             */
+            flags: string[];
+            /**
+             * Note
+             * @default null
+             */
+            note: string | null;
+        };
+        /** KeyDetail */
+        "KeyDetail-Input": {
+            /** Id */
+            id: string;
+            /**
+             * Category
+             * @enum {string}
+             */
+            category: "date" | "amount" | "requirement" | "eligibility" | "document" | "contact" | "reference";
+            /** Label */
+            label: string;
+            /** Value */
+            value: string;
+            /**
+             * Normalized
+             * @example 2026-03-31
+             * @example INR 25000
+             */
+            normalized?: string | null;
+            /**
+             * Sources
+             * @default []
+             */
+            sources: components["schemas"]["SourceRef-Input"][];
+            /**
+             * Confidence
+             * @enum {string}
+             */
+            confidence: "high" | "medium" | "low";
+            /**
+             * Verified
+             * @description Set only by the server's verifier
+             * @default false
+             */
+            verified: boolean;
+            /**
+             * Flags
+             * @default []
+             * @example [
+             *       "AMBIGUOUS_DATE",
+             *       "DATE_PASSED",
+             *       "QUOTE_NOT_FOUND"
+             *     ]
+             */
+            flags: string[];
+            /** Note */
+            note?: string | null;
+        };
+        /** KeyDetail */
+        "KeyDetail-Output": {
+            /** Id */
+            id: string;
+            /**
+             * Category
+             * @enum {string}
+             */
+            category: "date" | "amount" | "requirement" | "eligibility" | "document" | "contact" | "reference";
+            /** Label */
+            label: string;
+            /** Value */
+            value: string;
+            /**
+             * Normalized
+             * @example 2026-03-31
+             * @example INR 25000
+             */
+            normalized: string | null;
+            /**
+             * Sources
+             * @default []
+             */
+            sources: components["schemas"]["SourceRef-Output"][];
             /**
              * Confidence
              * @enum {string}
@@ -408,6 +738,38 @@ export interface components {
          * @description Dates and amounts the verifier found that the AI did not mention.
          */
         OtherMentions: {
+            /**
+             * Dates
+             * @default []
+             */
+            dates: string[];
+            /**
+             * Amounts
+             * @default []
+             */
+            amounts: string[];
+        };
+        /**
+         * OtherMentions
+         * @description Dates and amounts the verifier found that the AI did not mention.
+         */
+        "OtherMentions-Input": {
+            /**
+             * Dates
+             * @default []
+             */
+            dates: string[];
+            /**
+             * Amounts
+             * @default []
+             */
+            amounts: string[];
+        };
+        /**
+         * OtherMentions
+         * @description Dates and amounts the verifier found that the AI did not mention.
+         */
+        "OtherMentions-Output": {
             /**
              * Dates
              * @default []
@@ -468,13 +830,48 @@ export interface components {
             heading: string;
             /** Simple */
             simple: string;
-            /** Next */
+            /**
+             * Next
+             * @default null
+             */
             next: string | null;
             /**
              * Sources
              * @default []
              */
             sources: components["schemas"]["SourceRef"][];
+        };
+        /** Section */
+        "Section-Input": {
+            /** Id */
+            id: string;
+            /** Heading */
+            heading: string;
+            /** Simple */
+            simple: string;
+            /** Next */
+            next?: string | null;
+            /**
+             * Sources
+             * @default []
+             */
+            sources: components["schemas"]["SourceRef-Input"][];
+        };
+        /** Section */
+        "Section-Output": {
+            /** Id */
+            id: string;
+            /** Heading */
+            heading: string;
+            /** Simple */
+            simple: string;
+            /** Next */
+            next: string | null;
+            /**
+             * Sources
+             * @default []
+             */
+            sources: components["schemas"]["SourceRef-Output"][];
         };
         /**
          * Segment
@@ -498,6 +895,38 @@ export interface components {
             /**
              * Quote
              * @description Exact words from the document
+             * @default null
+             */
+            quote: string | null;
+            /**
+             * Ok
+             * @description Set by the verifier
+             * @default null
+             */
+            ok: boolean | null;
+        };
+        /** SourceRef */
+        "SourceRef-Input": {
+            /** Segmentid */
+            segmentId: string;
+            /**
+             * Quote
+             * @description Exact words from the document
+             */
+            quote?: string | null;
+            /**
+             * Ok
+             * @description Set by the verifier
+             */
+            ok?: boolean | null;
+        };
+        /** SourceRef */
+        "SourceRef-Output": {
+            /** Segmentid */
+            segmentId: string;
+            /**
+             * Quote
+             * @description Exact words from the document
              */
             quote: string | null;
             /**
@@ -515,6 +944,38 @@ export interface components {
              * @default []
              */
             sources: components["schemas"]["SourceRef"][];
+        };
+        /** Summary */
+        "Summary-Input": {
+            /** Text */
+            text: string;
+            /**
+             * Sources
+             * @default []
+             */
+            sources: components["schemas"]["SourceRef-Input"][];
+        };
+        /** Summary */
+        "Summary-Output": {
+            /** Text */
+            text: string;
+            /**
+             * Sources
+             * @default []
+             */
+            sources: components["schemas"]["SourceRef-Output"][];
+        };
+        /**
+         * TranslateRequest
+         * @description Body of POST /api/translate.
+         */
+        TranslateRequest: {
+            analysis: components["schemas"]["Analysis-Input"];
+            /**
+             * Target
+             * @enum {string}
+             */
+            target: "en" | "kn" | "hi";
         };
         /** UncertainWord */
         UncertainWord: {
@@ -540,6 +1001,7 @@ export interface components {
             /**
              * Code
              * @description Set when the server raised it
+             * @default null
              */
             code: string | null;
             /** Message */
@@ -549,6 +1011,50 @@ export interface components {
              * @default []
              */
             sources: components["schemas"]["SourceRef"][];
+        };
+        /** Uncertainty */
+        "Uncertainty-Input": {
+            /** Id */
+            id: string;
+            /**
+             * Severity
+             * @enum {string}
+             */
+            severity: "info" | "warning";
+            /**
+             * Code
+             * @description Set when the server raised it
+             */
+            code?: string | null;
+            /** Message */
+            message: string;
+            /**
+             * Sources
+             * @default []
+             */
+            sources: components["schemas"]["SourceRef-Input"][];
+        };
+        /** Uncertainty */
+        "Uncertainty-Output": {
+            /** Id */
+            id: string;
+            /**
+             * Severity
+             * @enum {string}
+             */
+            severity: "info" | "warning";
+            /**
+             * Code
+             * @description Set when the server raised it
+             */
+            code: string | null;
+            /** Message */
+            message: string;
+            /**
+             * Sources
+             * @default []
+             */
+            sources: components["schemas"]["SourceRef-Output"][];
         };
     };
     responses: never;
@@ -863,6 +1369,102 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AnalyzeResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unsupported Media Type */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Bad Gateway */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    translate_analysis_api_translate_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TranslateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Analysis-Output"];
                 };
             };
             /** @description Bad Request */

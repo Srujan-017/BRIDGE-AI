@@ -8,9 +8,11 @@ from datetime import date
 
 from rapidfuzz import fuzz
 
-from app.ai.draft import DraftAnalysis, DraftKeyDetail, DraftSource
+from app.ai.draft import DraftAnalysis, DraftChecklistItem, DraftKeyDetail, DraftSource
 from app.schemas import (
     Analysis,
+    ChecklistItem,
+    EligibilityQuestion,
     GlossaryEntry,
     KeyDetail,
     Lang,
@@ -140,6 +142,7 @@ def verify(
             id=f"s{n}",
             heading=item.heading,
             simple=item.simple,
+            next=item.next,
             sources=document.sources(item.sources),
         )
         for n, item in enumerate(draft.sections, start=1)
@@ -157,8 +160,16 @@ def verify(
         )
 
     explanations = [(summary.text, summary.sources)] + [
-        (f"{s.heading}. {s.simple}", s.sources) for s in sections
+        (f"{s.heading}. {s.simple} {s.next or ''}", s.sources) for s in sections
     ]
+    checklist = [_check_step(n, item, document) for n, item in enumerate(draft.checklist, start=1)]
+    eligibility = [
+        EligibilityQuestion(
+            id=f"e{n}", question=item.question, sources=document.sources(item.sources)
+        )
+        for n, item in enumerate(draft.eligibility, start=1)
+    ]
+    explanations += [(q.question, q.sources) for q in eligibility]
     for text, sources in explanations:
         if document.unsupported_values(text):
             warn(
@@ -171,7 +182,14 @@ def verify(
     mentions_deadline = [
         i for i in document.order if any(w in document.text[i] for w in _DEADLINE_WORDS)
     ]
-    if mentions_deadline and not document.dates and not _PERIOD.search(document.full):
+    # Not repeated when the model has already raised a point about the same sentence
+    already = {ref.segment_id for item in uncertainties for ref in item.sources}
+    if (
+        mentions_deadline
+        and not already & set(mentions_deadline)
+        and not document.dates
+        and not _PERIOD.search(document.full)
+    ):
         warn(
             "DEADLINE_NOT_STATED",
             "A deadline is mentioned, but no date is given.",
@@ -185,6 +203,8 @@ def verify(
         summary=summary,
         sections=sections,
         key_details=details,
+        checklist=checklist,
+        eligibility=eligibility,
         uncertainties=uncertainties,
         glossary=[GlossaryEntry(term=g.term, meaning=g.meaning) for g in draft.glossary],
         other_mentions=_other_mentions(document, details),
@@ -230,7 +250,9 @@ def _check_detail(
                 flags.append("DATE_PASSED")
     elif item.category == "amount" and normalized:
         found = find_numbers(normalize(normalized))
-        supported = supported and bool(found) and found <= numbers
+        # "No fee" is normalized to zero without any zero being written
+        nothing_to_pay = found == {0} and not plain and not stated
+        supported = supported and (nothing_to_pay or (bool(found) and found <= numbers))
 
     if not supported:
         flags.append("VALUE_NOT_IN_SOURCE")
@@ -250,6 +272,43 @@ def _check_detail(
         verified=not {"QUOTE_NOT_FOUND", "VALUE_NOT_IN_SOURCE"} & set(flags),
         flags=flags,
         note=item.note,
+    )
+
+
+def _check_step(order: int, item: DraftChecklistItem, document: _Document) -> ChecklistItem:
+    sources = document.sources(item.sources)
+    flags: list[str] = []
+    if not sources or not all(ref.ok for ref in sources):
+        flags.append("QUOTE_NOT_FOUND")
+
+    cited = document.cited_text(sources)
+    said = normalize(f"{item.action} {item.details or ''}")
+    # A step may summarise, so check its dates and amounts against the whole document
+    if document.unsupported_values(said):
+        flags.append("VALUE_NOT_IN_SOURCE")
+
+    due = None
+    if item.due_date:
+        try:
+            day = date.fromisoformat(item.due_date)
+        except ValueError:
+            day = None
+        # A date the cited words do not give is removed, not shown on a to-do list
+        if day and any(d.matches(day) for d in find_dates(cited) or document.dates):
+            due = day.isoformat()
+        else:
+            flags.append("DUE_DATE_REMOVED")
+
+    return ChecklistItem(
+        id=f"c{order}",
+        order=order,
+        action=item.action,
+        details=item.details,
+        due_date=due,
+        sources=sources,
+        verified=not flags,
+        flags=flags,
+        confirm_note=item.confirm_note,
     )
 
 

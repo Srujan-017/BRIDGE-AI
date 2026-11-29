@@ -10,8 +10,7 @@ from app.errors import AppError, ErrorCode
 
 logger = logging.getLogger("bridgeai.ai")
 
-_TIMEOUT_MS = 90_000
-_ATTEMPTS = 2
+_TIMEOUT_MS = 60_000
 
 
 class GeminiProvider:
@@ -23,7 +22,10 @@ class GeminiProvider:
                 status_code=503,
                 hint="Add GEMINI_API_KEY and GEMINI_MODEL to backend/.env.",
             )
-        self.model = settings.gemini_model
+        models = settings.models
+        # With nothing to fall back to, try the one model twice
+        self.models = models if len(models) > 1 else models * 2
+        self.thinking_level = settings.gemini_thinking_level
         self.client = client or genai.Client(
             api_key=settings.gemini_api_key.get_secret_value(),
             http_options=types.HttpOptions(timeout=_TIMEOUT_MS),
@@ -35,24 +37,26 @@ class GeminiProvider:
             temperature=0.2,
             response_mime_type="application/json",
             response_json_schema=schema,
+            thinking_config=types.ThinkingConfig(thinking_level=self.thinking_level)
+            if self.thinking_level
+            else None,
         )
-        for attempt in range(1, _ATTEMPTS + 1):
+        busy = False
+        for attempt, model in enumerate(self.models, start=1):
             try:
                 response = self.client.models.generate_content(
-                    model=self.model, contents=prompt, config=config
+                    model=model, contents=prompt, config=config
                 )
             except errors.APIError as error:
                 # Only the status: the message could quote the request
                 logger.warning("model error status=%s attempt=%d", error.code, attempt)
-                if error.code == 429:
-                    raise AppError(
-                        ErrorCode.RATE_LIMITED,
-                        "The AI service is busy.",
-                        status_code=429,
-                        hint="Wait a minute, then try again.",
-                    ) from None
-                # A wrong key or model name will not fix itself; a server fault might
-                if error.code < 500 or attempt == _ATTEMPTS:
+                busy = error.code == 429
+                # A wrong key or request will not fix itself. A busy or missing model might
+                # be covered by the next one.
+                if error.code not in (404, 429) and error.code < 500:
+                    break
+                # Asking the same busy model again straight away only wastes quota
+                if error.code in (404, 429) and len(set(self.models)) == 1:
                     break
             except Exception as error:  # timeouts and network faults
                 logger.warning(
@@ -62,6 +66,13 @@ class GeminiProvider:
                 if response.text:
                     return response.text
                 raise AppError(ErrorCode.AI_BAD_OUTPUT, "The AI gave no answer.", status_code=502)
+        if busy:
+            raise AppError(
+                ErrorCode.RATE_LIMITED,
+                "The AI service is busy.",
+                status_code=429,
+                hint="Wait a minute, then try again.",
+            )
         raise AppError(
             ErrorCode.AI_UNAVAILABLE,
             "The AI service could not be reached.",

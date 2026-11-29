@@ -20,6 +20,8 @@ REPLY = {
         {"heading": "What to do", "simple": "Send it.", "sources": [{"segmentId": "p1-s1"}]}
     ],
     "keyDetails": [],
+    "checklist": [],
+    "eligibility": [],
     "uncertainties": [],
     "glossary": [],
 }
