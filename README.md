@@ -6,7 +6,9 @@ BridgeAI turns complex documents into plain-language explanations, source-linked
 a checklist of next steps, in English, Kannada and Hindi. Built by Team Aeternex.
 
 The full feature list and roadmap are in [MASTER_PLAN.md](MASTER_PLAN.md).
-**Current status:** Phase 0 (foundations). Documents cannot be uploaded yet.
+**Current status:** Phase 1 is done. You can upload, photograph or paste a document, and the
+files are checked. Pasted text, `.txt` files and the samples open for review. Reading text from
+PDFs, pictures and Word files (Phase 2) and the AI explanation (Phase 3) are not built yet.
 
 ## Prerequisites
 
@@ -45,7 +47,21 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:5173>. The status card should say **Service is ready**.
+Open <http://localhost:5173>. In development, a status card at the bottom of the home screen
+should say **Service is ready**.
+
+## Try the camera on a phone
+
+Browsers allow the live camera only over HTTPS (or on `localhost`). With the backend running,
+start the frontend like this, with the phone on the same Wi-Fi as the computer:
+
+```powershell
+npm run dev:phone
+```
+
+Open the `https://` **Network** address it prints and accept the certificate warning (the
+certificate is made on your computer). Windows may ask to allow Node through the firewall.
+Stop the server when you finish, because anyone on the same network can reach it.
 
 ## Configuration
 

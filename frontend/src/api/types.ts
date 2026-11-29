@@ -10,3 +10,4 @@ export type ErrorCode = Schemas["ErrorCode"];
 export type ExtractionResult = Schemas["ExtractionResult"];
 export type AnalyzeResponse = Schemas["AnalyzeResponse"];
 export type Answer = Schemas["Answer"];
+export type Limits = Schemas["Limits"];

@@ -1,53 +1,22 @@
-import "@/i18n";
+import { screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
-import { createMemoryRouter, RouterProvider } from "react-router";
-import { beforeEach, describe, expect, it, vi } from "vitest";
-
-import { routes } from "@/routes";
-import { usePreferences } from "@/store/preferences";
-
-function renderApp(path = "/") {
-  const client = new QueryClient({ defaultOptions: { queries: { retryDelay: 0 } } });
-  const router = createMemoryRouter(routes, { initialEntries: [path] });
-  return render(
-    <QueryClientProvider client={client}>
-      <RouterProvider router={router} />
-    </QueryClientProvider>,
-  );
-}
-
-function stubHealth(response: () => Promise<Response>) {
-  const fetchMock = vi.fn(response);
-  vi.stubGlobal("fetch", fetchMock);
-  return fetchMock;
-}
-
-const healthy = async () =>
-  Response.json({
-    status: "ok",
-    version: "0.1.0",
-    ocrLanguages: ["eng", "hin", "kan"],
-    modelConfigured: false,
-  });
-
-beforeEach(() => act(() => usePreferences.getState().setLang("en")));
+import { mockApi, renderApp } from "./helpers";
 
 describe("app shell", () => {
-  it("shows that the service is ready, with scanning languages", async () => {
-    const fetchMock = stubHealth(healthy);
+  it("offers the three ways to add a document and shows the service status", async () => {
+    mockApi();
     renderApp();
 
+    for (const name of [/Upload a file/, /Scan with camera/, /Paste text/]) {
+      expect(screen.getByRole("link", { name })).toBeInTheDocument();
+    }
     expect(await screen.findByText("Service is ready")).toBeInTheDocument();
     expect(screen.getByText("Text scanning ready: English, Hindi, Kannada")).toBeInTheDocument();
-    expect(screen.getByText("AI model is not set up yet")).toBeInTheDocument();
-    expect(fetchMock).toHaveBeenCalledWith("/api/health", expect.anything());
   });
 
   it("says so when the service cannot be reached", async () => {
-    stubHealth(async () => {
+    vi.stubGlobal("fetch", async () => {
       throw new TypeError("Failed to fetch");
     });
     renderApp();
@@ -57,9 +26,8 @@ describe("app shell", () => {
   });
 
   it("switches the whole interface and the page language", async () => {
-    stubHealth(healthy);
-    renderApp();
-    const user = userEvent.setup();
+    mockApi();
+    const { user } = renderApp();
 
     await user.click(screen.getByRole("button", { name: "ಕನ್ನಡ" }));
 
@@ -69,8 +37,39 @@ describe("app shell", () => {
     expect(localStorage.getItem("bridgeai.preferences")).toContain('"lang":"kn"');
   });
 
+  it("shows where you are on the way from document to action", async () => {
+    mockApi();
+    const { user } = renderApp();
+    expect(screen.queryByRole("navigation", { name: "Progress" })).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("link", { name: /Paste text/ }));
+
+    const progress = screen.getByRole("navigation", { name: "Progress" });
+    const current = progress.querySelector("[aria-current]");
+    expect(current).toHaveTextContent("Add document");
+    expect(screen.getByRole("main")).toHaveFocus();
+  });
+
+  it.each(["en", "kn", "hi"] as const)("%s screens have no unfilled placeholders", async (lang) => {
+    for (const path of ["/", "/upload", "/scan", "/paste"]) {
+      mockApi();
+      const view = renderApp(path, lang);
+      await screen.findByRole("heading", { level: 1 });
+
+      expect(view.container.textContent, path).not.toContain("{{");
+      view.unmount();
+    }
+  });
+
+  it("states the upload limits", async () => {
+    mockApi();
+    renderApp("/upload");
+
+    expect(await screen.findByText(/Up to 10 MB each, 3 files and 15 pages/)).toBeInTheDocument();
+  });
+
   it("has a page for unknown addresses", () => {
-    stubHealth(healthy);
+    mockApi();
     renderApp("/nowhere");
 
     expect(screen.getByRole("heading", { name: "Page not found" })).toBeInTheDocument();

@@ -2,11 +2,31 @@
   "app": {
     "tagline": "Understand anything. Take the next step.",
     "intro": "BridgeAI explains complex documents in plain language and shows you what to do next.",
+    "privacy": "Your documents are not kept on our server.",
     "skipToContent": "Skip to content"
   },
   "language": { "label": "Language" },
+  "steps": {
+    "label": "Progress",
+    "capture": "Add document",
+    "review": "Check text",
+    "understand": "Understand",
+    "act": "Act"
+  },
   "home": {
-    "comingSoon": "Uploading, scanning and pasting documents arrive in the next build phase.",
+    "chooseTitle": "Add your document",
+    "upload": { "title": "Upload a file", "body": "PDF, photo, Word or text file" },
+    "scan": { "title": "Scan with camera", "body": "Photograph paper pages" },
+    "paste": { "title": "Paste text", "body": "From a message or website" },
+    "samples": {
+      "title": "Try a sample",
+      "note": "Invented examples, not real documents.",
+      "scholarship": "Scholarship notice",
+      "cropInsurance": "Crop insurance circular",
+      "bankKyc": "Bank KYC letter",
+      "healthClaim": "Health insurance claim letter"
+    },
+    "howTitle": "How it will help",
     "understand": {
       "title": "Understand",
       "body": "Get a clear, plain-language explanation in your language."
@@ -26,6 +46,137 @@
     "aiMissing": "AI model is not set up yet",
     "ocrMissing": "Text scanning is not available on this server",
     "ocrReady": "Text scanning ready: {{languages}}"
+  },
+  "common": {
+    "back": "Back",
+    "remove": "Remove {{name}}",
+    "sending": "Checking your document…"
+  },
+  "upload": {
+    "title": "Upload a file",
+    "choose": "Choose files",
+    "drop": "or drop them here",
+    "formats": "PDF, JPG, PNG, WebP, HEIC, DOCX or TXT. Up to {{maxMb}} MB each, {{maxFiles}} files and {{maxPages}} pages.",
+    "selected": "Chosen files",
+    "preparing": "Getting your files ready…",
+    "read": "Continue"
+  },
+  "paste": {
+    "title": "Paste text",
+    "label": "Paste or type the words from your document",
+    "count": "{{count}} of {{max}} characters",
+    "submit": "Continue"
+  },
+  "scan": {
+    "title": "Scan with camera",
+    "tips": "Lay the page flat in good light, and fill the frame with it.",
+    "openCamera": "Open camera",
+    "closeCamera": "Close camera",
+    "capture": "Capture page",
+    "choosePhoto": "Take or choose a photo",
+    "viewfinder": "Camera view",
+    "pages": "Your pages",
+    "page": "Page {{number}}",
+    "added": "{{count}} of {{max}} pages added",
+    "retaking": "The next photo replaces page {{number}}",
+    "cancelRetake": "Keep the old page",
+    "moveEarlier": "Move page {{number}} earlier",
+    "moveLater": "Move page {{number}} later",
+    "retake": "Retake page {{number}}",
+    "delete": "Delete page {{number}}",
+    "done": "Done, continue",
+    "camera": {
+      "denied": "Camera permission was not given. Allow it in your browser settings, or use \"Take or choose a photo\".",
+      "missing": "No camera was found. Use \"Take or choose a photo\".",
+      "failed": "The camera could not start. Close other apps using it, or use \"Take or choose a photo\"."
+    }
+  },
+  "review": {
+    "title": "Check the text",
+    "body": "Make sure the words match your document. Fix anything that is wrong.",
+    "sample": "Illustrative sample, not a real document.",
+    "language": "Document language: {{language}}",
+    "languages": {
+      "en": "English",
+      "kn": "Kannada",
+      "hi": "Hindi",
+      "other": "Not recognised"
+    },
+    "pageLabel": "Text of page {{number}}",
+    "typeHere": "No text yet. You can type it here.",
+    "explain": "Looks good, explain it",
+    "explainLater": "Explaining documents is not available yet.",
+    "startAgain": "Start again"
+  },
+  "warnings": {
+    "TEXT_NOT_READ": "Your files passed the checks, but reading text from PDFs, pictures and Word files is not available yet."
+  },
+  "errors": {
+    "fileName": "File: {{name}}",
+    "UNSUPPORTED_TYPE": {
+      "title": "This type of file cannot be read.",
+      "next": "Use a PDF, a photo, a Word file (.docx) or a text file."
+    },
+    "FILE_TOO_LARGE": {
+      "title": "This is too large.",
+      "next": "Each file can be up to {{maxMb}} MB. Send fewer pages or smaller photos."
+    },
+    "TOO_MANY_FILES": {
+      "title": "There are too many files.",
+      "next": "Send up to {{maxFiles}} files at a time."
+    },
+    "TOO_MANY_PAGES": {
+      "title": "There are too many pages.",
+      "next": "Send up to {{maxPages}} pages. Keep only the ones you need."
+    },
+    "ENCRYPTED_PDF": {
+      "title": "This PDF is locked with a password.",
+      "next": "Save a copy without a password, or photograph the pages."
+    },
+    "CORRUPT_FILE": {
+      "title": "This file is empty or damaged.",
+      "next": "Download it again, or take a new photo."
+    },
+    "EMPTY_TEXT": {
+      "title": "There is no text to read.",
+      "next": "Paste or type the words from your document."
+    },
+    "TEXT_TOO_LONG": {
+      "title": "The text is too long.",
+      "next": "Keep it under {{maxChars}} characters. Use only the pages you need."
+    },
+    "OCR_FAILED": {
+      "title": "The text could not be read from the picture.",
+      "next": "Take a clearer photo, or type the text."
+    },
+    "AI_UNAVAILABLE": {
+      "title": "The AI service is not available.",
+      "next": "Try again in a few minutes."
+    },
+    "AI_BAD_OUTPUT": {
+      "title": "The explanation did not come out properly.",
+      "next": "Try again."
+    },
+    "RATE_LIMITED": {
+      "title": "Too many tries in a short time.",
+      "next": "Wait a minute, then try again."
+    },
+    "INVALID_REQUEST": {
+      "title": "Something was missing or wrong in what was sent.",
+      "next": "Reload the page and try again."
+    },
+    "NOT_FOUND": {
+      "title": "The service could not find what the app asked for.",
+      "next": "Reload the page. If it keeps happening, the app needs an update."
+    },
+    "INTERNAL_ERROR": {
+      "title": "Something went wrong on our side.",
+      "next": "Try again in a little while."
+    },
+    "NETWORK": {
+      "title": "Cannot reach the service.",
+      "next": "Check your internet connection, then try again."
+    }
   },
   "notFound": { "title": "Page not found", "home": "Go to the home page" },
   "footer": {

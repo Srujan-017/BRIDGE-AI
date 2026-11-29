@@ -12,7 +12,7 @@
 | Phase | Name | Rough effort | Status |
 |---|---|---|---|
 | 0 | Foundations | 1 day | ✅ Done (Gemini key still to add before Phase 3) |
-| 1 | Interface & capture | 2 days | ⬜ Not started |
+| 1 | Interface & capture | 2 days | ✅ Done (camera still to try on a real phone) |
 | 2 | Text extraction, OCR & review | 3 days | ⬜ Not started |
 | 3 | Simplification & key information | 3 days | ⬜ Not started |
 | 4 | Translation, checklist & personalisation | 3 days | ⬜ Not started |
@@ -175,12 +175,12 @@ BridgeAI must also flag that **no deadline date appears in this text**, not inve
 | i18n | react-i18next with `en`, `kn`, `hi` | The interface itself must be in the user's language |
 | Offline / install | vite-plugin-pwa + IndexedDB (Dexie) | Installable on phones; saved explanations work offline |
 | Backend | Python 3.11 + FastAPI + Pydantic v2 | Strongest OCR/PDF ecosystem; Pydantic models double as the AI's JSON schemas |
-| Documents | PyMuPDF (text layer + page rendering), python-docx, Pillow + pillow-heif, `filetype` (magic bytes) | |
+| Documents | pypdfium2 (text layer + page rendering), python-docx, Pillow + pi-heif, built-in file-signature checks | Permissive licences |
 | OCR | Tesseract 5 (`eng`, `kan`, `hin`) via pytesseract + OpenCV preprocessing | Named in the deck; free; runs on our server |
 | AI | Gemini via the `google-genai` SDK, behind an `LLMProvider` interface | Named in the deck; has a free tier; another provider (e.g. Claude) can be swapped in without touching features |
 | Trust checks | rapidfuzz, regex, dateparser | Deterministic verification of AI output |
 | Streaming | Server-sent events (sse-starlette; fetch-based client) | Streamed answers and OCR progress |
-| Abuse protection | slowapi rate limiting | Protects the AI quota |
+| Abuse protection | Own in-memory rate limit and request-size limit (`app/protection.py`) | Protects the AI quota; refuses before the upload is read |
 | Voice | Web Speech API (speech synthesis; recognition for E2); optional server TTS | Deck: "browser text-to-speech where supported" |
 | Tests | pytest, Vitest + React Testing Library, Playwright + axe-core, MSW | |
 | Deploy | Docker; backend on Google Cloud Run or Render; frontend on Vercel or Netlify | |
@@ -293,8 +293,9 @@ interface Answer { text: string; lang: Lang; foundInDocument: boolean; sources: 
 
 | Method & path | Body | Returns | Phase |
 |---|---|---|---|
-| `GET /api/health` | none | Status, available OCR languages, whether a model is configured | 0 |
-| `POST /api/extract` | multipart `files[]` (≤ 10) or JSON `{text}`; optional `docLanguage` | Streamed progress events, then `ExtractionResult` | 1–2 |
+| `GET /api/health` | none | Status, available OCR languages, whether a model is configured, upload limits | 0 |
+| `POST /api/extract` | multipart `files` (≤ 10); optional `docLanguage` from Phase 2 | `ExtractionResult` (streamed progress events from Phase 2) | 1–2 |
+| `POST /api/extract/text` | JSON `{text}` | `ExtractionResult` | 1 |
 | `POST /api/extract/ai-ocr` | One page image | `{text, uncertainWords}` | 2 (E1) |
 | `POST /api/analyze` | `{pages:[{number,text}], lang, readingLevel, userContext?, maskPii}` | `AnalyzeResponse` (the server segments the reviewed text) | 3 |
 | `POST /api/translate` | `{analysis, target}` | `Analysis` in the target language | 4 |
@@ -305,7 +306,8 @@ interface Answer { text: string; lang: Lang; foundInDocument: boolean; sources: 
 **Error envelope:** `{"error": {"code": "FILE_TOO_LARGE", "message": "...", "hint": "..."}}`.
 Codes: `UNSUPPORTED_TYPE`, `FILE_TOO_LARGE`, `TOO_MANY_FILES`, `TOO_MANY_PAGES`, `ENCRYPTED_PDF`,
 `CORRUPT_FILE`, `EMPTY_TEXT`, `TEXT_TOO_LONG`, `OCR_FAILED`, `AI_UNAVAILABLE`, `AI_BAD_OUTPUT`,
-`RATE_LIMITED`, `INVALID_REQUEST`, `NOT_FOUND`, `INTERNAL_ERROR`. The frontend shows a translated message and a "what to do next" hint per code.
+`RATE_LIMITED`, `INVALID_REQUEST`, `NOT_FOUND`, `INTERNAL_ERROR`. When one file is at fault,
+`fileIndex` says which. The frontend shows a translated message and a "what to do next" hint per code.
 
 ---
 
@@ -370,6 +372,7 @@ checklist). Documents above the context budget use retrieval for Q&A (Phase 5).
 | Route | Screen | Contents |
 |---|---|---|
 | `/` | Home | "Understand anything. Take the next step."; language picker (interface + output); Upload / Scan / Paste buttons; "Try a sample"; one-line privacy promise |
+| `/upload` | Upload | Drag-and-drop and file picker, list of chosen files with problems shown per file |
 | `/scan` | Camera | Viewfinder (or the native camera via file input), multi-page thumbnails, retake/reorder/delete, Done |
 | `/paste` | Paste | Text box with character counter |
 | `/review` | Review & correct | Progress (Checking file → Reading text → OCR page 2 of 3), then page image + editable text side by side (toggle on mobile), amber-underlined uncertain words, "next uncertain word", warnings with **Rescan** / **Fix text**, then **Looks good → Explain** |
@@ -525,23 +528,23 @@ P2 and P3 can run in parallel: they only meet at the reviewed text and segment c
 
 ### Phase 1: Interface & capture (≈ 2 days), roadmap: *Interface*
 **Goal:** pick a language and get a document in by upload, camera or paste, with validation.
-- [ ] App shell: header with language switcher, step indicator (Capture → Review → Understand → Act), mobile-first layout, footer disclaimer
-- [ ] Home screen; "Try a sample" with synthetic documents labelled "illustrative sample, not a real document" (scholarship notice, crop-insurance circular, bank KYC letter, health-insurance claim letter; at least one each in KN and HI)
-- [ ] Upload: drag-and-drop + picker, client-side type/size checks for instant feedback
-- [ ] Camera scan: `getUserMedia` viewfinder where available, `<input type="file" accept="image/*" capture="environment">` fallback; multi-page thumbnails, retake/reorder/delete; resize to ≤ 2000 px and JPEG ~0.85 before upload
-- [ ] Paste text box with counter and limit
-- [ ] `POST /api/extract` skeleton: validation layer (magic bytes, limits, encrypted PDF, bomb guard, EXIF strip) and the paste path
-- [ ] Segmenter v1: paragraphs, then sentences (`.` `?` `!` `।` `॥` and line breaks, keeping abbreviations like "Rs." and "No." intact), with IDs `p{page}-s{n}`
-- [ ] Basic Review screen (plain editable text) so the paste path works end to end
-- [ ] Translated error messages for every error code, each with a next step
-- [ ] Dev tip: test the camera on a real phone over HTTPS (Vite basic-ssl plugin or a tunnel); `getUserMedia` needs a secure context
+- [x] App shell: header with language switcher, step indicator (Capture → Review → Understand → Act), mobile-first layout, footer disclaimer
+- [x] Home screen; "Try a sample" with synthetic documents labelled "illustrative sample, not a real document" (scholarship notice, crop-insurance circular, bank KYC letter, health-insurance claim letter; at least one each in KN and HI)
+- [x] Upload: drag-and-drop + picker, client-side type/size checks for instant feedback
+- [x] Camera scan: `getUserMedia` viewfinder where available, `<input type="file" accept="image/*" capture="environment">` fallback; multi-page thumbnails, retake/reorder/delete; resize to ≤ 2000 px and JPEG ~0.85 before upload
+- [x] Paste text box with counter and limit
+- [x] `POST /api/extract` skeleton: validation layer (magic bytes, limits, encrypted PDF, bomb guard, EXIF strip) and the paste path
+- [x] Segmenter v1: paragraphs, then sentences (`.` `?` `!` `।` `॥` and line breaks, keeping abbreviations like "Rs." and "No." intact), with IDs `p{page}-s{n}`
+- [x] Basic Review screen (plain editable text) so the paste path works end to end
+- [x] Translated error messages for every error code, each with a next step
+- [ ] **(Owner)** `npm run dev:phone` is ready (see README). Dev tip: test the camera on a real phone over HTTPS (Vite basic-ssl plugin or a tunnel); `getUserMedia` needs a secure context
 
 **Deliverable:** paste or upload → validated → text shown on the Review screen.
 **Done when:** validation tests pass (oversize, a `.exe` renamed to `.pdf`, encrypted PDF, 0-byte file, huge image) and the UI works at 360 px width.
 
 ### Phase 2: Text extraction, OCR & review (≈ 3 days), roadmap: *OCR and correction*
 **Goal:** any supported file becomes reviewed, correct text; OCR only when needed; unclear text handled.
-- [ ] Digital PDFs: PyMuPDF text per page in reading order; a page counts as image-only when it has < ~50 characters or mostly garbage glyphs, and only then gets OCR
+- [ ] Digital PDFs: pypdfium2 text per page in reading order; a page counts as image-only when it has < ~50 characters or mostly garbage glyphs, and only then gets OCR
 - [ ] DOCX and TXT extraction
 - [ ] Image quality checks: short side ≥ ~1000 px, blur (variance of the Laplacian), brightness → `BLURRY` / `LOW_RES` / `TOO_DARK` warnings with rescan tips (steady hands, good light, flat page)
 - [ ] OpenCV preprocessing: grayscale, denoise, deskew, adaptive threshold, upscale small text; rotation via Tesseract OSD
@@ -759,3 +762,9 @@ Defer: E1–E11, retrieval for long documents, PWA, the full eval set, and full 
 | 2026-11-29 | TypeScript pinned to 5.9 | `openapi-typescript` and `typescript-eslint` do not support 7 yet | Done |
 | 2026-11-29 | Development frontend calls `/api` through the Vite proxy | No CORS setup locally; phone testing needs one address | Done |
 | 2026-11-29 | `Warning` contract renamed `ExtractionWarning` | `Warning` is a Python built-in | Done |
+| 2026-11-29 | pypdfium2 instead of PyMuPDF | PyMuPDF is AGPL, which would put obligations on a public web service | Done |
+| 2026-11-29 | Own limiters instead of slowapi; own signature checks instead of `filetype` | Both are small, run before the body is read, and keep our error shape | Done |
+| 2026-11-29 | Pasted text goes to `/api/extract/text`; files to `/api/extract` | One typed request body per endpoint | Done |
+| 2026-11-29 | Phase 1 checks PDFs, pictures and Word files but does not read them | Reading them is Phase 2; the screen says so (`TEXT_NOT_READ`) | Done |
+| 2026-11-29 | Progress is streamed from Phase 2, not Phase 1 | Nothing takes long enough to need it yet | Done |
+| 2026-11-29 | Added an `/upload` screen | Keeps the home screen simple | Done |

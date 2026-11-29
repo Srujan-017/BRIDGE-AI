@@ -5,12 +5,14 @@ import { useHealth } from "@/api/health";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
+/** Developers always see it; everyone else only when the service cannot be reached. */
 export function ApiStatus() {
   const { t, i18n } = useTranslation();
   const { data, isPending, isError, refetch } = useHealth();
 
   // Show "offline" even if an earlier check succeeded
   const state = isError ? "offline" : isPending ? "checking" : "online";
+  if (!import.meta.env.DEV && state !== "offline") return null;
   const Icon = { checking: LoaderCircle, online: CircleCheck, offline: CircleAlert }[state];
 
   const languageNames = new Intl.DisplayNames([i18n.language], { type: "language" });
@@ -38,7 +40,11 @@ export function ApiStatus() {
 
       {state === "online" && data && (
         <ul className="text-sm">
-          <li>{ocrLanguages ? t("status.ocrReady", { languages: ocrLanguages }) : t("status.ocrMissing")}</li>
+          <li>
+            {ocrLanguages
+              ? t("status.ocrReady", { languages: ocrLanguages })
+              : t("status.ocrMissing")}
+          </li>
           {!data.modelConfigured && <li>{t("status.aiMissing")}</li>}
         </ul>
       )}

@@ -1,10 +1,26 @@
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, Outlet } from "react-router";
+import { Link, Outlet, useLocation, useMatches } from "react-router";
 
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { type Step, StepIndicator } from "./StepIndicator";
 
 export function AppShell() {
   const { t } = useTranslation();
+  const step = useMatches()
+    .map((match) => (match.handle as { step?: Step } | undefined)?.step)
+    .find(Boolean);
+
+  // On a new screen, start at the top and move keyboard and screen reader focus with it
+  const { pathname } = useLocation();
+  const main = useRef<HTMLElement>(null);
+  const previousPath = useRef(pathname);
+  useEffect(() => {
+    if (previousPath.current === pathname) return;
+    previousPath.current = pathname;
+    window.scrollTo(0, 0);
+    main.current?.focus();
+  }, [pathname]);
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -17,14 +33,23 @@ export function AppShell() {
 
       <header className="border-b border-border">
         <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-3 p-4">
-          <Link to="/" className="font-heading text-xl font-bold tracking-wide text-navy">
+          <Link
+            to="/"
+            className="flex min-h-11 items-center font-heading text-xl font-bold tracking-wide text-navy"
+          >
             Bridge<span className="text-blue-text">AI</span>
           </Link>
           <LanguageSwitcher />
         </div>
       </header>
 
-      <main id="main" className="mx-auto w-full max-w-3xl flex-1 p-4">
+      <main
+        id="main"
+        ref={main}
+        tabIndex={-1}
+        className="mx-auto w-full max-w-3xl flex-1 p-4 focus-visible:outline-none"
+      >
+        {step && <StepIndicator current={step} />}
         <Outlet />
       </main>
 
