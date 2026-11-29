@@ -242,9 +242,9 @@
     "drawer": "Original text",
     "close": "Close",
     "others": "Also mentioned in the document, but not listed above",
-    "other_language": "This explanation is in {{language}}.",
-    "again": "Explain again in {{language}}",
-    "back": "Back to the text"
+    "back": "Back to the text",
+    "act": "Act",
+    "translating": "Translating…"
   },
   "category": {
     "date": "Dates",
@@ -259,10 +259,50 @@
     "QUOTE_NOT_FOUND": "The quoted words could not be found in your document.",
     "VALUE_NOT_IN_SOURCE": "A number or date here does not match the quoted words.",
     "AMBIGUOUS_DATE": "This date can be read two ways. It is read here as day, then month.",
-    "DATE_PASSED": "This date may have already passed."
+    "DATE_PASSED": "This date may have already passed.",
+    "DUE_DATE_REMOVED": "A date suggested for this step is not in your document, so it was removed."
   },
   "uncertain": {
     "DEADLINE_NOT_STATED": "A deadline is mentioned, but no date is given. Ask the office or check the original notice.",
     "EXPLANATION_VALUE": "The explanation mentions a date or amount that is not in your document. Rely on the original."
+  },
+  "about": {
+    "title": "About you (optional)",
+    "note": "Helps word the steps for you. It is sent with the document and not stored.",
+    "role": "I am a",
+    "none": "Prefer not to say",
+    "student": "Student",
+    "parent": "Parent",
+    "farmer": "Farmer",
+    "senior": "Senior citizen",
+    "other": "Something else",
+    "more": "Anything else that matters"
+  },
+  "compare": {
+    "on": "Compare with the original",
+    "off": "Show the simple version only",
+    "original": "Original",
+    "simple": "Simple",
+    "next": "Next",
+    "nothing": "Nothing to do here."
+  },
+  "act": {
+    "none": "No steps to take were found.",
+    "progress": "{{done}} of {{total}} steps done",
+    "due": "By {{date}}",
+    "calendar": "Add to calendar",
+    "calendarNote": "From BridgeAI. Confirm the date on the original document.",
+    "confirm": "Confirm dates and requirements on the original document before you act."
+  },
+  "eligibility": {
+    "title": "Check if it applies to you",
+    "intro": "Answer for yourself. Your answers stay on this device.",
+    "yes": "Yes",
+    "no": "No",
+    "unsure": "Not sure",
+    "summary": "You answered yes to {{yes}} of {{total}}.",
+    "someNo": "Answered no: {{no}}. Ask the office before you apply.",
+    "someUnsure": "Not sure: {{unsure}}. Ask the office about these.",
+    "decides": "Only the issuing office can decide whether you qualify."
   }
 }

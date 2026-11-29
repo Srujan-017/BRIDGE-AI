@@ -59,7 +59,7 @@ describe("review of a scanned page", () => {
 
     await user.upload(fileInput(container), new File(["x"], "again.jpg", { type: "image/jpeg" }));
 
-    await waitFor(() => expect(screen.getByRole("textbox")).toHaveValue("Clear"));
+    await waitFor(() => expect(screen.getByRole("textbox", { name: "Text of page 1" })).toHaveValue("Clear"));
     expect(screen.queryByText(/The picture is blurry/)).not.toBeInTheDocument();
     expect((spy.mock.calls[0][1]!.body as FormData).get("docLanguage")).toBe("hi");
   });

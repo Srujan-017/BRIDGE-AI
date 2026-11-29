@@ -1,11 +1,16 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { AnalyzeResponse, SourceRef } from "@/api/types";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+
+import { CompareView } from "./CompareView";
 
 export function UnderstandTab({ analysis, segments }: AnalyzeResponse) {
   const { t } = useTranslation();
   const { lang } = analysis;
+  const [compare, setCompare] = useState(false);
   const original = (sources: SourceRef[]) =>
     segments.filter((segment) => sources.some((s) => s.segmentId === segment.id));
 
@@ -17,7 +22,14 @@ export function UnderstandTab({ analysis, segments }: AnalyzeResponse) {
         <p lang={lang}>{analysis.summary.text}</p>
       </Card>
 
-      {analysis.sections.map((section) => (
+      {analysis.sections.length > 0 && (
+        <Button variant="outline" aria-pressed={compare} onClick={() => setCompare(!compare)}>
+          {t(compare ? "compare.off" : "compare.on")}
+        </Button>
+      )}
+      {compare && <CompareView analysis={analysis} segments={segments} />}
+
+      {(compare ? [] : analysis.sections).map((section) => (
         <Card key={section.id}>
           <h3 lang={lang} className="text-lg">
             {section.heading}

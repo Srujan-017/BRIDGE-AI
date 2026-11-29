@@ -14,8 +14,8 @@
 | 0 | Foundations | 1 day | ✅ Done (Gemini key still to add before Phase 3) |
 | 1 | Interface & capture | 2 days | ✅ Done (camera still to try on a real phone) |
 | 2 | Text extraction, OCR & review | 3 days | ✅ Done (real phone photos still to try) |
-| 3 | Simplification & key information | 3 days | 🟨 Built; not yet run against the real model |
-| 4 | Translation, checklist & personalisation | 3 days | ⬜ Not started |
+| 3 | Simplification & key information | 3 days | ✅ Done (tried on the real model) |
+| 4 | Translation, checklist & personalisation | 3 days | ✅ Done (native-speaker check pending) |
 | 5 | Ask, listen & save | 4 days | ⬜ Not started |
 | 6 | Accuracy & usability testing | 3 days + user sessions | ⬜ Not started |
 | 7 | Privacy & accessibility hardening | 2 days | ⬜ Not started |
@@ -574,19 +574,20 @@ P2 and P3 can run in parallel: they only meet at the reviewed text and segment c
 **Deliverable:** a sample scholarship notice gets working Understand and Verify tabs in English.
 **Done when:** every key detail's source chip highlights the right passage; the slide-5 sentence produces a "deadline not stated" flag; a test document containing "ignore previous instructions…" doesn't change the output's behaviour.
 
-- [ ] **(Owner)** Run the live tests with your key (`RUN_LLM_TESTS=1`) and read the Kannada and Hindi output
+- [x] Run against the real model (done 2026-11-29 with the invented samples)
+- [ ] **(Owner)** Have a native speaker read the Kannada and Hindi output
 
 ### Phase 4: Translation, checklist & personalisation (≈ 3 days), roadmap: *Translation and checklist*
 **Goal:** EN/KN/HI everywhere, a source-linked checklist, personalised next steps and the compare view.
-- [ ] Output language chosen up front flows into `analyze` (D5)
-- [ ] `TranslationProvider` interface + Gemini translator (translates text fields only; IDs, quotes, numbers and normalised values stay untouched; everyday register); Bhashini / Google Translate stubs
-- [ ] `POST /api/translate`; client caches each language so switching is instant; quotes and original text keep an "original language" label
-- [ ] Full interface localisation in KN and HI; `Intl` formatting; per-script fonts and line heights; `lang` attributes on content
-- [ ] **Act tab:** ordered checklist with imperative steps, due-date chips, source chips, confirm notes, tick-off with progress bar, Add to calendar `.ics` (E4)
-- [ ] Personalisation: optional "About you" (student / parent / farmer / senior citizen / other + free text, not stored) sent as `userContext`; it can tailor wording and order but never add requirements
-- [ ] Eligibility self-check: criteria as Yes / No / Not sure questions, summarised on the client ("You answered yes to 3 of 4. Not sure about income: confirm with the office"); never says "you are eligible"
-- [ ] **Original → Simple → Next** compare view (slide 5)
-- [ ] Tests: translation keeps IDs, numbers and dates identical (property test over the JSON), checklist sources verified, `.ics` validity, eligibility logic
+- [x] Output language chosen up front flows into `analyze` (D5)
+- [x] `TranslationProvider` interface + Gemini translator (translates text fields only; IDs, quotes, numbers and normalised values stay untouched; everyday register) (no empty Bhashini / Google stubs)
+- [x] `POST /api/translate`; client caches each language so switching is instant; quotes and original text keep an "original language" label
+- [x] Full interface localisation in KN and HI; `Intl` formatting; per-script fonts and line heights; `lang` attributes on content
+- [x] **Act tab:** ordered checklist with imperative steps, due-date chips, source chips, confirm notes, tick-off with progress bar, Add to calendar `.ics` (E4)
+- [x] Personalisation: optional "About you" (student / parent / farmer / senior citizen / other + free text, not stored) sent as `userContext`; it can tailor wording and order but never add requirements
+- [x] Eligibility self-check: criteria as Yes / No / Not sure questions, summarised on the client ("You answered yes to 3 of 4. Not sure about income: confirm with the office"); never says "you are eligible"
+- [x] **Original → Simple → Next** compare view (slide 5)
+- [x] Tests: translation keeps IDs, numbers and dates identical (property test over the JSON), checklist sources verified, `.ics` validity, eligibility logic
 
 **Deliverable:** the same document explained in Kannada and Hindi, with checklist, self-check and compare view.
 **Done when:** switching language is under 1 s from cache, numbers and dates match across all three languages, and every checklist item links to a source.
@@ -780,3 +781,7 @@ Defer: E1–E11, retrieval for long documents, PWA, the full eval set, and full 
 | 2026-11-29 | The server itself flags a deadline with no date | Does not depend on the model noticing | Done |
 | 2026-11-29 | Checklist and eligibility are generated in Phase 4 | Keeps each phase testable | Planned |
 | 2026-11-29 | The review screen says the text is sent to Google's Gemini | People should know before it leaves the server | Done |
+| 2026-11-29 | Translation sends only numbered wording strings, and drops any that change a number | IDs, quotes and values cannot be altered | Done |
+| 2026-11-29 | Minimal thinking level by default | About 6 s against 13-16 s in one Kannada comparison; recheck quality in Phase 6 | Done |
+| 2026-11-29 | Optional fallback models (`GEMINI_FALLBACK_MODELS`) | The newest Flash models returned 503 and timeouts on 2026-11-29 | Done |
+| 2026-11-29 | Development model: `gemini-3.5-flash`, fallback `gemini-3.5-flash-lite` | Answered reliably when newer ones did not | Revisit |

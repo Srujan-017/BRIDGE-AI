@@ -76,7 +76,7 @@ describe("samples", () => {
 
     expect(await screen.findByText("Illustrative sample, not a real document.")).toBeInTheDocument();
     expect(screen.getByText("Document language: Kannada")).toBeInTheDocument();
-    expect(screen.getByRole("textbox")).toHaveAttribute("lang", "kn");
+    expect(screen.getByRole("textbox", { name: "Text of page 1" })).toHaveAttribute("lang", "kn");
     expect(posted[0].body).toEqual({ text: kannada.text });
   });
 
@@ -142,7 +142,7 @@ describe("upload", () => {
     expect(posted[0].path).toBe("/api/extract");
     const sent = (posted[0].body as FormData).getAll("files") as File[];
     expect(sent.map((file) => file.name)).toEqual(["a.pdf", "b.pdf"]);
-    expect(screen.getByRole("textbox")).toHaveValue("");
+    expect(screen.getByRole("textbox", { name: "Text of page 1" })).toHaveValue("");
   });
 
   it("names the file the server rejected", async () => {

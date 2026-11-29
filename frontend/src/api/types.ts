@@ -20,3 +20,4 @@ export type KeyDetail = Schemas["KeyDetail"];
 export type SourceRef = Schemas["SourceRef"];
 export type Segment = Schemas["Segment"];
 export type ReadingLevel = Analysis["readingLevel"];
+export type ChecklistItem = Schemas["ChecklistItem"];

@@ -6,10 +6,10 @@ BridgeAI turns complex documents into plain-language explanations, source-linked
 a checklist of next steps, in English, Kannada and Hindi. Built by Team Aeternex.
 
 The full feature list and roadmap are in [MASTER_PLAN.md](MASTER_PLAN.md).
-**Current status:** Phases 1 to 3 are built. Add a document, check its text, and get a plain
-explanation with key details traced back to the original. The explanation needs your Gemini key
-and has not yet been tried against the real model. Translation of an existing explanation,
-the checklist, questions and read-aloud come next.
+**Current status:** Phases 1 to 4 are done. Add a document, check its text, get a plain
+explanation with key details traced to the original, a checklist, an eligibility self-check, a
+side-by-side comparison, and switch between English, Kannada and Hindi. Questions about the
+document, read-aloud and saving come next.
 
 ## Prerequisites
 
@@ -78,7 +78,15 @@ The AI features (from Phase 3) need a Gemini API key from
 
 ## Using the real AI
 
-Put your key and model ID in `backend/.env`, then restart the backend. When you press
+Put these in `backend/.env`, then restart the backend:
+
+```
+GEMINI_API_KEY=your-key
+GEMINI_MODEL=gemini-3.5-flash
+GEMINI_FALLBACK_MODELS=gemini-3.5-flash-lite
+```
+
+Model names change; check Google AI Studio for current ones. When you press
 **Looks good, explain it**, the reviewed text is sent to Google. On Gemini's free tier Google
 may use it to improve its products, so do not send real personal documents until you have read
 [Google's terms](https://ai.google.dev/gemini-api/terms).

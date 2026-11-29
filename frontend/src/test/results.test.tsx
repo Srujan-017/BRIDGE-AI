@@ -22,7 +22,7 @@ const answer: AnalyzeResponse = {
         id: "s1",
         heading: "Fee",
         simple: "Pay it.",
-        next: null,
+        next: "Pay at the office.",
         sources: [{ segmentId: "p1-s1", quote: null, ok: true }],
       },
     ],
@@ -52,8 +52,34 @@ const answer: AnalyzeResponse = {
         note: null,
       },
     ],
-    checklist: [],
-    eligibility: [],
+    checklist: [
+      {
+        id: "c1",
+        order: 1,
+        action: "Pay the fee",
+        details: null,
+        dueDate: "2027-01-03",
+        sources: [{ segmentId: "p1-s1", quote: null, ok: true }],
+        verified: true,
+        flags: [],
+        confirmNote: "Check the date.",
+      },
+      {
+        id: "c2",
+        order: 2,
+        action: "Send the form",
+        details: null,
+        dueDate: null,
+        sources: [],
+        verified: false,
+        flags: ["DUE_DATE_REMOVED"],
+        confirmNote: null,
+      },
+    ],
+    eligibility: [
+      { id: "e1", question: "Are you a student?", sources: [] },
+      { id: "e2", question: "Is your income low?", sources: [] },
+    ],
     uncertainties: [
       {
         id: "u1",
@@ -95,6 +121,7 @@ describe("explaining", () => {
         pages: [{ number: 1, text: "Submit the form." }],
         lang: "en",
         readingLevel: "very_simple",
+        userContext: null,
       },
     });
     expect(screen.getByText("Pay <b>500</b> rupees.")).toBeInTheDocument();
@@ -121,17 +148,6 @@ describe("explaining", () => {
     expect([...marked].map((p) => p.textContent)).toEqual(["The fee is Rs. 500."]);
     await user.click(within(drawer).getByRole("button", { name: "Close" }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-  });
-
-  it("offers to explain again when the interface language changes", async () => {
-    const { user, posted } = openReview(() => Response.json(answer));
-    await explain(user);
-    await screen.findByRole("tab", { name: "Verify" });
-
-    await user.click(screen.getByRole("button", { name: "हिंदी" }));
-    await user.click(screen.getByRole("button", { name: "हिंदी में दोबारा समझाएँ" }));
-
-    expect(posted[1].body).toMatchObject({ lang: "hi" });
   });
 
   it("says what to do when the AI is not available", async () => {
@@ -163,7 +179,7 @@ describe("explaining", () => {
     await explain(user);
     await user.click(await screen.findByRole("link", { name: "Back to the text" }));
 
-    await user.type(screen.getByRole("textbox"), " Today.");
+    await user.type(screen.getByRole("textbox", { name: "Text of page 1" }), " Today.");
 
     expect(useSession.getState().explanation).toBeNull();
   });

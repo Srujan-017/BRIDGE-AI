@@ -12,12 +12,20 @@ export function useExplain() {
   const { result, setExplanation } = useSession();
   const controller = useRef<AbortController | null>(null);
   const mutation = useMutation({
-    mutationFn: ({ lang, readingLevel }: { lang: Lang; readingLevel: ReadingLevel }) => {
+    mutationFn: ({
+      lang,
+      readingLevel,
+      userContext,
+    }: {
+      lang: Lang;
+      readingLevel: ReadingLevel;
+      userContext: string | null;
+    }) => {
       controller.current = new AbortController();
       const pages = (result?.pages ?? []).map(({ number, text }) => ({ number, text }));
       return apiPost<AnalyzeResponse>(
         "/api/analyze",
-        { pages, lang, readingLevel },
+        { pages, lang, readingLevel, userContext },
         controller.current.signal,
       );
     },
@@ -33,9 +41,9 @@ export function useExplain() {
       controller.current?.abort();
       mutation.reset();
     },
-    explain: (lang: Lang, readingLevel: ReadingLevel) =>
+    explain: (lang: Lang, readingLevel: ReadingLevel, userContext: string | null) =>
       mutation.mutate(
-        { lang, readingLevel },
+        { lang, readingLevel, userContext },
         {
           onSuccess: (explanation) => {
             setExplanation(explanation);
