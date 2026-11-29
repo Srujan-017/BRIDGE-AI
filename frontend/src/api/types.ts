@@ -11,3 +11,7 @@ export type ExtractionResult = Schemas["ExtractionResult"];
 export type AnalyzeResponse = Schemas["AnalyzeResponse"];
 export type Answer = Schemas["Answer"];
 export type Limits = Schemas["Limits"];
+export type ExtractedPage = Schemas["ExtractedPage"];
+export type UncertainWord = Schemas["UncertainWord"];
+export type ProgressEvent = Schemas["ProgressEvent"];
+export type StreamEvent = ProgressEvent | Schemas["ResultEvent"] | Schemas["ErrorEvent"];

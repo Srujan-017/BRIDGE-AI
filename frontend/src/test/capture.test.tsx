@@ -115,14 +115,19 @@ describe("upload", () => {
     expect(screen.getByRole("button", { name: "Continue" })).toBeDisabled();
   });
 
-  it("sends files together and warns that they are not read yet", async () => {
+  it("sends files together and shows each page's warnings", async () => {
     const posted = mockApi(() =>
       Response.json(
         extraction({
           sourceType: "pdf_text",
           detectedLanguage: "other",
-          pages: [{ ...extraction().pages[0], text: "" }],
-          warnings: [{ code: "TEXT_NOT_READ", message: "server words" }],
+          pages: [
+            {
+              ...extraction().pages[0],
+              text: "",
+              warnings: [{ code: "NO_TEXT", message: "server words" }],
+            },
+          ],
         }),
       ),
     );
@@ -133,7 +138,7 @@ describe("upload", () => {
     await waitFor(() => expect(send).toBeEnabled());
     await user.click(send);
 
-    expect(await screen.findByText(/reading text from PDFs/)).toBeInTheDocument();
+    expect(await screen.findByText(/No text was found on this page/)).toBeInTheDocument();
     expect(posted[0].path).toBe("/api/extract");
     const sent = (posted[0].body as FormData).getAll("files") as File[];
     expect(sent.map((file) => file.name)).toEqual(["a.pdf", "b.pdf"]);

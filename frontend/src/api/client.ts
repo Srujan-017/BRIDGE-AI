@@ -1,4 +1,4 @@
-import type { ErrorCode, ErrorResponse } from "./types";
+import type { ErrorCode, ErrorResponse, ProgressEvent, StreamEvent } from "./types";
 
 // Empty in development, where Vite forwards /api to the backend
 const BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
@@ -23,27 +23,75 @@ function isErrorResponse(body: unknown): body is ErrorResponse {
   return typeof (body as ErrorResponse | null)?.error?.code === "string";
 }
 
-async function request<T>(path: string, init: RequestInit): Promise<T> {
-  let response: Response;
+async function send(path: string, init: RequestInit): Promise<Response> {
   try {
-    response = await fetch(`${BASE_URL}${path}`, init);
+    return await fetch(`${BASE_URL}${path}`, init);
   } catch (cause) {
     if (init.signal?.aborted) throw cause;
     throw new ApiError("NETWORK", "Could not reach the server.");
   }
+}
 
+function fromErrorBody(error: ErrorResponse["error"], status?: number): ApiError {
+  const { code, message, hint, fileIndex } = error;
+  return new ApiError(code, message, status, hint, fileIndex);
+}
+
+async function readJson<T>(response: Response): Promise<T> {
   const body: unknown = await response.json().catch(() => null);
   if (!response.ok) {
-    if (isErrorResponse(body)) {
-      const { code, message, hint, fileIndex } = body.error;
-      throw new ApiError(code, message, response.status, hint, fileIndex);
-    }
+    if (isErrorResponse(body)) throw fromErrorBody(body.error, response.status);
     throw new ApiError("NETWORK", "The server did not respond properly.", response.status);
   }
   if (body === null) {
     throw new ApiError("NETWORK", "The server sent an unreadable answer.", response.status);
   }
   return body as T;
+}
+
+async function request<T>(path: string, init: RequestInit): Promise<T> {
+  return readJson<T>(await send(path, init));
+}
+
+const STREAM_TYPE = "application/x-ndjson";
+
+/** Upload files, reporting each progress line while the server reads the pages. */
+export async function apiUpload<T>(
+  path: string,
+  form: FormData,
+  onProgress?: (progress: ProgressEvent) => void,
+): Promise<T> {
+  const response = await send(path, {
+    method: "POST",
+    body: form,
+    headers: { Accept: STREAM_TYPE },
+  });
+  // Errors found before reading starts arrive as ordinary JSON
+  if (!response.ok || !response.headers.get("content-type")?.startsWith(STREAM_TYPE)) {
+    return readJson<T>(response);
+  }
+
+  const reader = response.body!.getReader();
+  const decoder = new TextDecoder();
+  let pending = "";
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      pending += decoder.decode(value, { stream: !done });
+      const lines = pending.split("\n");
+      pending = lines.pop()!;
+      for (const line of lines) {
+        const event = JSON.parse(line) as StreamEvent;
+        if (event.type === "progress") onProgress?.(event);
+        else if (event.type === "error") throw fromErrorBody(event.error);
+        else return event.result as T;
+      }
+      if (done) break;
+    }
+  } catch (error) {
+    if (error instanceof ApiError) throw error;
+  }
+  throw new ApiError("NETWORK", "The connection was lost while reading.");
 }
 
 export function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> {

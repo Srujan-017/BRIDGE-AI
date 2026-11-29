@@ -6,9 +6,9 @@ BridgeAI turns complex documents into plain-language explanations, source-linked
 a checklist of next steps, in English, Kannada and Hindi. Built by Team Aeternex.
 
 The full feature list and roadmap are in [MASTER_PLAN.md](MASTER_PLAN.md).
-**Current status:** Phase 1 is done. You can upload, photograph or paste a document, and the
-files are checked. Pasted text, `.txt` files and the samples open for review. Reading text from
-PDFs, pictures and Word files (Phase 2) and the AI explanation (Phase 3) are not built yet.
+**Current status:** Phases 1 and 2 are done. Upload, photograph or paste a document and get its
+text back to check, with doubtful words underlined. Reading photos and scans needs the Docker
+backend (it includes Tesseract). The AI explanation (Phase 3) is not built yet.
 
 ## Prerequisites
 

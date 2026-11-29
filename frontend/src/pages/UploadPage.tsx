@@ -4,12 +4,15 @@ import { useTranslation } from "react-i18next";
 
 import { type ProblemCode, toProblem } from "@/api/client";
 import { useLimits } from "@/api/health";
+import type { Lang } from "@/api/types";
 import { ErrorBanner } from "@/components/ErrorBanner";
 import { PageHeader } from "@/components/PageHeader";
 import { SendingNotice } from "@/components/SendingNotice";
 import { Button } from "@/components/ui/button";
+import { DocumentLanguage } from "@/features/capture/DocumentLanguage";
 import { ACCEPT, fileProblem, formatSize, selectionProblem } from "@/features/capture/fileRules";
 import { prepareImage } from "@/features/capture/prepareImage";
+import { ReadingNotice } from "@/features/capture/ReadingNotice";
 import { useExtract } from "@/features/capture/useExtract";
 import { cn } from "@/lib/utils";
 
@@ -26,6 +29,7 @@ export function UploadPage() {
   const extract = useExtract("upload");
   const [items, setItems] = useState<Item[]>([]);
   const [dragging, setDragging] = useState(false);
+  const [docLanguage, setDocLanguage] = useState<Lang | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const nextId = useRef(0);
 
@@ -138,7 +142,7 @@ export function UploadPage() {
       )}
 
       <SendingNotice show={preparing} label={t("upload.preparing")} />
-      <SendingNotice show={extract.isPending} />
+      <ReadingNotice pending={extract.isPending} progress={extract.progress} />
       {tooMuch && <ErrorBanner code={tooMuch} />}
       {extract.error && (
         <ErrorBanner
@@ -147,7 +151,11 @@ export function UploadPage() {
         />
       )}
 
-      <Button disabled={!ready || extract.isPending} onClick={() => extract.submit({ files })}>
+      <DocumentLanguage value={docLanguage} onChange={setDocLanguage} />
+      <Button
+        disabled={!ready || extract.isPending}
+        onClick={() => extract.submit({ files, docLanguage })}
+      >
         {t("upload.read")}
       </Button>
     </div>

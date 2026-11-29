@@ -4,12 +4,14 @@ import { useTranslation } from "react-i18next";
 
 import { toProblem } from "@/api/client";
 import { useLimits } from "@/api/health";
+import type { Lang } from "@/api/types";
 import { ErrorBanner } from "@/components/ErrorBanner";
 import { PageHeader } from "@/components/PageHeader";
-import { SendingNotice } from "@/components/SendingNotice";
 import { Button } from "@/components/ui/button";
+import { DocumentLanguage } from "@/features/capture/DocumentLanguage";
 import { selectionProblem } from "@/features/capture/fileRules";
 import { prepareImage } from "@/features/capture/prepareImage";
+import { ReadingNotice } from "@/features/capture/ReadingNotice";
 import { useCamera } from "@/features/capture/useCamera";
 import { useExtract } from "@/features/capture/useExtract";
 
@@ -34,6 +36,7 @@ export function ScanPage() {
   const extract = useExtract("scan");
   const [pages, setPages] = useState<ScannedPage[]>([]);
   const [retaking, setRetaking] = useState<number | null>(null);
+  const [docLanguage, setDocLanguage] = useState<Lang | null>(null);
   const photoInput = useRef<HTMLInputElement>(null);
   const nextId = useRef(0);
   const urls = useRef(new Set<string>());
@@ -102,7 +105,7 @@ export function ScanPage() {
       const extension = file.name.split(".").pop() ?? "jpg";
       return new File([file], `page-${index + 1}.${extension}`, { type: file.type });
     });
-    extract.submit({ files });
+    extract.submit({ files, docLanguage });
   }
 
   return (
@@ -232,7 +235,8 @@ export function ScanPage() {
         </ol>
       )}
 
-      <SendingNotice show={extract.isPending} />
+      <DocumentLanguage value={docLanguage} onChange={setDocLanguage} />
+      <ReadingNotice pending={extract.isPending} progress={extract.progress} />
       {tooMuch && <ErrorBanner code={tooMuch} />}
       {extract.error && <ErrorBanner code={toProblem(extract.error)} />}
 

@@ -5,7 +5,9 @@
     "privacy": "Your documents are not kept on our server.",
     "skipToContent": "Skip to content"
   },
-  "language": { "label": "Language" },
+  "language": {
+    "label": "Language"
+  },
   "steps": {
     "label": "Progress",
     "capture": "Add document",
@@ -15,9 +17,18 @@
   },
   "home": {
     "chooseTitle": "Add your document",
-    "upload": { "title": "Upload a file", "body": "PDF, photo, Word or text file" },
-    "scan": { "title": "Scan with camera", "body": "Photograph paper pages" },
-    "paste": { "title": "Paste text", "body": "From a message or website" },
+    "upload": {
+      "title": "Upload a file",
+      "body": "PDF, photo, Word or text file"
+    },
+    "scan": {
+      "title": "Scan with camera",
+      "body": "Photograph paper pages"
+    },
+    "paste": {
+      "title": "Paste text",
+      "body": "From a message or website"
+    },
     "samples": {
       "title": "Try a sample",
       "note": "Invented examples, not real documents.",
@@ -35,7 +46,10 @@
       "title": "Verify",
       "body": "Check key details against the exact words in your document."
     },
-    "act": { "title": "Act", "body": "Follow a checklist of next steps." }
+    "act": {
+      "title": "Act",
+      "body": "Follow a checklist of next steps."
+    }
   },
   "status": {
     "label": "Service status",
@@ -50,7 +64,9 @@
   "common": {
     "back": "Back",
     "remove": "Remove {{name}}",
-    "sending": "Checking your document…"
+    "sending": "Checking your document…",
+    "reading": "Reading page {{page}} of {{total}}…",
+    "ocr": "Scanning page {{page}} of {{total}}…"
   },
   "upload": {
     "title": "Upload a file",
@@ -106,10 +122,22 @@
     "typeHere": "No text yet. You can type it here.",
     "explain": "Looks good, explain it",
     "explainLater": "Explaining documents is not available yet.",
-    "startAgain": "Start again"
+    "startAgain": "Start again",
+    "showPicture": "Show page picture",
+    "hidePicture": "Hide page picture",
+    "pictureAlt": "Picture of page {{number}}",
+    "uncertain": "Underlined words to check: {{count}}",
+    "nextWord": "Next word to check",
+    "rescan": "Retake this page"
   },
   "warnings": {
-    "TEXT_NOT_READ": "Your files passed the checks, but reading text from PDFs, pictures and Word files is not available yet."
+    "BLURRY": "The picture is blurry. Hold the phone steady and retake it.",
+    "LOW_RES": "The picture is small. Move closer so the page fills the frame.",
+    "TOO_DARK": "The picture is dark. Retake it in better light.",
+    "LOW_CONFIDENCE": "Much of this page was hard to read. Check it carefully or retake it.",
+    "NO_TEXT": "No text was found on this page. Retake it, or type the text.",
+    "OCR_FAILED": "This page could not be read. Retake it, or type the text.",
+    "OCR_UNAVAILABLE": "Reading pictures is not available right now. You can type the text."
   },
   "errors": {
     "fileName": "File: {{name}}",
@@ -178,8 +206,15 @@
       "next": "Check your internet connection, then try again."
     }
   },
-  "notFound": { "title": "Page not found", "home": "Go to the home page" },
+  "notFound": {
+    "title": "Page not found",
+    "home": "Go to the home page"
+  },
   "footer": {
     "disclaimer": "BridgeAI helps you understand documents. Always confirm important details on the original or with the issuing office."
+  },
+  "docLanguage": {
+    "label": "Language of the document",
+    "auto": "Detect automatically"
   }
 }

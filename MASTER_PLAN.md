@@ -13,7 +13,7 @@
 |---|---|---|---|
 | 0 | Foundations | 1 day | ✅ Done (Gemini key still to add before Phase 3) |
 | 1 | Interface & capture | 2 days | ✅ Done (camera still to try on a real phone) |
-| 2 | Text extraction, OCR & review | 3 days | ⬜ Not started |
+| 2 | Text extraction, OCR & review | 3 days | ✅ Done (real phone photos still to try) |
 | 3 | Simplification & key information | 3 days | ⬜ Not started |
 | 4 | Translation, checklist & personalisation | 3 days | ⬜ Not started |
 | 5 | Ask, listen & save | 4 days | ⬜ Not started |
@@ -544,16 +544,16 @@ P2 and P3 can run in parallel: they only meet at the reviewed text and segment c
 
 ### Phase 2: Text extraction, OCR & review (≈ 3 days), roadmap: *OCR and correction*
 **Goal:** any supported file becomes reviewed, correct text; OCR only when needed; unclear text handled.
-- [ ] Digital PDFs: pypdfium2 text per page in reading order; a page counts as image-only when it has < ~50 characters or mostly garbage glyphs, and only then gets OCR
-- [ ] DOCX and TXT extraction
-- [ ] Image quality checks: short side ≥ ~1000 px, blur (variance of the Laplacian), brightness → `BLURRY` / `LOW_RES` / `TOO_DARK` warnings with rescan tips (steady hands, good light, flat page)
-- [ ] OpenCV preprocessing: grayscale, denoise, deskew, adaptive threshold, upscale small text; rotation via Tesseract OSD
-- [ ] Script detection (Tesseract OSD and Unicode ratios) to pick `kan+eng`, `hin+eng` or `eng`; user can override the document language
-- [ ] Tesseract via `image_to_data` → text plus uncertain-word ranges from word confidences
-- [ ] Scanned PDFs: render pages at 300 DPI and OCR them, with streamed progress ("OCR page 2 of 5") and low-res previews
-- [ ] Review screen v2: page image beside editable text, amber-underlined uncertain words, jump to next uncertain word, **Rescan this page**, inline fixes, then **Looks good → Explain**
-- [ ] (E1) "Improve with AI OCR": offered automatically when mean confidence is below `OCR_CONFIDENCE_THRESHOLD`; the user compares results and picks or edits
-- [ ] Fixtures and tests: digital PDF, scanned PDF, phone photos in EN/KN/HI, DOCX, rotated image, blurry image
+- [x] Digital PDFs: pypdfium2 text per page in reading order; a page counts as image-only when it has < ~50 characters or mostly garbage glyphs, and only then gets OCR
+- [x] DOCX and TXT extraction
+- [x] Image quality checks: short side ≥ ~1000 px, blur (variance of the Laplacian), brightness → `BLURRY` / `LOW_RES` / `TOO_DARK` warnings with rescan tips (steady hands, good light, flat page)
+- [x] OpenCV preprocessing: grayscale, denoise, deskew, adaptive threshold, upscale small text; rotation via Tesseract OSD
+- [x] Script detection (Tesseract OSD and Unicode ratios) to pick `kan+eng`, `hin+eng` or `eng`; user can override the document language
+- [x] Tesseract via `image_to_data` → text plus uncertain-word ranges from word confidences
+- [x] Scanned PDFs: render pages at 300 DPI and OCR them, with streamed progress ("OCR page 2 of 5") and low-res previews
+- [x] Review screen v2: page image beside editable text, amber-underlined uncertain words, jump to next uncertain word, **Rescan this page**, inline fixes, then **Looks good → Explain**
+- [ ] **(Moved to after Phase 3)** (E1) "Improve with AI OCR": offered automatically when mean confidence is below `OCR_CONFIDENCE_THRESHOLD`; the user compares results and picks or edits
+- [x] Fixtures and tests: digital PDF, scanned PDF, phone photos in EN/KN/HI, DOCX, rotated image, blurry image (drawn by code; real phone photos are still to be tried, see Phase 6)
 
 **Deliverable:** upload a photo of a Kannada notice → see the text with uncertain words marked → fix → confirm.
 **Done when:** digital PDFs never hit OCR (asserted in tests), mixed PDFs OCR only their image pages, blurry photos trigger the rescan prompt, and edited text re-segments correctly.
@@ -768,3 +768,7 @@ Defer: E1–E11, retrieval for long documents, PWA, the full eval set, and full 
 | 2026-11-29 | Phase 1 checks PDFs, pictures and Word files but does not read them | Reading them is Phase 2; the screen says so (`TEXT_NOT_READ`) | Done |
 | 2026-11-29 | Progress is streamed from Phase 2, not Phase 1 | Nothing takes long enough to need it yet | Done |
 | 2026-11-29 | Added an `/upload` screen | Keeps the home screen simple | Done |
+| 2026-11-29 | Progress streams as one JSON object per line (NDJSON), not server-sent events | Works with a plain `fetch` upload and needs no extra library | Done |
+| 2026-11-29 | Shadows are flattened instead of applying a hard black-and-white threshold | Tesseract does its own thresholding | Done |
+| 2026-11-29 | AI OCR fallback (E1) moves after Phase 3 | It needs the Gemini client built there | Planned |
+| 2026-11-29 | Real-OCR tests run inside the Docker image in CI | Tesseract with Kannada and Hindi is only there | Done |

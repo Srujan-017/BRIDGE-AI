@@ -38,3 +38,22 @@ larger than 1 MB in a temporary file, which is deleted when the request ends. Th
 
 The rate limit counts per running instance. Behind a proxy, start uvicorn with
 `--proxy-headers` so the limit applies to the real client (Phase 8).
+
+## Reading pages
+
+- A PDF page's own text is used when it has any, unless it is garbled, or very short and the
+  page also has a picture. Only those pages are drawn at 300 DPI and read by OCR.
+- OCR pages: quality checks, orientation and script detection, shadow flattening, deskew, then
+  Tesseract. Words below `OCR_CONFIDENCE_THRESHOLD` are returned as character ranges.
+- Each OCR page comes back with a small preview picture for the review screen.
+- Tesseract is given temporary files by `pytesseract`, deleted after each call.
+- With `Accept: application/x-ndjson`, `/api/extract` streams `progress` lines, then one
+  `result` or `error` line. Files are all checked before streaming starts.
+
+Known limit: PDFs made with old non-Unicode Kannada or Hindi fonts hold text that looks like
+random English letters. This is not detected; the person can retake the page as a photo.
+
+## Real-OCR tests
+
+`tests/test_ocr_real.py` is skipped without Tesseract. CI runs it inside the Docker image and
+shows each accuracy figure on the run page.
