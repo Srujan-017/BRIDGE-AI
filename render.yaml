@@ -16,7 +16,7 @@ services:
         value: gemini-3.5-flash
       - key: GEMINI_FALLBACK_MODELS
         value: gemini-3.5-flash-lite
-      # The web app's address, for example https://bridgeai-web.onrender.com
+      # The web app's real address, copied from its page
       - key: ALLOWED_ORIGINS
         sync: false
       # Take the caller's address from the host's proxy, so the rate limit is per person
@@ -31,7 +31,7 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "26"
-      # The API's address, for example https://bridgeai-api.onrender.com
+      # The API's real address, copied from its page. Never guess it from the name
       - key: VITE_API_BASE_URL
         sync: false
     routes:

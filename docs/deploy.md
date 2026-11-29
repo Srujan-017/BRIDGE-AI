@@ -1,7 +1,7 @@
 # Putting BridgeAI online
 
-These steps need your own accounts, so they are yours to do. The settings below were
-checked against Render's documentation but **not tried on a live host**; expect to adjust something the first time.
+These steps need your own accounts, so they are yours to do. They were first tried on Render's
+free plan on 2026-11-29.
 
 ## Before you start
 
@@ -18,29 +18,37 @@ checked against Render's documentation but **not tried on a live host**; expect 
 3. Choose **New → Blueprint**, connect `BRIDGE-AI`, and pick the branch
    `phase-0-foundations`. Render reads [render.yaml](../render.yaml): a free API service and a
    static web app.
-4. Render asks for three values, **only this first time**:
+4. Render asks for three values, **only this first time**. You do not know the addresses yet, so
+   enter your key, and put `https://example.invalid` in the other two. It goes nowhere.
 
-   | Setting | Value |
-   |---|---|
-   | `GEMINI_API_KEY` | your new key |
-   | `ALLOWED_ORIGINS` | `https://bridgeai-web.onrender.com` |
-   | `VITE_API_BASE_URL` | `https://bridgeai-api.onrender.com` |
+   | Setting | Service | Value after step 5 |
+   |---|---|---|
+   | `GEMINI_API_KEY` | API | your new key |
+   | `ALLOWED_ORIGINS` | API | the web app's real address |
+   | `VITE_API_BASE_URL` | web | the API's real address |
 
-   These are guesses at your addresses; Render changes them if the names are taken. No slash at
-   the end, and keep the `https://`.
-5. When both have deployed, compare the real addresses on each service's page. If they differ,
-   edit the value under that service's **Environment**. After changing `VITE_API_BASE_URL`,
-   redeploy the web app from **Manual Deploy** (the address is built into the app).
-6. Open `https://<api address>/api/health`. Expect `"status":"ok"`, three OCR languages and
-   `"modelConfigured":true`.
-7. Open the web address on your phone and run a sample.
+5. Open each service's page, **copy its real address**, and put it in the other service's
+   **Environment**. No slash at the end, and keep the `https://`.
+
+   Never guess an address from the service name. Render may add letters to it (for example
+   `bridgeai-api-6dbt.onrender.com`), and the plain name may belong to **someone else**, who would
+   then receive your users' document text.
+6. After changing `VITE_API_BASE_URL`, redeploy the web app from **Manual Deploy → Clear build
+   cache & deploy** (the address is built into the app).
+7. Open `https://<api address>/api/health`. Expect `"status":"ok"`, three OCR languages and
+   `"modelConfigured":true`. The bare address says "Not Found"; that is normal.
+8. Open the web address on your phone, paste a few made-up sentences and explain them. A sample
+   in demo mode does not prove the two services are connected.
 
 ### What the free plan means
 
 From <https://render.com/docs/free>, read 2026-11-29:
 
-- The API has 512 MB of memory and a small share of a processor. Reading photos will be much
-  slower than on a computer, and large ones may fail. **Not measured yet.**
+- The API has 512 MB of memory and a small share of a processor. Measured on 2026-11-29 with
+  computer-drawn one-page images: **17 to 42 seconds** to read a photo or scanned PDF. Pasted
+  text and Word files took about a second. Real phone photos have not been measured.
+- Explaining usually took about 4 seconds, but 2 of 6 tries took over a minute, and one of those
+  failed ("could not be reached"). Trying again worked.
 - It sleeps after 15 minutes without traffic and takes about a minute to wake.
 - 750 free instance hours a month. Files on disk (problem reports) are lost on restart.
 
@@ -50,9 +58,11 @@ in Secret Manager, and host `frontend/dist` on any static host that sends unknow
 
 ## Check after the first deploy
 
-- **Rate limit.** `TRUSTED_PROXY_HOPS` says how many proxies add to `X-Forwarded-For`. It is set
-  to 1. If everyone is limited together, the host has more proxies; raise it to match. Never set
-  it higher than the real number, or callers can fake their address.
+- **Rate limit.** Checked live on 2026-11-29: the 31st request in a minute was refused, also
+  when the caller faked `X-Forwarded-For`. **Not checked:** that two people on different
+  networks are counted separately. Render sits behind Cloudflare, so there may be more than one
+  proxy, and `TRUSTED_PROXY_HOPS=1` may then group everyone together. To check, use the app on
+  mobile data within a minute of being refused on Wi-Fi.
 - **Problem reports** are written to the server's disk, which many hosts erase on redeploy. Add a
   persistent disk at `/srv/data` (paid plans only), or accept that reports are temporary.
 
